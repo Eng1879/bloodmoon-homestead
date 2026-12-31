@@ -692,131 +692,255 @@
 
     .hud-layer button, .hud-layer .wheel-slice { pointer-events: auto; }
 
-    /* Top HUD Row */
+    /* V RISING MINIMALIST CORE HUD (ZERO CLUTTER) */
     .hud-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .hud-top-left {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 190px;
-    }
-
-    .hud-top-center {
-      flex: 1;
-      max-width: 520px;
-      display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin: 0 auto;
-    }
-
-    .hud-top-right {
-      min-width: 210px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
       gap: 8px;
     }
 
-    /* Sun / Moon Phase Dial */
-    .hud-dial {
+    .vr-phase {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      gap: 8px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       backdrop-filter: blur(8px);
     }
 
-    .dial-orb {
+    .vr-boss {
+      width: min(460px, 86%);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .vr-boss.hidden { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+
+    .vr-boss-name {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .vr-boss-track {
+      height: 8px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.68);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .vr-boss-fill {
+      height: 100%;
+      width: 64%;
+      transition: width 0.3s;
+    }
+
+    .vr-ping {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.2s;
+    }
+
+    .vr-ping.hidden { opacity: 0; pointer-events: none; }
+
+    /* Bottom-Center V Rising Cluster */
+    .vr-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vr-cluster {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .vr-orb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vr-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), inset 0 0 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .vr-orb-liquid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      transition: height 0.3s;
+    }
+
+    .vr-orb-val {
+      position: relative;
+      z-index: 2;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      line-height: 1;
+    }
+
+    .vr-orb-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+      margin-top: 2px;
+    }
+
+    .vr-stam-bar {
+      width: 64px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .vr-stam-fill { height: 100%; width: 66%; }
+
+    .vr-skills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    .vr-slot {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 1.08rem;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .vr-slot:hover { transform: translateY(-2px); }
+
+    .vr-key {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-size: 0.58rem;
+      font-weight: 800;
+      opacity: 0.82;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .vr-cnt {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      font-size: 0.58rem;
+      font-weight: 800;
+      opacity: 0.9;
+    }
+
+    .vr-pips {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .vr-pip {
       width: 22px;
       height: 22px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
-    }
-
-    /* Boss Bar */
-    .hud-boss {
-      width: 100%;
-      padding: 10px 14px;
-      backdrop-filter: blur(8px);
-      transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .hud-boss.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
-
-    .boss-name-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 5px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .boss-sub {
       font-size: 0.68rem;
-      opacity: 0.78;
-      letter-spacing: 0.08em;
+      background: rgba(11, 14, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .boss-bar-track {
-      height: 11px;
-      width: 100%;
-      background: rgba(0, 0, 0, 0.62);
-      overflow: hidden;
-      position: relative;
-    }
+    /* Per-theme styling for V Rising Cluster */
+    .hud-uraya .vr-phase, .hud-uraya .vr-skills, .hud-uraya .vr-ping { background: rgba(14, 18, 38, 0.72); border: 1px solid rgba(72, 202, 228, 0.55); border-radius: 12px; color: #e8f7ff; }
+    .hud-uraya .vr-orb { border: 2px solid rgba(72, 202, 228, 0.75); }
+    .hud-uraya .vr-hp-liq { background: linear-gradient(180deg, #ff5c8a, #9d174d); }
+    .hud-uraya .vr-res-liq { background: linear-gradient(180deg, #48cae4, #3a0ca3); }
+    .hud-uraya .vr-stam-fill { background: #63e6be; }
+    .hud-uraya .vr-boss-fill { background: linear-gradient(90deg, #b5179e, #ff4d6d); }
+    .hud-uraya .vr-slot { background: rgba(10, 14, 30, 0.78); border: 1px solid rgba(72, 202, 228, 0.45); border-radius: 8px; }
+    .hud-uraya .vr-slot.equipped { border-color: #f48fb1; box-shadow: 0 0 12px rgba(244, 143, 177, 0.45); }
 
-    .boss-bar-fill {
-      height: 100%;
-      width: 64%;
-      transition: width 0.3s;
-    }
+    .hud-slavic .vr-phase, .hud-slavic .vr-skills, .hud-slavic .vr-ping { background: rgba(22, 16, 15, 0.84); border: 2px solid #c92a2a; outline: 1px solid rgba(232,238,242,0.55); outline-offset: -4px; border-radius: 4px; color: #f5efe6; font-family: Georgia, serif; }
+    .hud-slavic .vr-orb { border: 2px solid #c92a2a; outline: 1px solid rgba(232,238,242,0.65); }
+    .hud-slavic .vr-hp-liq { background: linear-gradient(180deg, #ef4444, #7f1d1d); }
+    .hud-slavic .vr-res-liq { background: linear-gradient(180deg, #bae6fd, #0369a1); }
+    .hud-slavic .vr-stam-fill { background: #f2a65a; }
+    .hud-slavic .vr-boss-fill { background: linear-gradient(90deg, #7f1d1d, #ef4444); }
+    .hud-slavic .vr-slot { background: rgba(16, 12, 11, 0.86); border: 1px solid rgba(201, 42, 42, 0.65); border-radius: 3px; }
+    .hud-slavic .vr-slot.equipped { border-color: #f2a65a; }
 
-    /* Quest / Objective & Deduction Alert */
-    .hud-panel {
-      padding: 9px 12px;
-      backdrop-filter: blur(8px);
-      font-size: 0.76rem;
-    }
+    .hud-transylvania .vr-phase, .hud-transylvania .vr-skills, .hud-transylvania .vr-ping { background: rgba(11, 12, 17, 0.88); border: 1px solid #a88b54; border-radius: 2px; color: #ede4d3; font-family: "Cinzel", Georgia, serif; }
+    .hud-transylvania .vr-orb { border: 2px solid #a88b54; }
+    .hud-transylvania .vr-hp-liq { background: linear-gradient(180deg, #c1121f, #4a070d); }
+    .hud-transylvania .vr-res-liq { background: linear-gradient(180deg, #cbd5e1, #334155); }
+    .hud-transylvania .vr-stam-fill { background: #d9a441; }
+    .hud-transylvania .vr-boss-fill { background: linear-gradient(90deg, #4a070d, #e63946); }
+    .hud-transylvania .vr-slot { background: rgba(10, 11, 15, 0.9); border: 1px solid rgba(168, 139, 84, 0.55); border-radius: 2px; }
+    .hud-transylvania .vr-slot.equipped { border-color: #f2c46d; }
 
-    .hud-panel-title {
-      font-size: 0.67rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 4px;
-      opacity: 0.85;
-    }
+    .hud-witcher .vr-phase, .hud-witcher .vr-skills, .hud-witcher .vr-ping { background: rgba(16, 18, 17, 0.86); border: 1px solid #596057; border-top: 2px solid #9aa497; border-radius: 3px; color: #e2e4dd; }
+    .hud-witcher .vr-orb { border: 2px solid #7d867a; }
+    .hud-witcher .vr-hp-liq { background: linear-gradient(180deg, #dc2626, #651212); }
+    .hud-witcher .vr-res-liq { background: linear-gradient(180deg, #4ade80, #14532d); }
+    .hud-witcher .vr-stam-fill { background: #eab308; }
+    .hud-witcher .vr-boss-fill { background: linear-gradient(90deg, #7c1d18, #dc2626); }
+    .hud-witcher .vr-slot { background: rgba(12, 14, 13, 0.88); border: 1px solid #596057; border-radius: 3px; }
+    .hud-witcher .vr-slot.equipped { border-color: #cbd6e2; }
 
-    .hud-alert {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      backdrop-filter: blur(8px);
-      transition: opacity 0.2s;
-    }
-
-    .hud-alert.hidden { opacity: 0; }
+    .hud-valheim .vr-phase, .hud-valheim .vr-skills, .hud-valheim .vr-ping { background: rgba(18, 21, 26, 0.78); border: 1px solid rgba(217, 164, 65, 0.45); border-radius: 8px; color: #f3ede2; }
+    .hud-valheim .vr-orb { border: 2px solid rgba(217, 164, 65, 0.7); }
+    .hud-valheim .vr-hp-liq { background: linear-gradient(180deg, #e63946, #7f1d1d); }
+    .hud-valheim .vr-res-liq { background: linear-gradient(180deg, #63e6be, #115e59); }
+    .hud-valheim .vr-stam-fill { background: #eab308; }
+    .hud-valheim .vr-boss-fill { background: linear-gradient(90deg, #9b2226, #f2a65a); }
+    .hud-valheim .vr-slot { background: rgba(14, 17, 22, 0.84); border: 1px solid rgba(217, 164, 65, 0.4); border-radius: 6px; }
+    .hud-valheim .vr-slot.equipped { border-color: #f2a65a; }
 
     /* Center Interactive Family Radial Wheel */
     .hud-center {
@@ -1112,6 +1236,339 @@
     }
 
     .ui-notes-bar strong { color: var(--text); }
+
+    /* 5-SYSTEM MOCK UI SUB-SCREENS */
+    .ui-sys-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(11, 14, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sys-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .sys-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sys-pill:hover { color: #fff; border-color: var(--amber); }
+    .sys-pill.active {
+      background: rgba(242, 166, 90, 0.22);
+      border-color: var(--amber);
+      color: #ffe3bc;
+    }
+
+    .sys-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 6;
+      pointer-events: auto;
+      background: rgba(6, 8, 13, 0.36);
+      backdrop-filter: blur(2px);
+    }
+
+    .sys-overlay.active { display: flex; }
+
+    .mock-modal {
+      width: min(680px, 95%);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mock-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 8px;
+    }
+
+    .mock-modal-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Interactive Skill Check Ring */
+    .sc-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .sc-ring {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      position: relative;
+      background: conic-gradient(
+        rgba(255,255,255,0.10) 0deg 210deg,
+        rgba(255,255,255,0.55) 210deg 255deg,
+        #f2a65a 255deg 272deg,
+        rgba(255,255,255,0.10) 272deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .sc-inner {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: rgba(11, 14, 20, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .sc-needle {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .sc-needle::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 24px;
+      border-radius: 4px;
+      background: #ff4d5a;
+      box-shadow: 0 0 10px #ff4d5a;
+    }
+
+    .sc-side { max-width: 310px; display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem; }
+    .sc-result { min-height: 22px; font-weight: 800; font-size: 0.84rem; }
+
+    /* Socket & Ledger Grids */
+    .mock-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 580px) { .mock-grid-2 { grid-template-columns: 1fr; } }
+
+    .mock-tile {
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mock-tile strong { font-size: 0.82rem; }
+
+    .mock-btn {
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(242, 166, 90, 0.55);
+      background: rgba(242, 166, 90, 0.16);
+      color: #ffe2b8;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mock-btn:hover { background: rgba(242, 166, 90, 0.3); color: #fff; }
+    .mock-btn.danger {
+      border-color: rgba(230, 57, 70, 0.65);
+      background: rgba(230, 57, 70, 0.22);
+      color: #ffc5ca;
+    }
+
+    .hud-uraya .mock-modal { background: rgba(14, 18, 38, 0.86); border: 1px solid rgba(72, 202, 228, 0.6); border-radius: 14px; color: #e8f7ff; }
+    .hud-slavic .mock-modal { background: rgba(24, 18, 16, 0.92); border: 2px solid #c92a2a; outline: 1px solid rgba(232,238,242,0.65); outline-offset: -5px; border-radius: 4px; color: #f5efe6; }
+    .hud-transylvania .mock-modal { background: rgba(12, 13, 18, 0.93); border: 1px solid #a88b54; border-radius: 2px; color: #ede4d3; }
+    .hud-witcher .mock-modal { background: rgba(16, 18, 17, 0.92); border: 1px solid #596057; border-top: 2px solid #9aa497; border-radius: 3px; color: #e2e4dd; }
+    .hud-valheim .mock-modal { background: rgba(18, 21, 26, 0.90); border: 1px solid rgba(217, 164, 65, 0.55); border-radius: 8px; color: #f3ede2; }
+
+    /* Heartbeat Pulse Border on Night Chase */
+    @keyframes hbPulse {
+      0%, 100% { box-shadow: inset 0 0 38px rgba(230, 57, 70, 0.18); }
+      25% { box-shadow: inset 0 0 85px rgba(230, 57, 70, 0.55); }
+      45% { box-shadow: inset 0 0 42px rgba(230, 57, 70, 0.22); }
+      60% { box-shadow: inset 0 0 72px rgba(230, 57, 70, 0.45); }
+    }
+
+    .hud-stage.heartbeat-on::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      animation: hbPulse 1.35s infinite;
+    }
+
+    /* STORYBOARD CHARTS & MECHANICS POLL */
+    .story-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .story-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      cursor: zoom-in;
+      background: #0a0c10;
+    }
+
+    .story-body { padding: 18px 22px; }
+
+    .story-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .story-step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .story-step strong { color: var(--amber); display: block; margin-bottom: 2px; font-size: 0.8rem; }
+
+    /* Gameplay Variations Poll */
+    .fork-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) { .fork-grid { grid-template-columns: 1fr; } }
+
+    .fork-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fork-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .fork-head h3 { font-size: 1.05rem; color: #f6f0e6; }
+    .fork-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); }
+
+    .fork-opt {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .fork-opt.leading {
+      border-color: rgba(99, 230, 190, 0.55);
+      background: rgba(99, 230, 190, 0.06);
+    }
+
+    .fork-opt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fork-opt-title { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .fork-opt-desc { font-size: 0.83rem; color: var(--muted); }
+
+    .fork-vote-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: rgba(230, 57, 70, 0.16);
+      border: 1px solid rgba(230, 57, 70, 0.5);
+      color: #ffb6bc;
+      white-space: nowrap;
+    }
+
+    .fork-vote-btn:hover { background: rgba(230, 57, 70, 0.3); color: #fff; }
+
+    .recipe-banner {
+      margin-top: 20px;
+      background: linear-gradient(90deg, rgba(99, 230, 190, 0.10), rgba(242, 166, 90, 0.10));
+      border: 1px solid rgba(99, 230, 190, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
 
     /* Moodboard Cards */
     .board-grid {
@@ -1483,13 +1940,12 @@
     <div class="container">
       <div class="nav-links">
         <a href="#themes">Theme Vote (5)</a>
-        <a href="#mock-ui">Mock UI Studio</a>
+        <a href="#mock-ui">Mock UI (5 Systems)</a>
+        <a href="#storyboards">Storyboards</a>
+        <a href="#gameplay-vote">Mechanics Vote</a>
         <a href="#moodboard">Core Boards</a>
-        <a href="#colors">Color Script</a>
-        <a href="#pillars">Core Loop</a>
         <a href="#bosses">4 Bosses</a>
         <a href="#budget">2 GB Budget</a>
-        <a href="#roadmap">4-Week Plan</a>
         <a href="#docs">Team Docs</a>
       </div>
       <a class="edit-btn" href="https://github.com/Eng1879/bloodmoon-homestead/edit/main/index.html" target="_blank" rel="noopener">
@@ -1563,11 +2019,11 @@
       </div>
     </section>
 
-    <!-- 2. INTERACTIVE MOCK UI HUD STUDIO -->
+    <!-- 2. INTERACTIVE 5-SYSTEM MOCK UI STUDIO -->
     <section id="mock-ui">
       <div class="section-head">
-        <h2>02. Interactive In-Game Mock UI Studio (Per-Theme HUDs)</h2>
-        <p>Preview how each theme's bespoke HUD, boss bar, deduction cues, and family command wheel look overlaid on actual 16:9 key art.</p>
+        <h2>02. Interactive Mock UI Studio (5 Themes × 5 Core Systems)</h2>
+        <p>Test the actual UI needed for every core system—<strong>Combat/Chase HUD</strong>, <strong>Playable DbD Skill Checks</strong>, <strong>Homestead Socket Builder</strong>, <strong>Morning Crime Ledger &amp; Silver Handshake</strong>, and <strong>Werewolf Night Hunt POV</strong>—skinned in all 5 themes.</p>
       </div>
 
       <div class="ui-studio">
@@ -1577,116 +2033,235 @@
             <button class="ui-toggle on" id="toggle-boss" type="button">Boss Bar</button>
             <button class="ui-toggle" id="toggle-wheel" type="button">Family Wheel [Tab]</button>
             <button class="ui-toggle on" id="toggle-alert" type="button">Deduction Alert</button>
+            <button class="ui-toggle on" id="toggle-hb" type="button">Terror Heartbeat</button>
             <button class="ui-toggle on" id="toggle-night" type="button">Bloodmoon Night</button>
           </div>
         </div>
 
-        <div class="hud-stage hud-uraya night-tint" id="hud-stage">
+        <div class="ui-sys-bar">
+          <div class="sys-pills" id="sys-pills">
+            <button class="sys-pill active" data-sys="combat" type="button">1. V Rising Core HUD</button>
+            <button class="sys-pill" data-sys="skillcheck" type="button">2. Forge / Altar Skill Check</button>
+            <button class="sys-pill" data-sys="homestead" type="button">3. Marry &amp; Gear Family Troops</button>
+            <button class="sys-pill" data-sys="ledger" type="button">4. Crime Ledger &amp; Silver Trade</button>
+            <button class="sys-pill" data-sys="werewolf" type="button">5. Werewolf Traitor POV</button>
+          </div>
+          <span style="font-size:0.76rem;color:var(--muted);" id="sys-hint">V Rising minimal HUD · zero corner clutter, only show what's needed right now</span>
+        </div>
+
+        <div class="hud-stage hud-uraya night-tint heartbeat-on" id="hud-stage">
           <img class="hud-bg" id="hud-bg" src="assets/moodboard/hero-uraya.jpg" alt="Theme HUD Preview Backdrop" />
           <div class="hud-vignette"></div>
 
           <div class="hud-layer">
-            <!-- Top Row -->
+            <!-- Top-Center ONLY (V Rising Minimal: zero left/right corner walls) -->
             <div class="hud-top">
-              <div class="hud-top-left">
-                <div class="hud-dial" id="hud-dial">
-                  <span class="dial-orb" id="hud-orb">☾</span>
-                  <div>
-                    <div id="hud-phase-title">NIGHT 3 · BLOODMOON</div>
-                    <div style="font-size:0.65rem;opacity:0.75;" id="hud-phase-sub">01:42 UNTIL DAWN</div>
-                  </div>
-                </div>
-                <div class="hud-alert" id="hud-alert">🐾 Watchdog barking at West Gate!</div>
+              <div class="vr-phase" id="hud-dial">
+                <span id="hud-orb">☾</span>
+                <span id="hud-phase-title">NIGHT 3 · 01:42</span>
               </div>
 
-              <div class="hud-top-center">
-                <div class="hud-boss" id="hud-boss">
-                  <div class="boss-name-row">
-                    <span id="hud-boss-name">ABYSSAL SPORE STAG</span>
-                    <span class="boss-sub" id="hud-boss-sub">APEX TIER I · 64%</span>
-                  </div>
-                  <div class="boss-bar-track">
-                    <div class="boss-bar-fill" id="hud-boss-fill"></div>
-                  </div>
-                </div>
+              <div class="vr-boss" id="hud-boss">
+                <div class="vr-boss-name" id="hud-boss-name">ABYSSAL SPORE STAG</div>
+                <div class="vr-boss-track"><div class="vr-boss-fill" id="hud-boss-fill"></div></div>
               </div>
 
-              <div class="hud-top-right">
-                <div class="hud-panel" id="hud-objective">
-                  <div class="hud-panel-title" id="hud-obj-title">VALLEY OBJECTIVE</div>
-                  <div id="hud-obj-line1">• Siphon or Guard Boss Altar</div>
-                  <div id="hud-obj-line2" style="opacity:0.8;">• Family: 2/2 Sheltered Inside</div>
-                </div>
-              </div>
+              <div class="vr-ping" id="hud-alert">🐾 Watchdog barking at West Gate</div>
             </div>
 
-            <!-- Center Interactive Family Radial Command Wheel -->
+            <!-- Center Interactive Family Radial Command Wheel (Hidden unless [Tab] held) -->
             <div class="hud-center">
               <div class="radial-wheel hidden" id="hud-wheel">
-                <div class="wheel-slice" data-order="Tend Crops &amp; Livestock">
-                  <span style="font-size:1.15rem;">🌾</span>
-                  <span>Tend Crops</span>
+                <div class="wheel-slice" data-order="Guard Gate &amp; Barricades">
+                  <span style="font-size:1.15rem;">🛡️</span>
+                  <span>Guard Gate</span>
                 </div>
                 <div class="wheel-slice active-order" data-order="Man Watchtower Crossbow">
                   <span style="font-size:1.15rem;">🏹</span>
-                  <span>Man Crossbow</span>
+                  <span>Man Tower</span>
                 </div>
-                <div class="wheel-slice" data-order="Smelt Silver &amp; Craft Bolts">
-                  <span style="font-size:1.15rem;">⚒️</span>
-                  <span>Mine / Smith</span>
+                <div class="wheel-slice" data-order="Follow Me to Boss Fight">
+                  <span style="font-size:1.15rem;">⚔️</span>
+                  <span>Boss Escort</span>
                 </div>
                 <div class="wheel-slice" data-order="Shelter &amp; Bar Doors">
                   <span style="font-size:1.15rem;">🚪</span>
-                  <span>Shelter Inside</span>
+                  <span>Shelter</span>
                 </div>
-                <div class="wheel-hub">FAMILY<br />ORDER</div>
+                <div class="wheel-hub">SQUAD<br />ORDER</div>
               </div>
             </div>
 
-            <!-- Bottom Row -->
-            <div class="hud-bottom">
-              <div class="hud-vitals">
-                <div class="vital-row">
-                  <span class="vital-label">HEALTH</span>
-                  <div class="vital-track"><div class="vital-fill vital-hp" style="width:78%;"></div></div>
-                  <span>156</span>
+            <!-- Bottom-Center V Rising Cluster (Orbs + Tight Skillbar + Tiny Family Pips) -->
+            <div class="vr-bottom">
+              <div class="vr-cluster">
+                <div class="vr-orb-wrap">
+                  <div class="vr-orb" title="Health">
+                    <div class="vr-orb-liquid vr-hp-liq" style="height:78%;"></div>
+                    <span class="vr-orb-val">156</span>
+                    <span class="vr-orb-sub">HP</span>
+                  </div>
+                  <div class="vr-stam-bar" title="Stamina"><div class="vr-stam-fill"></div></div>
                 </div>
-                <div class="vital-row">
-                  <span class="vital-label">STAMINA</span>
-                  <div class="vital-track"><div class="vital-fill vital-stam" style="width:62%;"></div></div>
-                  <span>94</span>
+
+                <div class="vr-skills">
+                  <div class="vr-slot equipped" title="Primary Weapon">
+                    <span class="vr-key">LMB</span>
+                    <span id="slot1-icon">⚔️</span>
+                  </div>
+                  <div class="vr-slot" title="Timed Parry / Block">
+                    <span class="vr-key">RMB</span>
+                    <span>🛡️</span>
+                  </div>
+                  <div class="vr-slot" title="Dodge Roll / Vault">
+                    <span class="vr-key">SPC</span>
+                    <span>💨</span>
+                  </div>
+                  <div class="vr-slot" title="Ranged Crossbow">
+                    <span class="vr-key">Q</span>
+                    <span>🏹</span>
+                    <span class="vr-cnt">9</span>
+                  </div>
+                  <div class="vr-slot" title="Witchfire Lantern (Blind / Tracks)">
+                    <span class="vr-key">F</span>
+                    <span id="slot3-icon">💠</span>
+                  </div>
+                  <div class="vr-slot" title="Red Distress Flare">
+                    <span class="vr-key">R</span>
+                    <span>🧨</span>
+                    <span class="vr-cnt">2</span>
+                  </div>
                 </div>
-                <div class="vital-row">
-                  <span class="vital-label" id="hud-extra-label">BLOOD</span>
-                  <div class="vital-track"><div class="vital-fill vital-extra" style="width:70%;"></div></div>
-                  <span id="hud-extra-val">70%</span>
+
+                <div class="vr-orb-wrap">
+                  <div class="vr-orb" title="Theme Resource / Role Meter">
+                    <div class="vr-orb-liquid vr-res-liq" style="height:72%;"></div>
+                    <span class="vr-orb-val" id="hud-extra-val">74%</span>
+                    <span class="vr-orb-sub" id="hud-extra-label">ETHER</span>
+                  </div>
+                  <div class="vr-pips" title="Family Squad Status: Spouse (Shield) · Apprentice (Bow)">
+                    <span class="vr-pip" id="pip-spouse" title="Spouse: Guarding Gate">🛡️</span>
+                    <span class="vr-pip" id="pip-kid" title="Apprentice: Manning Tower">🏹</span>
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
 
-              <div class="hud-voice" id="hud-voice">
-                <span style="color:#63e6be;">●</span> PROX VOICE: "Flare up West—who's missing?!"
+          <!-- SYSTEM 2 OVERLAY: PLAYABLE SKILL CHECK -->
+          <div class="sys-overlay" id="sys-skillcheck">
+            <div class="mock-modal">
+              <div class="mock-modal-head">
+                <span class="mock-modal-title">⚒️ Forge / Altar Skill Check (Contextual Only)</span>
+                <span style="font-size:0.75rem;opacity:0.8;">Press Space or Click</span>
               </div>
+              <div class="sc-wrap">
+                <div class="sc-ring">
+                  <div class="sc-needle" id="sc-needle"></div>
+                  <div class="sc-inner">
+                    <span style="font-size:1.1rem;">⚒️</span>
+                    <span id="sc-prog">62%</span>
+                    <span style="font-size:0.66rem;opacity:0.75;">GOLD = +15%</span>
+                  </div>
+                </div>
+                <div class="sc-side">
+                  <div>Only appears while actively forging silver, repairing a gate, or channeling a Boss Altar.</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="mock-btn" id="sc-hit-btn" type="button">⚡ Hit Check [Space]</button>
+                    <button class="mock-btn danger" id="sc-sab-btn" type="button">😈 Werewolf Sabotage</button>
+                  </div>
+                  <div class="sc-result" id="sc-result" style="color:var(--witchfire);">Try hitting the gold sliver!</div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-              <div class="hud-hotbar" id="hud-hotbar">
-                <div class="slot equipped">
-                  <span class="slot-key">1</span>
-                  <span id="slot1-icon">⚔️</span>
-                  <span class="slot-sub" id="slot1-lbl">Silver</span>
+          <!-- SYSTEM 3 OVERLAY: MARRY, RAISE & GEAR UP FAMILY TROOPS -->
+          <div class="sys-overlay" id="sys-homestead">
+            <div class="mock-modal">
+              <div class="mock-modal-head">
+                <span class="mock-modal-title">💍 Marry, Raise Kids &amp; Gear Up Family Troops</span>
+                <span style="font-size:0.75rem;color:var(--amber);">Armory Rack · 3-Day Flow</span>
+              </div>
+              <div class="mock-grid-2">
+                <div class="mock-tile">
+                  <strong>1 · Court &amp; Marry (Day 1 — Town Square)</strong>
+                  <span style="opacity:0.82;">Give 1 favor (<em>20g Dowry</em>, <em>3 Wheat</em>, or <em>1 Wolf Pelt</em>) to a villager → moves home, <strong>+50% craft speed</strong>, unlocks Armory Rack.</span>
+                  <button class="mock-btn" data-hs-up="💍 Married! Spouse moved in (+50% Forge &amp; Armory unlocked)." type="button">💍 Complete Courtship Favor</button>
                 </div>
-                <div class="slot">
-                  <span class="slot-key">2</span>
-                  <span>🏹</span>
-                  <span class="slot-sub">Bolts 9</span>
+                <div class="mock-tile">
+                  <strong>2 · Kids → Armed Troops (Day 2 → Day 3)</strong>
+                  <span style="opacity:0.82;"><strong>Day 2 Child:</strong> Waters crops &amp; hauls wood (non-combat). <strong>Day 3 Apprentice:</strong> Matures into full equippable soldier!</span>
+                  <button class="mock-btn" data-hs-up="⚔️ Apprentice graduated! Ready to equip Iron/Silver gear." type="button">📈 Preview Day 3 Apprentice</button>
                 </div>
-                <div class="slot">
-                  <span class="slot-key">F</span>
-                  <span id="slot3-icon">🏮</span>
-                  <span class="slot-sub" id="slot3-lbl">Lantern</span>
+                <div class="mock-tile">
+                  <strong>3 · Family Armory Rack (Equip Gear)</strong>
+                  <span id="armory-status" style="opacity:0.9;">Spouse: <em>Iron Halberd + Mail</em> · Kid: <em>Silver Crossbow</em></span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="mock-btn" id="gear-iron-btn" type="button">⛓️ Equip Iron Kit</button>
+                    <button class="mock-btn" id="gear-silver-btn" type="button">✨ Equip Silver Kit</button>
+                  </div>
                 </div>
-                <div class="slot">
-                  <span class="slot-key">R</span>
-                  <span>🧨</span>
-                  <span class="slot-sub">Flare 2</span>
+                <div class="mock-tile">
+                  <strong>4 · Deploy Squad + Base Chase Loops</strong>
+                  <span style="opacity:0.82;">Order geared family to <strong>Guard Gate</strong>, <strong>Man Tower</strong>, or <strong>Follow You to Boss Fights</strong> + build 2× DbD Stun Barricades.</span>
+                  <button class="mock-btn" data-hs-up="🛡️ Family Squad marching with you to the Boss Altar!" type="button">⚔️ March Family Squad Out</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SYSTEM 4 OVERLAY: MORNING CRIME LEDGER & SILVER HANDSHAKE -->
+          <div class="sys-overlay" id="sys-ledger">
+            <div class="mock-modal">
+              <div class="mock-modal-head">
+                <span class="mock-modal-title">📜 Town Square Morning Crime Ledger &amp; Silver Trade</span>
+                <span style="font-size:0.75rem;color:var(--witchfire);">Zero Vote Menus · Physical Proof</span>
+              </div>
+              <div class="mock-grid-2">
+                <div class="mock-tile">
+                  <strong>Overnight Valley Events (Dawn Day 3)</strong>
+                  <span>• <strong>01:14</strong> — North Farm lost 2 sheep; gate clawed</span>
+                  <span>• <strong>01:40</strong> — Red Distress Flare fired near West Woods</span>
+                  <span>• <strong>02:05</strong> — South Kennel Watchdog poisoned</span>
+                  <span>• <strong>02:22</strong> — Bloody pawprints end at Cold Creek</span>
+                </div>
+                <div class="mock-tile">
+                  <strong>🤝 Live Silver Handshake Trade Test</strong>
+                  <span style="opacity:0.82;">Handing over Silver Ingots forces physical contact—ungloved Werewolves visibly steam &amp; flinch (1 HP)!</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="mock-btn" id="trade-clean-btn" type="button">Test Settler Trade</button>
+                    <button class="mock-btn danger" id="trade-wolf-btn" type="button">Test Werewolf Trade</button>
+                  </div>
+                  <div id="trade-result" style="font-size:0.78rem;font-weight:700;margin-top:4px;color:var(--amber);">Click a test to see the diegetic tell.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SYSTEM 5 OVERLAY: WEREWOLF ASYMMETRIC HUNT POV -->
+          <div class="sys-overlay" id="sys-werewolf">
+            <div class="mock-modal">
+              <div class="mock-modal-head">
+                <span class="mock-modal-title" style="color:#ff858e;">🐺 Werewolf Asymmetric Hunt &amp; Sabotage HUD</span>
+                <span style="font-size:0.75rem;color:#ff9ba3;">BLOOD ESSENCE: 340 / 500 · DECOY HEARTH: LIT</span>
+              </div>
+              <div class="mock-grid-2">
+                <div class="mock-tile">
+                  <strong>Apex Boss Evolution Tree (Siphoned)</strong>
+                  <span style="color:var(--witchfire);">✓ Tier I (Stag): Fence Leap &amp; Wall-Climb</span>
+                  <span style="color:var(--witchfire);">✓ Tier II (Matriarch): Blood Scent Heartbeats</span>
+                  <span style="opacity:0.7;">☐ Tier III (Warden): Pack Call (2 Spectral Wolves)</span>
+                  <span style="opacity:0.7;">☐ Tier IV (Patriarch): Full Alpha Bloodmoon</span>
+                </div>
+                <div class="mock-tile">
+                  <strong>Cover Identity &amp; Sabotage Kit</strong>
+                  <span style="color:#ffb6bc;">⚠ Bloody Boots Active — Wash in Creek before Dawn!</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                    <button class="mock-btn danger" data-wolf-act="Decoy Hearth lit — chimney smoking while you hunt!" type="button">🔥 Decoy Hearth</button>
+                    <button class="mock-btn danger" data-wolf-act="Fake Red Distress Flare fired to bait neighbors outside!" type="button">🧨 Fake Flare</button>
+                    <button class="mock-btn danger" data-wolf-act="Channeling 2s Apex Blood Siphon on boss corpse…" type="button">🩸 Boss Siphon</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1695,8 +2270,90 @@
 
         <div class="ui-notes-bar">
           <div id="ui-style-note"><strong>Uraya UI Language:</strong> Translucent abyssal glass panels with cyan/magenta bioluminescent border glow &amp; faceted crystal eclipse orb.</div>
-          <div style="font-size:0.8rem;color:var(--amber);">Tip: Toggle <strong>Family Wheel [Tab]</strong> and click any slice to test orders!</div>
+          <div style="font-size:0.8rem;color:var(--amber);">Switch all <strong>5 Themes</strong> above and test all <strong>5 Core Systems</strong> live!</div>
         </div>
+      </div>
+    </section>
+
+    <!-- 3. VISUAL GAMEPLAY FLOW STORYBOARD CHARTS (CODEX) -->
+    <section id="storyboards">
+      <div class="section-head">
+        <h2>03. Core Gameplay Flow — Visual Storyboard Charts</h2>
+        <p>Step-by-step visual flowcharts showing how Day/Night progression, DbD chases, basebuilding loops, and social deduction connect. Click any chart to zoom.</p>
+      </div>
+
+      <div class="story-stack">
+        <article class="story-card">
+          <img src="assets/storyboards/01-day-night-core-loop.jpg" alt="6-Panel Core Day-Night Match Loop Storyboard" />
+          <div class="story-body">
+            <div class="board-tag">Storyboard 01 · The 30-Minute Match Arc</div>
+            <h3>Dawn Trade → Homestead Loops → Boss Fight → Dusk Bell → Night Chase → Silver Showdown</h3>
+            <div class="story-steps">
+              <div class="story-step"><strong>1 · Dawn Ledger &amp; Trade</strong>Read overnight crimes on Town Board, court spouse, trade silver hand-to-hand.</div>
+              <div class="story-step"><strong>2 · Build &amp; Assign Family</strong>Upgrade plot sockets (barricades, vaults, watchtower) &amp; order family workers.</div>
+              <div class="story-step"><strong>3 · Summon Apex Boss</strong>Leave safety to fight 1 of 4 bosses; watch who lingers on the body to siphon!</div>
+              <div class="story-step"><strong>4 · Dusk Bell Sprint</strong>45s cathedral bell warning—race home, bar gates, light torches, shelter kids.</div>
+              <div class="story-step"><strong>5 · Night DbD Chase</strong>24m heartbeat, vault windows, slam timber barricades, fire flares, rescue allies.</div>
+              <div class="story-step"><strong>6 · Bloodmoon Showdown</strong>Forge True Silver blades or Chain-Trial the suspect at the Town Silver Stake.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <img src="assets/storyboards/02-dbd-chase-and-pvp-flow.jpg" alt="4-Panel DbD Chase, Basebuilding Loops and Small PvP Storyboard" />
+          <div class="story-body">
+            <div class="board-tag">Storyboard 02 · Basebuilding × DbD Chase × Small PvP</div>
+            <h3>Heartbeat Chase → Barricade Stun → Blood Totem Lantern Save → Chain-Trial PvP</h3>
+            <div class="story-steps">
+              <div class="story-step"><strong>1 · Terror Radius &amp; Tracks</strong>Rising 24m heartbeat + red gaze in fog; sprinting leaves glowing scratch marks.</div>
+              <div class="story-step"><strong>2 · Built Barricade Stun</strong>Vault your barn window &amp; slam a built timber pallet on the Werewolf (2.5s stun).</div>
+              <div class="story-step"><strong>3 · Totem Rescue &amp; Blind</strong>1st down hangs on a 45s sky-beam Blood Totem—allies blind the beast with Witchfire!</div>
+              <div class="story-step"><strong>4 · Suspect Chain-Trial</strong>Non-silver PvP downs a suspect; chain &amp; drag them to the Town Square Silver Stake.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <img src="assets/storyboards/03-werewolf-sabotage-and-deduction.jpg" alt="4-Panel Werewolf Sabotage vs Tactile Deduction Storyboard" />
+          <div class="story-body">
+            <div class="board-tag">Storyboard 03 · Cat-and-Mouse Sabotage vs. Tactile Clues</div>
+            <h3>Skill-Check Sabotage → Silver Burn &amp; Watchdog → Creek Wash-Off → Boss Siphon</h3>
+            <div class="story-steps">
+              <div class="story-step"><strong>1 · Forge Skill-Check Bomb</strong>Werewolf deliberately blows a timing check (<em>CLANG!</em> + smoke) to stall silver crafting.</div>
+              <div class="story-step"><strong>2 · Silver Sizzle &amp; Dog</strong>Silver trade steams ungloved hands while kennel watchdogs bark at their boots.</div>
+              <div class="story-step"><strong>3 · Creek Wash &amp; Decoy</strong>Must wash bloody boots in a river before dawn while a Decoy Hearth smokes at home.</div>
+              <div class="story-step"><strong>4 · Boss Corpse Siphon</strong>2-second channel on a downed Apex Boss unlocks Wall-Climb, Blood Scent &amp; Pack Call.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. GAMEPLAY & MECHANICS VARIATIONS — LIVE TEAM VOTE (ISSUE #2) -->
+    <section id="gameplay-vote">
+      <div class="section-head">
+        <h2>04. Gameplay &amp; Mechanics Variations — Live Team Vote</h2>
+        <p>Vote live on the 4 core design forks (backed by <strong>GitHub Issue #2</strong>). Every 👍 click shows voter names &amp; avatars here automatically.</p>
+      </div>
+
+      <div class="vote-dashboard" style="margin-bottom:20px;">
+        <div class="vote-dash-top" style="margin-bottom:0;">
+          <div class="vote-status">
+            <span class="live-dot"></span>
+            <span id="mech-tally-status">Syncing live mechanics votes from GitHub Issue #2…</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="edit-btn" id="refresh-mech-btn" type="button">↻ Refresh Mechanics Votes</button>
+            <a class="edit-btn" href="https://github.com/Eng1879/bloodmoon-homestead/issues/2" target="_blank" rel="noopener">Open Mechanics Poll (#2) ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fork-grid" id="fork-grid"></div>
+
+      <div class="recipe-banner">
+        <div><strong>Current Leading Game Recipe:</strong> <span id="winning-recipe" style="color:var(--witchfire);">Blood Totem Rescues · Balanced 40/35/25 · 30-Min Blitz · Valheim Weighty Combat</span></div>
+        <a class="edit-btn" href="https://github.com/Eng1879/bloodmoon-homestead/issues/2" target="_blank" rel="noopener">Discuss / Propose Variant on Issue #2 ↗</a>
       </div>
     </section>
 
@@ -2548,22 +3205,16 @@
       const t = THEMES.find(x => x.id === id) || THEMES[0];
       activeHudTheme = t.id;
       const stage = document.getElementById('hud-stage');
-      stage.className = `hud-stage ${t.hud.cssClass} ${hudNightMode ? 'night-tint' : 'day-tint'}`;
+      const hb = document.getElementById('toggle-hb').classList.contains('on');
+      stage.className = `hud-stage ${t.hud.cssClass} ${hudNightMode ? 'night-tint' : 'day-tint'}${hb ? ' heartbeat-on' : ''}`;
       document.getElementById('hud-bg').src = t.heroImg;
       document.getElementById('hud-boss-name').textContent = t.hud.bossName;
-      document.getElementById('hud-boss-sub').textContent = t.hud.bossSub;
       document.getElementById('hud-alert').textContent = t.hud.alert;
-      document.getElementById('hud-obj-title').textContent = t.hud.objTitle;
-      document.getElementById('hud-obj-line1').textContent = t.hud.obj1;
-      document.getElementById('hud-obj-line2').textContent = t.hud.obj2;
       document.getElementById('hud-extra-label').textContent = t.hud.extraLabel;
       document.getElementById('hud-extra-val').textContent = t.hud.extraVal;
       document.getElementById('slot1-icon').textContent = t.hud.slot1Icon;
-      document.getElementById('slot1-lbl').textContent = t.hud.slot1Lbl;
       document.getElementById('slot3-icon').textContent = t.hud.slot3Icon;
-      document.getElementById('slot3-lbl').textContent = t.hud.slot3Lbl;
-      document.getElementById('hud-voice').innerHTML = `<span style="color:#63e6be;">●</span> ${escapeHtml(t.hud.voice)}`;
-      document.getElementById('ui-style-note').innerHTML = t.hud.note;
+      document.getElementById('ui-style-note').innerHTML = t.hud.note + ' <em>(V Rising minimal layout: zero corner boxes, only essential orbs &amp; skillbar.)</em>';
       renderHudTabs();
     }
 
@@ -2582,23 +3233,289 @@
       document.getElementById('hud-alert').classList.toggle('hidden', !this.classList.contains('on'));
     });
 
+    document.getElementById('toggle-hb').addEventListener('click', function () {
+      this.classList.toggle('on');
+      document.getElementById('hud-stage').classList.toggle('heartbeat-on', this.classList.contains('on'));
+    });
+
     document.getElementById('toggle-night').addEventListener('click', function () {
       hudNightMode = !hudNightMode;
       this.classList.toggle('on', hudNightMode);
       this.textContent = hudNightMode ? 'Bloodmoon Night' : 'Day Market';
       document.getElementById('hud-orb').textContent = hudNightMode ? '☾' : '☀';
-      document.getElementById('hud-phase-title').textContent = hudNightMode ? 'NIGHT 3 · BLOODMOON' : 'DAY 3 · TOWN MARKET';
-      document.getElementById('hud-phase-sub').textContent = hudNightMode ? '01:42 UNTIL DAWN' : '03:18 UNTIL DUSK BELL';
-      setHudTheme(activeHudTheme);
+      document.getElementById('hud-phase-title').textContent = hudNightMode ? 'NIGHT 3 · 01:42' : 'DAY 3 · 03:18';
+      const stage = document.getElementById('hud-stage');
+      stage.classList.toggle('night-tint', hudNightMode);
+      stage.classList.toggle('day-tint', !hudNightMode);
+    });
+
+    // 5-System Mock UI Switcher
+    const SYS_HINTS = {
+      combat: 'V Rising minimal HUD · zero corner boxes, only essential orbs, skillbar & squad pips',
+      skillcheck: 'Contextual DbD timing check · only appears while forging or channeling an altar',
+      homestead: 'Court & marry Day 1 → Kid chores Day 2 → Gear up Apprentice as armed troop Day 3',
+      ledger: 'Morning Crime Ledger clues + test the live Silver Handshake sizzle tell',
+      werewolf: 'Asymmetric Werewolf POV · Boss Siphon tree, Decoy Hearth & creek wash timer'
+    };
+    let activeSys = 'combat';
+
+    function setMockSystem(sys) {
+      activeSys = sys;
+      document.querySelectorAll('#sys-pills .sys-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.sys === sys);
+      });
+      document.querySelectorAll('.sys-overlay').forEach(ov => ov.classList.remove('active'));
+      if (sys !== 'combat') {
+        const target = document.getElementById(`sys-${sys}`);
+        if (target) target.classList.add('active');
+      }
+      document.getElementById('sys-hint').textContent = SYS_HINTS[sys] || '';
+    }
+
+    document.querySelectorAll('#sys-pills .sys-pill').forEach(btn => {
+      btn.addEventListener('click', () => setMockSystem(btn.dataset.sys));
+    });
+
+    // Playable DbD Skill Check Needle
+    let scAngle = 0;
+    let scProgress = 62;
+    function tickSkillCheck() {
+      if (activeSys === 'skillcheck') {
+        scAngle = (scAngle + 3.2) % 360;
+        const needle = document.getElementById('sc-needle');
+        if (needle) needle.style.transform = `rotate(${scAngle}deg)`;
+      }
+      requestAnimationFrame(tickSkillCheck);
+    }
+    requestAnimationFrame(tickSkillCheck);
+
+    function triggerSkillCheck() {
+      const resEl = document.getElementById('sc-result');
+      const progEl = document.getElementById('sc-prog');
+      if (scAngle >= 255 && scAngle <= 275) {
+        scProgress = Math.min(100, scProgress + 15);
+        resEl.style.color = '#f2a65a';
+        resEl.textContent = '★ GREAT SKILL CHECK! (+15% Silver Forge Speed)';
+      } else if (scAngle >= 208 && scAngle < 255) {
+        scProgress = Math.min(100, scProgress + 8);
+        resEl.style.color = '#63e6be';
+        resEl.textContent = '✓ GOOD SKILL CHECK (+8% Progress)';
+      } else {
+        scProgress = Math.max(0, scProgress - 10);
+        resEl.style.color = '#e63946';
+        resEl.textContent = '💥 CLANG! Missed check — noise & smoke pinged across the valley!';
+      }
+      if (scProgress >= 100) {
+        progEl.textContent = 'SILVER FORGED! (100%)';
+        setTimeout(() => { scProgress = 45; progEl.textContent = 'PROGRESS 45%'; }, 1600);
+      } else {
+        progEl.textContent = `PROGRESS ${scProgress}%`;
+      }
+    }
+
+    document.getElementById('sc-hit-btn').addEventListener('click', triggerSkillCheck);
+    document.getElementById('sc-sab-btn').addEventListener('click', () => {
+      scProgress = Math.max(0, scProgress - 18);
+      document.getElementById('sc-prog').textContent = `PROGRESS ${scProgress}%`;
+      const resEl = document.getElementById('sc-result');
+      resEl.style.color = '#ff6b78';
+      resEl.textContent = '😈 SABOTAGED! Forge exploded (-18% & fake accident alibi ready).';
+    });
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space' && activeSys === 'skillcheck' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        triggerSkillCheck();
+      }
+    });
+
+    // Homestead / Ledger / Werewolf Mock UI Buttons
+    document.querySelectorAll('[data-hs-up]').forEach(btn => {
+      btn.addEventListener('click', () => showToast(btn.dataset.hsUp));
+    });
+    document.querySelectorAll('[data-wolf-act]').forEach(btn => {
+      btn.addEventListener('click', () => showToast(btn.dataset.wolfAct));
+    });
+    document.getElementById('trade-clean-btn').addEventListener('click', () => {
+      const el = document.getElementById('trade-result');
+      el.style.color = '#63e6be';
+      el.textContent = '✓ CLEAN HANDSHAKE: Silver ingot traded calmly with zero reaction.';
+    });
+    document.getElementById('trade-wolf-btn').addEventListener('click', () => {
+      const el = document.getElementById('trade-result');
+      el.style.color = '#ff6b78';
+      el.textContent = '🔥 SILVER SIZZLE! White steam hissed off their palm (-1 HP flinch)!';
+    });
+
+    // Storyboard image lightbox
+    document.querySelectorAll('.story-card img').forEach(img => {
+      img.addEventListener('click', () => openLightbox(img.src));
+    });
+
+    /* ---- LIVE GAMEPLAY & MECHANICS VARIATIONS POLL (GITHUB ISSUE #2) ---- */
+    const MECH_ISSUE_URL = `https://github.com/${REPO}/issues/2`;
+    const MECH_API_URL = `https://api.github.com/repos/${REPO}/issues/2/comments?per_page=100`;
+
+    const FORKS = [
+      {
+        group: 'stakes',
+        tag: 'Fork A · Night Stakes & Elimination',
+        title: 'What Happens When a Settler Goes Down?',
+        options: [
+          { id: 'totem', commentId: 8247422919, title: 'DbD Blood Totem Rescues (Recommended)', desc: '1st/2nd down goes to a 45s crimson sky-beacon Blood Totem so allies can brave the night for clutch Witchfire Lantern rescues.' },
+          { id: 'thrall', commentId: 8247423179, title: 'Infected Pack Thralls', desc: 'Slain settlers rise on Night 3+ as Lesser Pack Wolves hunting alongside the Werewolf to accelerate endgame.' },
+          { id: 'refugee', commentId: 8247423419, title: 'Refugee Hired Hands', desc: 'Wiped homesteaders respawn in Town Square with zero gear to work under another player\'s roof (peak trust paranoia!).' }
+        ]
+      },
+      {
+        group: 'balance',
+        tag: 'Fork B · Pillar Weighting',
+        title: 'Basebuilding vs. PvP Chase vs. Deduction Split',
+        options: [
+          { id: 'balanced', commentId: 8247423633, title: 'Balanced 40 / 35 / 25 (Recommended)', desc: '40% Basebuilding & Family · 35% Bosses & DbD Chase PvP · 25% Tactile Social Deduction.' },
+          { id: 'action_heavy', commentId: 8247423845, title: 'Action-First 45 / 40 / 15', desc: 'Heavier Valheim boss hunts, homestead sieges & barricade chases; lighter werewolf suspicion.' },
+          { id: 'paranoia_heavy', commentId: 8247424096, title: 'Paranoia-First 30 / 30 / 40', desc: 'Deeper Morning Crime Ledger clues, poison sabotage, silver handshakes & Town Square chain-trials.' }
+        ]
+      },
+      {
+        group: 'pacing',
+        tag: 'Fork C · Session Length',
+        title: 'Target Match Duration & Growth Speed',
+        options: [
+          { id: 'blitz', commentId: 8247424360, title: '30-Min Streamable Blitz (Recommended)', desc: '4–5 brisk cycles (~4.5m Day / 2.5m Night), rapid family growth, full rags-to-silver arc in one stream segment.' },
+          { id: 'marathon', commentId: 8247424610, title: '60-Min Deep Survival', desc: 'Slower farming & trade economy, larger multi-tier fortresses, longer tense nights (6–8 cycles).' }
+        ]
+      },
+      {
+        group: 'combat',
+        tag: 'Fork D · Combat Feel',
+        title: 'Action Controls & Player Kits',
+        options: [
+          { id: 'valheim_weighty', commentId: 8247424860, title: 'Valheim Weighty Stamina (Recommended)', desc: 'Deliberate light/heavy swings, timed shield parries with stagger sparks, stamina dodge rolls, physics bow arc.' },
+          { id: 'dbd_snappy', commentId: 8247425209, title: 'Snappy DbD Chase & 2-Skill Kits', desc: 'Faster footwork, vault/barricade priority, specialization active skills (Bear Trap, Lantern Flash, Silver Dash).' }
+        ]
+      }
+    ];
+
+    let mechVoters = {};
+
+    function renderForks() {
+      const grid = document.getElementById('fork-grid');
+      if (!grid) return;
+      const winningParts = [];
+
+      grid.innerHTML = FORKS.map(fork => {
+        const counts = fork.options.map(o => (mechVoters[o.id] || []).length);
+        const total = counts.reduce((a, b) => a + b, 0);
+        const max = Math.max(...counts, 0);
+
+        const leaderOpt = max > 0
+          ? fork.options[counts.indexOf(max)]
+          : fork.options[0];
+        winningParts.push(leaderOpt.title.replace(/\s*\(Recommended\)/, ''));
+
+        return `
+          <div class="fork-card">
+            <div class="fork-head">
+              <div>
+                <div class="fork-tag">${fork.tag}</div>
+                <h3>${fork.title}</h3>
+              </div>
+              <span style="font-size:0.78rem;color:var(--muted);">${total} vote${total === 1 ? '' : 's'}</span>
+            </div>
+            ${fork.options.map((opt, idx) => {
+              const voters = mechVoters[opt.id] || [];
+              const pct = total > 0 ? Math.round((voters.length / total) * 100) : 0;
+              const isLead = max > 0 && voters.length === max;
+              const chips = voters.length > 0
+                ? voters.map(v => `<a class="voter-chip" href="https://github.com/${encodeURIComponent(v.login)}" target="_blank" rel="noopener">${v.avatar ? `<img src="${v.avatar}" alt="" />` : ''}<span>@${escapeHtml(v.login)}</span></a>`).join('')
+                : `<span class="voter-chip empty">Be first to 👍 vote</span>`;
+              return `
+                <div class="fork-opt${isLead ? ' leading' : ''}">
+                  <div class="fork-opt-top">
+                    <span class="fork-opt-title">${isLead ? '👑 ' : ''}${opt.title}</span>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="tally-count" style="font-size:0.78rem;">${voters.length} (${pct}%)</span>
+                      <a class="fork-vote-btn" href="${MECH_ISSUE_URL}#issuecomment-${opt.commentId}" target="_blank" rel="noopener">👍 Vote ↗</a>
+                    </div>
+                  </div>
+                  <div class="fork-opt-desc">${opt.desc}</div>
+                  <div class="tally-track"><div class="tally-fill" style="width:${pct}%;background:${isLead ? '#63e6be' : '#f2a65a'};"></div></div>
+                  <div class="voter-chips">${chips}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      const recipeEl = document.getElementById('winning-recipe');
+      if (recipeEl) recipeEl.textContent = winningParts.join(' · ');
+    }
+
+    async function fetchMechVotes() {
+      const statusEl = document.getElementById('mech-tally-status');
+      if (statusEl) statusEl.textContent = 'Syncing live mechanics votes from GitHub Issue #2…';
+      try {
+        const res = await fetch(MECH_API_URL, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const comments = await res.json();
+        const toFetch = [];
+        const map = {};
+
+        comments.forEach(c => {
+          const m = (c.body || '').match(/<!--\s*GAMEPLAY_OPTION:([a-z_]+):([a-z_]+)\s*-->/i);
+          if (m) {
+            const id = m[2].toLowerCase();
+            map[id] = [];
+            if (c.reactions && c.reactions['+1'] > 0) toFetch.push({ id, commentId: c.id });
+          }
+        });
+
+        await Promise.all(toFetch.map(async item => {
+          const rRes = await fetch(`https://api.github.com/repos/${REPO}/issues/comments/${item.commentId}/reactions?per_page=100`, {
+            cache: 'no-store',
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!rRes.ok) return;
+          const rxList = await rRes.json();
+          const seen = new Set();
+          rxList.forEach(rx => {
+            if (rx.content !== '+1' || !rx.user || seen.has(rx.user.login)) return;
+            seen.add(rx.user.login);
+            map[item.id].push({ login: rx.user.login, avatar: rx.user.avatar_url || '' });
+          });
+        }));
+
+        mechVoters = map;
+        const total = Object.values(map).reduce((s, arr) => s + arr.length, 0);
+        if (statusEl) statusEl.textContent = `Live GitHub Mechanics Poll (#2) connected · ${total} verified vote${total === 1 ? '' : 's'}`;
+        renderForks();
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Vote directly on GitHub Issue #2 (${err.message}).`;
+        renderForks();
+      }
+    }
+
+    document.getElementById('refresh-mech-btn').addEventListener('click', fetchMechVotes);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') setTimeout(fetchMechVotes, 1400);
     });
 
     document.querySelectorAll('.wheel-slice').forEach(slice => {
       slice.addEventListener('click', () => {
         document.querySelectorAll('.wheel-slice').forEach(s => s.classList.remove('active-order'));
         slice.classList.add('active-order');
-        document.getElementById('hud-obj-line2').textContent = `• Family Order: ${slice.dataset.order}`;
-        showToast(`Family assigned: ${slice.dataset.order}`);
+        showToast(`Family Squad Order: ${slice.dataset.order}`);
       });
+    });
+
+    document.getElementById('gear-iron-btn').addEventListener('click', () => {
+      document.getElementById('armory-status').innerHTML = 'Spouse: <em>Iron Halberd + Iron Mail</em> · Kid: <em>Hunting Bow + Leather</em>';
+      showToast('Equipped Family Squad with Tier 2 Iron Gear!');
+    });
+    document.getElementById('gear-silver-btn').addEventListener('click', () => {
+      document.getElementById('armory-status').innerHTML = 'Spouse: <em>True Silver Halberd + Studded Mail</em> · Kid: <em>Silver Crossbow</em>';
+      showToast('✨ Equipped Family Squad with Tier 3 Silver-Hunter Gear!');
     });
 
     // Core board lightbox + swatches
@@ -2740,7 +3657,9 @@
 
     renderThemes();
     setHudTheme('uraya');
+    renderForks();
     fetchLiveVotes();
+    fetchMechVotes();
     loadDoc('docs/GDD.md');
   </script>
 </body>

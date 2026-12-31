@@ -111,13 +111,24 @@ Each homestead plot features **pre-placed upgrade sockets** (Perimeter Wall, Gat
 | **Tier 2 — Iron & Stone** | Mossy Stone Wall + Iron Gate + Watchtower | Resists basic claws; unlocks mounted crossbow turret manned by family. |
 | **Tier 3 — Silver Bastion** | Spiked Stone Keep + Silver Gate Bars + Witchfire Braziers | Burns Werewolf on contact; reveals stealthed approaches; fortress-grade defense. |
 
-### The Family Engine (Transylvania Heart)
-1. **Courtship (Day 1):** Visit the Tavern/Square; complete a quick errand or pay a gold dowry to marry an NPC villager who moves to your homestead.
-2. **Spouse Role:** Immediately boosts your chosen specialization output (+50%) and defends the gate with basic weapons.
-3. **Children → Apprentices (Day 2 → Day 3):**
-   * *Day 2 (Child):* Non-combatant; waters crops, feeds livestock, gathers sticks automatically. Must be ordered *Shelter Inside* at dusk.
-   * *Day 3 (Apprentice):* Adult worker who can smelt ore, craft bolts, or **man your Watchtower Crossbow** during night sieges.
-4. **The Stakes:** Leaving your plot unguarded at night risks the Werewolf breaching the gate and killing livestock/family—crushing your income and leaving gruesome crime-scene clues at dawn.
+### The Family-to-Troops Engine (Transylvania Heart)
+Marrying and raising kids isn't just passive gold—it's how you build your own **mini-garrison and boss-hunting squad**:
+
+1. **Courtship & Marriage (Day 1 — Town Square):**
+   * Talk to single NPC villagers in the Tavern or Market Square; each wants **one quick favor** (e.g., *20 Gold Dowry*, *3 Wheat Bundles*, or *1 Wolf Pelt*).
+   * Completing it triggers a quick village wedding bell chime—your **Spouse** moves into your Homestead, immediately boosting your workshop output by **+50%** and unlocking the **Family Armory Rack**.
+2. **Raising Kids → Armed Troops (Day 2 → Day 3):**
+   * **Day 2 (Child — Chore Helper):** Automatically waters crops, feeds chickens/sheep, and hauls timber to your sockets. Non-combatant—must be called inside at the Dusk Bell or they're vulnerable if walls fall.
+   * **Day 3 (Apprentice — Recruitable Troop):** Matures into a full-size squad member who can equip real forged weapons & armor!
+3. **Gearing Up Family as Troops (Family Armory Rack):**
+   * Walk up to your Homestead's **Armory Rack** and drop any extra crafted gear onto your **Spouse** or **Apprentice**:
+     * **Weapon Tiers:** *Pitchfork (Default)* → *Iron Spear / Hunting Bow* → *Silver Halberd / Silver-Tipped Crossbow*.
+     * **Armor Tiers:** *Tunic* → *Padded Leather* → *Iron / Silver-Studded Mail* (lets them survive Werewolf swipes!).
+   * **3 Tactical Troop Orders (Radial Wheel `[Tab]`):**
+     * **Guard Gate:** Patrols courtyard, engages breached Werewolf/minions, and repairs barricades.
+     * **Man Watchtower:** Climbs Tier 2+ tower to rain iron/silver bolts over your perimeter.
+     * **Follow Squad (Boss / Rescue Escort):** Marches out of your compound behind you to help fight Apex Bosses, escort ore carts, or raid Blood Totems—huge firepower, high stakes if ambushed!
+4. **The Stakes:** Leaving your plot unguarded at night risks the Werewolf breaching the gate and slaughtering livestock or ungeared family—crushing your economy and leaving gruesome crime-scene clues at dawn.
 
 ### Three Homestead Specializations (Driving Player Trade)
 Players pick one primary workshop socket on Day 1, forcing active town-square trading:
@@ -190,7 +201,24 @@ All 4 bosses run on a shared modular **Boss State Machine** (Idle/Roam → Teleg
 
 ---
 
-## 8. 1–8 Player Scaling (Judge & Streamer Mode)
+## 8. Core UI & HUD Systems Spec (V Rising Minimalist Philosophy)
+
+**Golden UX Rule:** *If information is not required at this exact second, DO NOT show it on screen.* No persistent quest walls, no top-corner clutter boxes, no cross-map nameplates.
+
+1. **V Rising Minimal Core HUD (Bottom-Center Cluster):**
+   * **Left Orb:** Liquid crimson **Health Orb** hugged by a sleek curved **Stamina arc**.
+   * **Center Bar:** 6 compact square ability/item slots (`LMB` Melee · `RMB` Parry · `SPC` Dodge · `Q` Ranged · `F` Lantern · `R` Flare) with crisp cooldown sweeps.
+   * **Right Orb:** Role-specific **Silver / Blood Essence Orb** + tiny circular **Family Troop Pips** (glanceable alive/role icons—zero text!).
+   * **Top-Center (Contextual Only):** Razor-thin `☾ 01:42` Sun/Moon phase pill; sleek single-line **Boss Health Bar** fades in *only* during active boss aggro.
+   * **World Edge Cues:** **24m Terror Radius Heartbeat** pulses subtly on screen edges; watchdog/flare cues appear as brief 3-second diegetic icons then disappear.
+2. **Skill-Check & Sabotage Ring (Appears Only While Interacting):** Snappy DbD-style timing ring on forges, gate repairs, and boss altars—**Gold Great Zone** (+15% speed), **White Good Zone**, and hidden **Werewolf `[X] Sabotage`** button.
+3. **Family Armory & Socket Panel (Appears Only at Hearth / Socket):** Clean visual flow for **Court/Marry → Kid Growth → Equipping Spouse & Apprentice as Armed Troops** + upgrading homestead barricade sockets.
+4. **Town Square Crime Ledger & Silver Handshake (Appears Only at Notice Board / Stall):** Overnight 3-bullet crime sheet + physical hand-to-hand Silver Trade view showing the 0.6s steam/flinch tell.
+5. **Werewolf Asymmetric Hunt POV:** Swaps the bottom-center cluster into crimson **Blood Essence Orb**, **4 Boss-Siphon Evolution pips**, and subtle **Bloody Boots / Decoy Hearth** status icons—staying just as clean and unobstructed.
+
+---
+
+## 9. 1–8 Player Scaling (Judge & Streamer Mode)
 
 * **6–8 Players (Flagship Mode):** 1 Player Werewolf, 5–7 Player Settlers. Full proximity-chat social deduction.
 * **2–5 Players (Small Squad Co-op):** Remaining homestead plots populated by **AI Homesteaders** (who farm, walk to town, lock up at dusk, and fire flares if attacked). Lobby host chooses **Hidden Player Werewolf** *or* **AI Werewolf Mode** (full PvE co-op mystery!).
