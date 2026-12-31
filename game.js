@@ -1,0 +1,414 @@
+/* Bloodmoon Homestead: step-by-step playable mockup.
+   Each step is data: a scene image, HUD settings, copy, and one interaction
+   (pick, ring, hold, mash). To change the walkthrough, edit SETTLER and WOLF. */
+const $ = (s, r = document) => r.querySelector(s);
+const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stage = $('#stage'), panel = $('#panel'), under = $('#under');
+
+const NAMES = ['Ilya', 'Radu', 'Vasil'], JOBS = ['mason', 'miller', 'trapper'];
+let S, role = null, at = 0, run = 0, press = null, release = null;
+
+function reset() {
+  S = { hp: 100, fam: '', post: '', coins: 2, wolf: Math.floor(Math.random() * 3), cleared: new Set(), known: false,
+    extra: 0, clean: true, weak: false, dull: false, wrong: false, susp: 10, blood: 0, alpha: 0, wide: false, log: [] };
+}
+const hurt = n => { S.hp = Math.max(steps()[at].final ? 0 : 20, S.hp - n); shake(); };
+const sus = n => { S.susp = Math.max(0, Math.min(100, Math.round(S.susp + n))); };
+const wolfName = () => NAMES[S.wolf];
+const innocents = () => [0, 1, 2].filter(i => i !== S.wolf);
+function clear(i) { S.cleared.add(i); if (innocents().every(x => S.cleared.has(x))) S.known = true; }
+function clearNext() { const i = innocents().find(x => !S.cleared.has(x)) ?? innocents()[0]; clear(i); return NAMES[i]; }
+function shake() { if (calm) return; stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
+const good = t => ({ t, k: 'good' }), bad = t => ({ t, k: 'bad' });
+
+/* ---------- the match, as a settler ---------- */
+const SETTLER = [
+  { rail: 'Build', img: 'build', x: 70, phase: 'Day 1', p: 8, goal: 'Raise the wall',
+    title: 'Raise your wall', does: 'Carry logs and stone to a marked spot, then hammer. No free-form snapping.',
+    why: 'Building takes seconds, and the werewolf always has a fair route in.',
+    hold: { key: 'E', label: 'Hold to hammer', secs: 1.6, tip: 'Hold the key or the button until the wall is up.' },
+    done: () => { S.log.push('Raised the wall'); return good('The wall stands, and you have a wooden barricade ready to drop at the gate.'); } },
+
+  { rail: 'Marry', img: 'market', x: 60, phase: 'Day 1', p: 38, goal: 'Win over Anya', title: 'Marry a villager',
+    does: 'Bring one gift. Your spouse moves in, speeds up your work and can take up arms.',
+    why: 'Family is your income and your garrison, so it is also what the werewolf comes for.',
+    pick: [
+      { b: 'A silver coin', s: 'You have two. Silver is also how you test a neighbour.', do: () => { S.coins--; return wed('One coin left for later.'); } },
+      { b: 'Three sheaves of wheat', s: 'You go into tomorrow’s fight hungry.', do: () => { S.hp -= 20; return wed('Supper was thin. You start tomorrow at 80 health.'); } },
+      { b: 'Your wolf pelt', s: 'The Stag’s altar wants pelts, so the Stag will be stronger.', do: () => { S.extra = 1; return wed('The Stag will take one more parry.'); } } ] },
+
+  { rail: 'Hunt', img: 'stag', x: 62, phase: 'Day 2', p: 40, goal: 'Parry its charge', slot: 1, boss: 'The Briar Stag',
+    title: 'Fight the Briar Stag', does: 'Bosses use clear wind-ups. Parry when the needle crosses the gold.',
+    why: 'You need its antlers to mine iron, so nobody can win by hiding at home.',
+    ring: { key: 'RMB', label: 'Parry', hits: () => 3 + S.extra, tip: 'Press when the needle is on gold. Space works too.', miss: () => hurt(12) },
+    done: m => good(m ? `The Stag falls. It caught you ${m === 1 ? 'once' : m + ' times'} on the way.` : 'Three clean parries. The Stag never touched you.'.replace('Three', S.extra ? 'Four' : 'Three')) },
+
+  { rail: 'Watch', img: 'siphon', x: 40, phase: 'Day 2', p: 50, goal: 'The Stag is dead', title: 'Someone stays by the body',
+    does: 'Loot, or watch who lingers. The werewolf needs two seconds with the corpse.',
+    why: 'The best moment of the day for greed is also the best moment for catching it.',
+    pick: [
+      { b: 'Watch the figure', s: 'Give up your share of the loot.', do: () => { const n = clearNext(); S.log.push(`Saw a hooded figure while ${n} stood beside you`); return good(`A hooded figure drinks from the antlers. ${n} is standing next to you, so it isn’t ${n}.`); } },
+      { b: 'Shout at them', s: 'Stop it now, learn nothing.', do: () => { S.weak = true; S.log.push('Interrupted the siphon'); return good('They bolt before the blood takes hold. The werewolf will be weaker at the end.'); } },
+      { b: 'Take the antlers', s: 'Better gear and more health.', do: () => { S.hp = Math.min(100, S.hp + 25); S.log.push('Looted while someone fed'); return { t: 'Good iron, and you patch yourself up. When you look round, the body has been drained.' }; } } ] },
+
+  { rail: 'Dusk', img: 'bell', x: 45, phase: 'Dusk', p: 62, goal: 'Get everyone inside', title: 'The bell rings',
+    does: 'You have 45 seconds to get home. Point at a post to send Anya there. Your son Petru hides on his own.',
+    why: 'Whoever is still out after the bell has some explaining to do.',
+    pick: [
+      { b: 'Anya guards the gate', s: 'She helps you slam the barricade.', do: () => { S.post = 'gate'; S.wide = true; return { t: 'Anya braces the gate. The barricade will be easier to time.' }; } },
+      { b: 'Anya mans the tower', s: 'Her crossbow covers your run.', do: () => { S.post = 'tower'; return { t: 'Anya climbs the tower with a crossbow. Hits will hurt less tonight.' }; } },
+      { b: 'Anya hides with Petru', s: 'They’re safe. You’re alone.', do: () => { S.post = 'house'; S.hp = Math.min(100, S.hp + 15); return { t: 'The door is barred, and Anya leaves you hot stew. You go out alone.' }; } } ] },
+
+  { rail: 'Run', img: 'run', x: 40, phase: 'Night 2', p: 74, goal: 'Get back to the gate', slot: 2, beat: 1, title: 'You hear a heartbeat',
+    does: 'The heartbeat starts when the werewolf is within 24 metres and quickens as it closes in.',
+    why: 'There is no radar. You get fear, a direction and a choice.',
+    pick: [
+      { b: 'Sprint for the gate', s: 'Fast, but running leaves marks it can follow.', do: () => { hurt(S.post === 'tower' ? 8 : 18); return bad(S.post === 'tower' ? 'It catches your back, but a bolt from the tower drives it off for a second.' : 'It follows your marks and rakes your back. The gate is ten steps away.'); } },
+      { b: 'Lantern out, walk', s: 'No marks, but it finds someone else.', do: () => { S.log.push('Walked home in the dark'); return { t: 'It loses you. Then Dragan the smith screams from the next farm, and it turns back towards you.' }; } } ] },
+
+  { rail: 'Barricade', img: 'barricade', x: 58, phase: 'Night 2', p: 80, goal: 'Drop the barricade', slot: 2, beat: 1, title: 'Slam the barricade',
+    does: 'Time the drop to stun it for 2.5 seconds.', why: 'The farm you built by day is the arena you fight in at night.',
+    ring: { key: 'Space', label: 'Drop it', hits: () => 1, tip: 'One good hit is all you need.', miss: () => { S.clean = false; hurt(S.post === 'tower' ? 8 : 15); } },
+    done: () => { S.log.push('Stunned the werewolf'); return good(S.clean ? 'A perfect hit. It reels away with a splinter deep in its hand.' : 'It takes a few tries, but the timber lands and the beast staggers off.'); } },
+
+  { rail: 'Rescue', img: 'totem', x: 55, phase: 'Night 2', p: 90, goal: 'Free Dragan', slot: 4, beat: 1, title: 'Save the smith',
+    does: 'Dragan is tied to a blood totem. His red beacon burns for 45 seconds. Hold the lantern on the beast to blind it.',
+    why: 'Going down means a rescue, so nobody sits out after the first night.',
+    hold: { key: 'F', label: 'Hold the beam', secs: 1.8, tip: 'Let go and the beam fades.' },
+    done: () => { S.log.push('Rescued Dragan the smith'); return good('It howls and flees blind. Dragan is alive, and he knows how to work silver.'); } },
+
+  { rail: 'Clues', img: 'market', x: 82, phase: 'Day 3', p: 5, goal: 'Follow one lead', title: 'Read the morning board', paper: 'Last night in the valley',
+    does: 'The town board lists what happened, never who did it. You have time to check one lead.',
+    why: 'Every dawn gives the table something real to argue about.',
+    pick: [
+      { b: 'Prints at the creek', s: 'Bloody pawprints end at the water.', do: () => { const n = clearNext(); S.log.push(`Boot prints didn’t fit ${n}`); return good(`The paws become boot prints. They’re far too big for ${n}.`); } },
+      { b: 'Splinters at your gate', s: 'Something was hurt there.', do: () => { if (!S.clean) return bad('Trampled snow and broken wood. A cleaner barricade hit would have left a mark on it.'); const n = clearNext(); S.log.push(`${n} has unmarked hands`); return good(`Whoever it was has a splinter in their hand. ${n} shows you both palms, unmarked.`); } },
+      { b: 'The dog that barked', s: 'It smelled blood on somebody.', do: () => { const i = innocents()[Math.floor(Math.random() * 2)]; clear(i); const two = [0, 1, 2].filter(x => x !== i).map(x => NAMES[x]); S.log.push(`The dog barked at ${two.join(' and ')}`); return good(`It barks at ${two.join(' and ')}. One of them went hunting. It ignores ${NAMES[i]}.`); } } ] },
+
+  { rail: 'Silver test', img: 'market', x: 45, phase: 'Day 3', p: 25, goal: 'Pay someone in silver', title: 'Shake hands with silver',
+    does: 'Hand a coin to a neighbour and watch their palm. Silver burns the werewolf.',
+    why: 'You accuse people by standing in front of them, not in a voting menu.', pick: silverOpts, repeat: true },
+
+  { rail: 'Forge', img: 'forge', x: 45, phase: 'Day 3', p: 45, goal: 'Forge a silver blade', slot: 0, title: 'Forge the silver',
+    does: 'Strike on gold. A miss rings across the valley and ruins the edge.',
+    why: 'Anyone can miss by accident. The werewolf can miss on purpose.',
+    ring: { key: 'LMB', label: 'Strike', hits: () => 2, tip: 'Two good strikes finish the blade.', miss: () => { S.dull = true; shake(); } },
+    done: () => { S.log.push(S.dull ? 'Forged a dull silver blade' : 'Forged a perfect silver blade'); return S.dull ? bad('The blade is done, but the edge is poor. It’ll take one more hit to kill.') : good('A perfect edge, and nobody in the valley heard you make it.'); } },
+
+  { rail: 'Accuse', img: 'trial', x: 45, phase: 'Day 4', p: 50, goal: 'Chain the werewolf', title: 'Name the werewolf',
+    does: 'Drag one neighbour to the silver stake. Check your notes first.',
+    why: 'If you’re wrong, an innocent dies and the werewolf grows stronger.',
+    pick: () => NAMES.map((n, i) => ({ b: `${n} the ${JOBS[i]}`, s: S.cleared.has(i) ? 'Your evidence clears them.' : S.known ? 'Everything points here.' : 'Still a suspect.', do: () => {
+      if (i === S.wolf) { S.log.push(`Chained ${n}, correctly`); return good(`${n} touches the stake and screams. The chains burst as the moon turns red.`); }
+      S.wrong = true; S.log.push(`Chained ${n}, who was innocent`); return bad(`${n} was innocent. Behind you, ${wolfName()} starts to laugh, and the moon turns red.`); } })) },
+
+  { rail: 'Bloodmoon', img: 'showdown', x: 50, phase: 'Bloodmoon', p: 97, goal: 'Finish it with silver', slot: 0, beat: 1, final: true, title: 'The Bloodmoon',
+    boss: () => `${wolfName()}, the werewolf`, does: 'Strike on gold. Every mistake you made this week is in this fight.',
+    why: 'Evidence, gear and family all pay off in one brawl.',
+    ring: { key: 'LMB', label: 'Strike', hits: () => 3 + S.wrong + S.dull - S.weak, tip: 'Misses cost you a lot of health.', miss: () => hurt(S.wrong ? 24 : 18) }, done: endSettler }
+];
+function wed(t) { S.fam = 'Anya'; S.post = 'house'; S.log.push('Married Anya'); return good(`Anya says yes. ${t}`); }
+function silverOpts() {
+  const o = NAMES.map((n, i) => ({ b: `Pay ${n}`, s: S.cleared.has(i) ? 'Already cleared.' : `The ${JOBS[i]}`, off: !S.coins || S.cleared.has(i), do: () => {
+    S.coins--;
+    if (i === S.wolf) { innocents().forEach(clear); S.known = true; S.log.push(`Silver burned ${n}`); return { t: `${n}’s palm hisses and smokes. They pull the sleeve down and hope you didn’t see.`, k: 'good', img: 'burn', stop: true }; }
+    clear(i); S.log.push(`Silver didn’t burn ${n}`); return good(`${n} pockets the coin. No smoke, no flinch.`); } }));
+  o.push({ b: 'Keep your silver', s: S.coins ? `${S.coins} left` : 'You have none left.', do: () => ({ t: 'You’ve seen enough. On to the forge.', stop: true }) });
+  return o;
+}
+function endSettler() {
+  const won = S.hp > 0;
+  return { end: won ? 'The valley is safe' : 'The valley falls',
+    t: won ? (S.wrong ? `${wolfName()} is dead, but so is an innocent neighbour.` : `You found ${wolfName()} and ended it with silver.`) : `${wolfName()} was the werewolf, and there’s nobody left to tell.` };
+}
+
+/* ---------- the match, as the werewolf ---------- */
+const WOLF = [
+  { rail: 'Sabotage', img: 'forge', x: 45, phase: 'Day 2', p: 12, goal: 'Slow the silver', title: 'Help at the forge, badly',
+    does: 'The settlers are making silver. You swing the hammer too, and you can miss on purpose.',
+    why: 'Honest players miss as well, so every mistake is arguable.',
+    pick: [
+      { b: 'Strike true', s: 'Earn trust. Silver comes sooner.', do: () => { sus(-10); S.extra++; return { t: 'Dragan claps you on the back. The settlers have silver a day early.' }; } },
+      { b: 'Miss once', s: 'One bad strike. It happens.', do: () => { sus(12); S.log.push('Sabotaged the forge once'); return good('CLANG. Smoke rises over the valley. “Sorry, slipped.” Dragan frowns and starts again.'); } },
+      { b: 'Wreck the batch', s: 'No silver today, and everyone wonders why.', do: () => { sus(32); S.weak = true; S.log.push('Ruined a whole batch of silver'); return bad('The anvil cracks. There’ll be little silver at the end, but Dragan won’t forget who was swinging.'); } } ] },
+
+  { rail: 'Feed', img: 'siphon', x: 50, phase: 'Day 2', p: 50, goal: 'Drink from the Stag', slot: 3, title: 'Two seconds with the body',
+    does: 'Hold to drink. Let go when he turns to look.', why: 'You only grow stronger from bosses, so you have to risk being seen.',
+    hold: { key: 'X', label: 'Hold to drink', secs: 2, gaze: true, tip: 'Drinking while he watches raises suspicion.' },
+    done: () => { S.alpha = 1; S.log.push('Drank the Stag’s blood'); return good('The blood takes hold. You can leap any fence in the valley now.'); } },
+
+  { rail: 'Alibi', img: 'bell', x: 45, phase: 'Dusk', p: 62, goal: 'Prepare your alibi', title: 'Pretend to go home',
+    does: 'Everyone runs for their gates. Set up one lie before you slip out.', why: 'Being missing at dusk is evidence, so you need an answer ready.',
+    pick: [
+      { b: 'Light a decoy hearth', s: 'Your chimney smokes while you’re out.', do: () => { sus(-12); S.log.push('Left a decoy hearth burning'); return good('Smoke rises from your cabin. Anyone who checks will think you’re in.'); } },
+      { b: 'Poison the watchdog', s: 'No barking tonight.', do: () => { S.wide = true; sus(6); S.log.push('Poisoned a watchdog'); return good('The dog sleeps. Your prey won’t get a warning, so the pounce will be easier.'); } },
+      { b: 'Fire a false flare', s: 'Draw a neighbour out alone.', do: () => { S.blood += 20; sus(8); S.log.push('Fired a false flare'); return good('A red flare climbs in the west. Someone brave opens their gate.'); } } ] },
+
+  { rail: 'Stalk', img: 'run', x: 60, phase: 'Night 2', p: 74, goal: 'Follow the runner', beat: 1, title: 'Hunt a runner',
+    does: 'Sprinting leaves glowing marks only you can see. They can hear your heartbeat at 24 metres.', why: 'Both sides get information, and both can use it to bluff.',
+    pick: [
+      { b: 'Follow the marks', s: 'Quick and direct. They hear you coming.', do: () => { hurt(10); S.blood += 20; return { t: 'You close fast. A bolt from a tower clips your shoulder.' }; } },
+      { b: 'Cut along the creek', s: 'Running water hides your heartbeat.', do: () => { S.wide = true; S.log.push('Used the creek to hide the heartbeat'); return good('The water drowns you out. They stop running, sure they lost you.'); } } ] },
+
+  { rail: 'Pounce', img: 'window', x: 62, phase: 'Night 2', p: 84, goal: 'Catch them at the window', slot: 1, beat: 1, title: 'Pounce before they vault',
+    does: 'Lunge on gold. Miss and you get a face full of planks.', why: 'Vaults and barricades give a good runner a real chance.',
+    ring: { key: 'Space', label: 'Lunge', hits: () => 2, tip: 'Two good lunges bring them down.', miss: () => hurt(12) },
+    done: () => { S.blood += 50; S.log.push('Dragged a settler to the totem'); return good('You drag them to the totem. The beacon lights up the valley, so don’t stay.'); } },
+
+  { rail: 'Wash', img: 'creek', x: 45, phase: 'Dawn', p: 98, goal: 'Clean your boots', title: 'Wash before sunrise',
+    does: 'Press again and again to scrub the blood off before the light comes.', why: 'Everyone knows this is the only creek, so someone may be waiting.',
+    mash: { key: 'Space', label: 'Scrub', secs: 6 },
+    done: v => { sus((100 - v) * .4 - 5); if (v >= 100) { S.log.push('Washed off all the blood'); return good('Clean. You walk back up the path like someone fetching water.'); } S.log.push('Left blood on your boots'); return bad('The sun comes up on red snow. Somebody will notice those boots.'); } },
+
+  { rail: 'Silver', img: 'burn', x: 55, phase: 'Day 3', p: 25, goal: 'Someone offers silver', title: 'The trader holds out silver',
+    does: 'Take it bare-handed and it burns. Refuse and people ask why.', why: 'Even the escape is a tell. Gloves work once, then they’re ruined.',
+    pick: [
+      { b: 'Put on leather gloves', s: 'No smoke, but who wears gloves to trade?', do: () => { sus(8); S.log.push('Wore gloves to handle silver'); return good('You take it and smile. The leather is scorched through, so that won’t work again.'); } },
+      { b: 'Take it and don’t flinch', s: 'It will hurt. He may not look down.', do: () => { hurt(15); sus(Math.random() < .5 ? 5 : 30); return bad('Your palm smokes. You laugh loudly and hope he was looking at your face.'); } },
+      { b: 'Refuse the trade', s: 'Say the price is robbery.', do: () => { sus(18); S.log.push('Refused silver in public'); return { t: 'He shrugs and puts it away. Two people behind you exchange a look.' }; } } ] },
+
+  { rail: 'Trial', img: 'trial', x: 45, phase: 'Day 4', p: 50, goal: 'Survive the trial', title: 'The town wants a name', does: 'What you did all week decides who gets chained.',
+    why: 'A good liar can end the trial holding the chain.',
+    pick: () => S.susp >= 50 ? [
+      { b: 'Break the chains', s: 'They’ve chosen you. Show them they’re right.', do: () => { hurt(25); S.log.push('Was chained and broke free'); return bad('The silver burns to the bone, but the chains snap. No more pretending.'); } },
+      { b: 'Beg for one more night', s: 'It has worked before.', do: () => { if (Math.random() < .4) { S.log.push('Talked your way off the stake'); return good('A long silence, then someone unlocks you. They’ll regret it within the hour.'); } hurt(35); return bad('Nobody believes you. You tear loose with the stake’s mark on your chest.'); } }
+    ] : [
+      { b: 'Accuse the mason', s: 'He was out late, picking night herbs.', do: () => { S.extra--; S.log.push('Got the mason executed'); return good('The crowd turns on Ilya. One fewer axe to face tonight.'); } },
+      { b: 'Say nothing', s: 'Let them argue until dark.', do: () => { S.log.push('Stayed quiet at the trial'); return { t: 'They shout until sunset and chain nobody. You help carry the benches home.' }; } } ] },
+
+  { rail: 'Bloodmoon', img: 'showdown', x: 50, phase: 'Bloodmoon', p: 97, goal: 'Shatter the town bell', slot: 0, beat: 1, final: true, title: 'Become the Alpha',
+    does: 'Break through the settlers and shatter the bell. Swing on gold.', why: 'The hidden player finally gets to be the boss fight.',
+    ring: { key: 'LMB', label: 'Claw', hits: () => Math.max(2, 4 + S.extra), tip: 'Silver hurts. Don’t miss often.', miss: () => hurt(S.weak ? 12 : 22) },
+    done: () => S.hp > 0 ? { end: 'The bell is broken', t: 'You are the Alpha, and the valley belongs to you.' } : { end: 'Killed with silver', t: 'They found you out, and they came ready.' } }
+];
+const steps = () => role === 'wolf' ? WOLF : SETTLER;
+const val = v => typeof v === 'function' ? v() : v;
+
+/* ---------- HUD ---------- */
+const SLOTS = [['axe', 'LMB'], ['shield', 'RMB'], ['dodge', 'Space'], ['bow', 'Q'], ['lantern', 'F'], ['flare', 'R']];
+const POST = { gate: 'at the gate', tower: 'in the tower', house: 'at home' }, POSTI = { gate: 'gate', tower: 'tower', house: 'house' };
+function hudHTML(h) {
+  const wolf = h.wolf;
+  return `<div class="goal">${h.goal || ''}</div>
+  <div class="phase">${h.phase}<div class="track"><i style="left:${h.p}%"></i></div></div>
+  ${h.boss ? `<div class="boss">${h.boss}<div class="bar"><i style="width:${h.bossHp ?? 100}%"></i></div></div>` : ''}
+  <div class="vitals"><div class="row">${icon('heart')}<span>${h.hp}</span></div><div class="bar"><i style="width:${h.hp}%"></i></div><div class="bar st" style="margin-top:4px"><i style="width:${h.beat ? 45 : 88}%"></i></div></div>
+  <div class="slots">${(wolf ? [['paw', 'LMB'], ['dodge', 'Space'], ['eye', 'F'], ['heart', 'X']] : SLOTS).map(([i, k], n) => `<div class="slot${n === h.slot ? ' on' : ''}">${icon(i)}<kbd>${k}</kbd></div>`).join('')}</div>
+  <div class="side">${wolf
+    ? `<div>${icon('paw')}${h.blood} blood</div><div class="susp${h.susp >= 50 ? ' hot' : ''}">Suspicion<div class="bar" style="display:block"><i style="width:${h.susp}%"></i></div></div>`
+    : `${h.fam ? `<div${h.alarm ? ' class="hot"' : ''}>${icon(POSTI[h.post])}${h.fam} ${h.alarm ? 'is under attack' : POST[h.post]}</div>` : ''}<div>${icon('coin')}${h.coins} silver</div>`}</div>`;
+}
+function drawHud(bossHp) {
+  const s = steps()[at];
+  $('#hudroot').innerHTML = hudHTML({ ...s, ...S, wolf: role === 'wolf', boss: val(s.boss), bossHp, slot: s.slot });
+  notes();
+}
+
+/* ---------- screens ---------- */
+const TOP = { stag: 0, showdown: 4, build: 22, market: 35, bell: 12, window: 45 }; // vertical focus for the squarer paintings
+function setImg(name, x) {
+  const bg = $('#bg'), src = name.includes('/') ? name : `assets/play/${name}.jpg`;
+  bg.style.objectPosition = `${x ?? 50}% ${TOP[name] ?? 50}%`;
+  if (!bg.src.endsWith(src)) { bg.style.opacity = .15; bg.onload = () => { bg.style.opacity = 1; }; bg.src = src; }
+}
+function intro() {
+  role = null; run++; press = release = null; reset();
+  stage.classList.remove('beating'); setImg('assets/moodboard/hero-slavic.jpg', 30);
+  $('#bg').alt = 'A settler and a barking dog follow bloody pawprints to a snowbound cabin under a red moon';
+  $('#hudroot').innerHTML = '';
+  panel.innerHTML = `<div class="title"><h1>Bloodmoon Homestead</h1><p>Build a farm, raise a family, and work out which neighbour is the werewolf. A third-person survival game for 1 to 8 players.</p>
+    <div class="opts"><button class="opt" id="as-settler"><b>Play as a settler</b>13 steps, about 3 minutes</button><button class="opt red" id="as-wolf"><b>Play as the werewolf</b>9 steps, about 2 minutes</button></div></div>`;
+  $('#as-settler').onclick = () => begin('settler'); $('#as-wolf').onclick = () => begin('wolf');
+  under.innerHTML = '<div class="cap"><p>Pick a side to play through one match, step by step.</p><p>Use the mouse, touch or the keys shown on screen.</p><p>You can jump to any step from the bar that appears here.</p></div>';
+}
+function begin(r) { role = r; reset(); go(0); }
+
+function go(i) {
+  at = i; run++; press = release = null;
+  const s = steps()[i];
+  if (role === 'settler' && i > 1 && !S.fam) { S.fam = 'Anya'; S.post = 'house'; } // jumped ahead on the step bar
+  setImg(s.img, s.x); $('#bg').alt = s.title; stage.classList.toggle('beating', !!s.beat);
+  under.innerHTML = `<ol class="rail">${steps().map((q, n) => `<li class="${n < i ? 'done' : n === i ? 'now' : ''}"><button type="button" data-n="${n}" aria-label="Step ${n + 1}: ${q.rail}"${n === i ? ' aria-current="step"' : ''}>${q.rail}</button></li>`).join('')}</ol>
+    <div class="cap"><div><h2>${s.title}</h2><button class="restart" type="button">Switch sides</button></div><p>${s.does} <b>${s.why}</b></p><div class="notes" id="notes"></div></div>`;
+  under.querySelectorAll('[data-n]').forEach(b => b.onclick = () => go(+b.dataset.n));
+  $('.restart', under).onclick = intro;
+  drawHud(100); interact();
+  if (scrollY > 8) scrollTo({ top: 0 }); // keep the whole scene in view
+}
+function notes() {
+  const n = $('#notes'); if (!n) return;
+  n.innerHTML = role === 'wolf'
+    ? `<p><b>What they know</b><br>${S.susp >= 50 ? 'Too much. The town is ready to chain you.' : S.susp >= 28 ? 'People are starting to talk.' : 'Nothing yet.'}</p>`
+    : `<p><b>Your notes: who is it?</b><br>${NAMES.map((x, i) => S.cleared.has(i) ? `<span><s>${x}</s> cleared</span>` : `<span${S.known ? ' class="sure"' : ''}>${x}${S.known ? ', surely' : '?'}</span>`).join('')}</p>`;
+}
+function interact() {
+  const s = steps()[at];
+  if (s.pick) return pick(s);
+  if (s.ring) return ring(s);
+  if (s.hold) return hold(s);
+  mash(s);
+}
+function say(r) {
+  press = release = null; run++;
+  const s = steps()[at], last = at === steps().length - 1;
+  if (r.img) setImg(r.img, 55);
+  drawHud(s.ring && s.boss ? 0 : 100);
+  if (r.end) {
+    $('#hudroot').innerHTML = '';
+    panel.innerHTML = `<div class="end"><h3>${r.end}</h3><p>${r.t}</p>${S.log.length ? `<ul>${S.log.slice(-6).map(l => `<li>${l}</li>`).join('')}</ul>` : ''}<div class="opts"><button class="go" id="again">Play as ${role === 'wolf' ? 'a settler' : 'the werewolf'}</button><button class="go" id="same">Play this side again</button></div></div>`;
+    $('#again').onclick = () => begin(role === 'wolf' ? 'settler' : 'wolf'); $('#same').onclick = () => begin(role); return;
+  }
+  const stay = s.repeat && !r.stop && S.coins > 0;
+  panel.innerHTML = `<div class="say ${r.k || ''}"><p>${r.t}</p><button class="go" type="button">${stay ? 'Try another' : 'Continue'}</button></div>`;
+  const b = $('.go', panel), mine = run; b.onclick = () => stay ? go(at) : go(last ? at : at + 1);
+  setTimeout(() => { if (run === mine) b.focus({ preventScroll: true }); }, 450); // delay so a mashed key can't skip the text
+}
+function pick(s) {
+  const list = val(s.pick);
+  const o = `<div class="opts">${list.map((q, n) => `<button class="opt" type="button" data-o="${n}"${q.off ? ' disabled' : ''}><b>${q.b}</b>${q.s}</button>`).join('')}</div>`;
+  panel.innerHTML = s.paper ? `<div class="paper"><h3>${s.paper}</h3>${o}</div>` : o;
+  panel.querySelectorAll('[data-o]').forEach(b => b.onclick = () => say(list[+b.dataset.o].do()));
+}
+const button = (key, label) => `<button class="press" type="button"><i></i><span><kbd>${key}</kbd>${label}</span></button>`;
+function wire(down, up = () => {}) {
+  const b = $('.press', panel); press = down; release = up;
+  b.onpointerdown = e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} down(); };
+  b.onpointerup = b.onpointercancel = () => up();
+  b.oncontextmenu = e => e.preventDefault();
+}
+function loop(fn) { const mine = run; let t0 = performance.now(); requestAnimationFrame(function f(t) { if (run !== mine) return; const dt = Math.min(.05, (t - t0) / 1000); t0 = t; fn(Math.max(0, dt)); requestAnimationFrame(f); }); }
+
+function ring(s) {
+  const need = s.ring.hits(), size = S.wide ? 85 : 58; let hit = 0, miss = 0, a = 0, z = 150, lock = 0;
+  const arc = () => { const p = d => { const r = (d - 90) * Math.PI / 180; return `${60 + 46 * Math.cos(r)} ${60 + 46 * Math.sin(r)}`; }; return `M${p(z)}A46 46 0 0 1 ${p(z + size)}`; };
+  panel.innerHTML = `<div class="act"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="#0c1017" stroke="#465266" stroke-width="13"/><path id="zone-arc" fill="none" stroke="#ffb35c" stroke-width="13"/><path id="needle" d="M60 62V4" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="21" fill="#29313f"/><text id="cnt" x="60" y="67" text-anchor="middle" fill="#fff" font-size="20" font-weight="800"></text></svg><div>${button(s.ring.key, s.ring.label)}<small id="tip">${s.ring.tip}</small></div></div>`;
+  const zoneEl = $('#zone-arc'), nd = $('#needle'), tip = $('#tip'), draw = () => { zoneEl.setAttribute('d', arc()); $('#cnt').textContent = `${hit}/${need}`; };
+  draw();
+  loop(dt => { a = (a + dt * 230) % 360; lock -= dt; nd.setAttribute('transform', `rotate(${a} 60 60)`); });
+  wire(() => {
+    if (lock > 0) return; lock = .25;
+    const d = (a - z + 366) % 360;
+    if (d <= size + 12) { hit++; tip.textContent = 'Clean hit.'; shake(); }
+    else { miss++; s.ring.miss(); tip.textContent = 'Missed. Wait for the gold.'; }
+    drawHud(100 - hit / need * 100);
+    if (hit >= need || (s.final && S.hp <= 0)) { S.wide = false; return say(s.done(miss)); }
+    z = (a + 110 + Math.random() * 150) % 360; draw();
+  });
+}
+function hold(s) {
+  const h = s.hold; let v = 0, on = false, look = false, t = 1.1, seen = 0;
+  panel.innerHTML = `<div class="act">${h.gaze ? `<div class="gaze">${icon('eye')}<span></span></div>` : ''}<div>${button(h.key, h.label)}<small>${h.tip}</small></div></div>`;
+  const fill = $('.press i', panel), g = $('.gaze', panel);
+  const eye = () => { if (g) { g.classList.toggle('on', look); $('span', g).textContent = look ? 'He’s looking' : 'Looking away'; } }; eye();
+  loop(dt => {
+    if (g && (t -= dt) < 0) { look = !look; t = .8 + Math.random() * .8; eye(); }
+    if (on) { v += dt / h.secs; if (look) { seen += dt; if (seen > .12) { sus(7); seen = 0; drawHud(100); } } } else v = Math.max(0, v - dt * (g ? 0 : .5));
+    fill.style.width = Math.min(100, v * 100) + '%';
+    if (v >= 1) say(s.done());
+  });
+  wire(() => { on = true; }, () => { on = false; });
+}
+function mash(s) {
+  let v = 0, t = s.mash.secs, started = false;
+  panel.innerHTML = `<div class="act"><div>${button(s.mash.key, s.mash.label)}<small id="tip">Sunrise starts when you do.</small></div></div>`;
+  const fill = $('.press i', panel);
+  loop(dt => { if (!started) return; t -= dt; $('#tip').textContent = `Sunrise in ${Math.max(0, t).toFixed(1)} seconds`; if (t <= 0 || v >= 100) say(s.done(Math.min(100, v))); });
+  wire(() => { started = true; v += 6; fill.style.width = Math.min(100, v) + '%'; });
+}
+
+/* ---------- mouse buttons and keyboard ---------- */
+stage.addEventListener('contextmenu', e => e.preventDefault());
+stage.addEventListener('pointerdown', e => {
+  if (!press || e.pointerType !== 'mouse' || e.target.closest('button')) return;
+  if (keyFor(steps()[at]) === (e.button === 2 ? 'RMB' : e.button === 0 ? 'LMB' : '')) press();
+});
+let down = false;
+const keyFor = s => (s.ring || s.hold || s.mash)?.key;
+const onscreen = () => { const r = stage.getBoundingClientRect(); return r.bottom > 120 && r.top < innerHeight - 120; };
+addEventListener('keydown', e => {
+  if (!role || e.ctrlKey || e.metaKey || e.altKey || !onscreen()) return;
+  const n = +e.key; if (n) { const b = panel.querySelector(`[data-o="${n - 1}"]:not(:disabled)`); if (b) b.click(); return; }
+  if (!press) { if (e.key === ' ' && !document.activeElement?.matches('a,button')) e.preventDefault(); return; } // a mashed Space shouldn't scroll
+  const k = keyFor(steps()[at]), f = document.activeElement;
+  if (f?.matches?.('a,button') && !panel.contains(f) && e.key === ' ') f.blur(); // step bar keeps focus after a click
+  if (e.key.toLowerCase() === (k.length > 1 ? ' ' : k.toLowerCase()) || ((e.key === 'Enter' || e.key === ' ') && panel.contains(f))) { e.preventDefault(); if (!down && !e.repeat) { down = true; press(); } }
+});
+addEventListener('keyup', e => { if (down) { down = false; e.preventDefault(); release?.(); } });
+addEventListener('blur', () => { down = false; release?.(); });
+
+const fs = $('#fs');
+if (!stage.requestFullscreen) fs.hidden = true;
+fs.onclick = () => { document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen(); fs.blur(); };
+document.addEventListener('fullscreenchange', () => { fs.textContent = document.fullscreenElement ? 'Exit' : 'Full screen'; });
+
+/* ---------- snow ---------- */
+if (!calm) {
+  const c = $('#snow'), x = c.getContext('2d'); let vis = true;
+  const f = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2.2 }));
+  const fit = () => { c.width = c.clientWidth; c.height = c.clientHeight; }; const ro = new ResizeObserver(fit); ro.observe(c);
+  const io = new IntersectionObserver(e => { vis = e[0].isIntersecting; }); io.observe(c);
+  requestAnimationFrame(function d(t) {
+    if (vis && role !== undefined) {
+      x.clearRect(0, 0, c.width, c.height);
+      if (steps()[at].img !== 'forge' || !role) { x.fillStyle = '#ffffffb8'; for (const p of f) { p.y += p.r * .0009; p.x += Math.sin(t / 1800 + p.r * 9) * .0004; if (p.y > 1) { p.y = 0; p.x = Math.random(); } x.beginPath(); x.arc(p.x * c.width, p.y * c.height, p.r, 0, 7); x.fill(); } }
+    }
+    requestAnimationFrame(d);
+  });
+}
+
+/* ---------- HUD section ---------- */
+const base = { hp: 100, coins: 2, fam: 'Anya', post: 'house', goal: '' };
+const MOMENTS = [
+  { n: 'Working by day', img: 'build', x: 70, h: { ...base, phase: 'Day 2', p: 30, goal: 'Raise the wall' }, d: [['Clock', 'One bar for the whole cycle: day, dusk, night. No numbers until the last 15 seconds.'], ['Current job', 'One short line, top left. It fades once you start.'], ['Family', 'Where each person is, in words you can read at a glance.']] },
+  { n: 'Boss fight', img: 'stag', x: 62, h: { ...base, phase: 'Day 2', p: 45, hp: 74, boss: 'The Briar Stag', bossHp: 38, slot: 1 }, d: [['Boss health', 'Appears when the fight starts and leaves when it ends.'], ['Lit slot', 'The action that answers the current attack lights up.'], ['Health and stamina', 'Always in the same corner, so you never search for them.']] },
+  { n: 'Chased at night', img: 'barricade', x: 58, h: { ...base, phase: 'Night 2', p: 80, hp: 58, beat: 1, post: 'gate', alarm: 1, slot: 2 }, d: [['Heartbeat', 'The screen edge pulses faster as the werewolf gets closer. It never says where.'], ['Family alarm', 'Turns red only when someone you love is being hurt.'], ['Drop or vault', 'One key does whatever is in front of you.']] },
+  { n: 'Being the werewolf', img: 'siphon', x: 50, h: { phase: 'Day 2', p: 52, hp: 100, wolf: 1, blood: 40, susp: 34, slot: 3 }, d: [['Suspicion', 'How much evidence you’ve left behind. Only you can see it.'], ['Blood', 'What you spend on leaping, tracking and calling the pack.'], ['Four actions', 'Claw, leap, scent and feed. By day your bar looks like everyone else’s.']] }
+];
+function moment(i) {
+  const m = MOMENTS[i];
+  $('#hudtabs').innerHTML = MOMENTS.map((q, n) => `<button type="button" aria-pressed="${n === i}">${q.n}</button>`).join('');
+  [...$('#hudtabs').children].forEach((b, n) => b.onclick = () => { moment(n); $('#hudtabs').children[n].focus(); });
+  const bg = $('#demobg'); bg.src = `assets/play/${m.img}.jpg`; bg.alt = m.n; bg.style.objectPosition = `${m.x}% ${TOP[m.img] ?? 50}%`;
+  $('#demohud').innerHTML = hudHTML(m.h); $('#demo').classList.toggle('beating', !!m.h.beat);
+  $('#hudnotes').innerHTML = m.d.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+}
+
+/* ---------- valley map ---------- */
+const ZONES = [
+  { n: 'Town square', x: 400, y: 306, r: 'Low risk', d: 'Trade, find a spouse, read the morning board and hold trials.', g: 'The bell calls everyone at once. Whether they come is another matter.' },
+  { n: 'Cold Creek', x: 232, y: 176, r: 'Medium risk', d: 'Planks, clay and wolf pelts.', g: 'Moon-bloom herbs open only at night. It is also the only place to wash off blood, and the water hides the heartbeat.' },
+  { n: 'Whispering Woods', x: 138, y: 342, r: 'Medium risk', d: 'The Briar Stag, heartwood, and leather for gloves.', g: 'Amber sap glows on the trunks and makes bolts hit harder. The trees block every line of sight.' },
+  { n: 'Deep Quarry', x: 420, y: 122, r: 'High risk', d: 'The Ironjaw Warden, iron and silver ore.', g: 'Carry 5 ore quietly, or 25 in a cart that creaks. Pickaxes can be heard across the valley.' },
+  { n: 'Black Marsh', x: 392, y: 506, r: 'High risk', d: 'The Bog Matriarch, and witchfire for your lantern.', g: 'Double witchfire after dark. The mud slows you by a fifth and there is nothing to hide behind.' },
+  { n: 'Ruined Cathedral', x: 672, y: 306, r: 'Extreme risk', d: 'The Bloodmoon Patriarch, and wolfsbane for true silver.', g: 'From night 3 a reliquary holds ready-made silver. Opening it is loud.' }
+];
+function drawMap(sel) {
+  const tree = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-34 11-14H6L15 2H8L18 18H-18L-8 2H-15L-6-14H-11Z" fill="#2f5350"/><path transform="translate(${x} ${y}) scale(${s})" d="M0-34-11-14H-6L-15 2H-8L-18 18H-4L0 2Z" fill="#dfeaea"/>`;
+  const hut = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-13 0H13V15H-13Z" fill="#6b4632"/><path d="M-18 2 0-15 18 2Z" fill="#fff" stroke="#a9b8bb" stroke-width="1.500"/><path d="M-4 5H4V11H-4Z" fill="#ffb35c"/></g>`;
+  const T = [[60, 250], [95, 285, 1.2], [135, 255, .9], [165, 295, 1.1], [60, 320, 1.1], [190, 250, .8], [40, 410], [90, 430, .9], [160, 420, .8], [60, 130, .9], [110, 90, .8], [560, 90, .9], [610, 120], [700, 110, .8], [740, 180, .9], [590, 440], [640, 470, 1.1], [710, 430, .9], [220, 500, .9], [750, 390, 1.1]];
+  $('#map').innerHTML = `<svg viewBox="0 0 800 560" aria-hidden="true"><path fill="#e3ecec" d="M0 0H800V560H0z"/>
+   <path fill="#cfdcde" d="M0 0H800V70Q700 40 600 78T400 48 190 70 0 60Z"/>
+   <path d="M330 100 390 20 432 72 462 34 520 104Z" fill="#7c8a92"/><path d="M390 20 366 52 388 60 402 46 432 72ZM462 34 446 53 470 62 488 66Z" fill="#fff"/><path d="M408 104V84A14 14 0 0 1 436 84V104Z" fill="#1b1c22"/>
+   <path d="M210-5C250 70 190 110 225 165S330 240 290 330 250 440 300 565" fill="none" stroke="#7fb6c4" stroke-width="17" stroke-linecap="round"/><path d="M210-5C250 70 190 110 225 165S330 240 290 330 250 440 300 565" fill="none" stroke="#b7dbe2" stroke-width="7"/>
+   <ellipse cx="400" cy="480" rx="125" ry="50" fill="#8ba39a"/><ellipse cx="372" cy="470" rx="46" ry="13" fill="#5d7a72"/><ellipse cx="448" cy="492" rx="38" ry="11" fill="#5d7a72"/>
+   <g fill="none" stroke="#b9a68c" stroke-width="6" stroke-dasharray="2 11" stroke-linecap="round"><path d="M400 280C405 220 425 170 420 120M400 290C400 350 385 400 392 450M400 285C300 260 200 330 130 318M400 285C500 270 590 300 670 282"/></g>
+   ${T.map(t => tree(...t)).join('')}
+   ${[[330, 215], [470, 205], [530, 255], [345, 360], [465, 365], [525, 335]].map(h => hut(...h)).join('')}
+   <g transform="translate(400 262)"><path d="M-20 34V6H20V34Z" fill="#6b4632"/><path d="M-26 8 0-14 26 8Z" fill="#b01e28"/><path d="M-6-10V-28H6V-10Z" fill="#6b4632"/><path d="M-10-27 0-42 10-27Z" fill="#fff" stroke="#a9b8bb"/></g>
+   <g transform="translate(672 258)" fill="#4a4f5c"><path d="M-34 40V4L-24-10-14 4V40ZM14 40V0L24-14 34 0V40ZM-14 40V12H14V40Z"/><path d="M-12-2C-18-20 0-22 0-38 0-22 18-20 12-2V14H-12Z" fill="#b01e28"/></g></svg>` +
+   ZONES.map((z, i) => `<button type="button" aria-pressed="${i === sel}" style="left:${z.x / 8}%;top:${z.y / 5.6}%">${z.n}</button>`).join('');
+  $('#map').querySelectorAll('button').forEach((b, i) => b.onclick = () => { drawMap(i); $('#map').querySelectorAll('button')[i].focus(); });
+  const z = ZONES[sel];
+  $('#zone').innerHTML = `<h3>${z.n}</h3><p class="risk">${z.r}</p><h4>Why you go</h4><p>${z.d}</p><h4>${sel ? 'Why you go at night' : 'The catch'}</h4><p>${z.g}</p>`;
+}
+
+/* ---------- bosses ---------- */
+$('#bosslist').innerHTML = [
+  ['stag', 'The Briar Stag', 'Charges you can parry, and roots that hold you still.', 'Iron and stone walls', 'Leap fences'],
+  ['hag', 'The Bog Matriarch', 'Pools of bile, thick fog, and the drowned getting up.', 'Witchfire lantern and crossbow towers', 'Hear heartbeats through fog'],
+  ['warden', 'The Ironjaw Warden', 'Slow, crushing blows that bring down the ceiling.', 'Silver ore', 'Call two spectral wolves'],
+  ['patriarch', 'The Bloodmoon Patriarch', 'Leaps, frenzies, and a howl that empties your stamina.', 'True silver', 'Become the Alpha']
+].map(b => `<article><img src="assets/play/boss-${b[0]}.jpg" alt="${b[1]}"><h3>${b[1]}</h3><p>${b[2]}</p><p><b>Settlers get:</b> ${b[3]}</p><p class="w"><b>Werewolf gets:</b> ${b[4]}</p></article>`).join('');
+
+moment(0); drawMap(1); intro();
