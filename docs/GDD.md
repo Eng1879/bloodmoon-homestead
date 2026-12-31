@@ -8,13 +8,30 @@
 
 ---
 
-## 1. Design Pillars
+## 1. Design Pillars & Core Balance
 
-1. **Cozy by Day, Paranoid by Night** — Warm autumn homesteading, trading, and proximity-chat banter collide with pitch-black fog, alarm flares, and creeping dread at dusk.
-2. **Bosses Break the Turtle** — Progression is gated behind 4 Valheim-style Apex Bosses. Settlers *must* leave their walls to unlock Iron, Witchfire, and Silver—and the Werewolf *wants* bosses summoned to siphon Apex Blood.
-3. **Tactile Deduction, Zero UI Menus** — No floating cross-map nameplates or Among Us vote screens. Catch the traitor through muddy tracks, barking farm dogs, bloodied boots, silver burns, and broken alibis.
-4. **Family Is Economy *and* Leverage** — Marrying a villager and raising working children powers your economy—and gives the Werewolf terrifying stakes to raid your farm instead of only chasing solo kills.
-5. **Streamable 30-Minute Full Arc** — A complete match runs **4–5 day/night cycles (~25–35 minutes)** so players experience the full rags-to-silver-fortress-to-betrayal climax in one sitting.
+**Gameplay Pillar Split:** **~40% Basebuilding & Economy** · **~35% Bosses & Small PvP / Chase** · **~25% Tactile Social Deduction**
+
+1. **Cozy by Day, Dead-by-Daylight Dread by Night** — Warm autumn/winter homesteading, trading, and proximity-chat banter collide with pitch-black fog, rising heartbeats, vault/barricade chases, and heroic rescues at night.
+2. **Intuitive DbD-Style Gamification (Zero Rulebook Needed)** — Familiar, tactile mechanics everyone grasps in 10 seconds: **Terror Radius Heartbeat**, **Skill Checks** on forges/rituals (with deliberate Werewolf sabotage!), **Vaultable Windows & Droppable Timber Barricades**, **Witchfire Lantern Blinds**, and **Blood Totem Rescues** instead of frustrating Night-1 permadeath.
+3. **Bosses Break the Turtle & Spark Small PvP** — Progression is gated behind 4 Valheim-style Apex Bosses. Settlers *must* leave their walls to unlock Iron, Witchfire, and Silver—creating organic skirmishes, ambushes, and post-boss **Apex Blood Siphon** heists.
+4. **Tactile Deduction, Zero UI Menus** — No floating cross-map nameplates or Among Us vote screens. Catch the traitor through the **Morning Crime Ledger**, muddy/snowy tracks, barking watchdogs, **Silver Handshake burns**, and failed-skill-check sabotage.
+5. **Family Is Economy *and* Leverage** — Marrying a villager and raising working children powers your economy—and gives the Werewolf terrifying stakes to raid your farm instead of only chasing solo kills.
+6. **Streamable 30-Minute Full Arc** — A complete match runs **4–5 day/night cycles (~25–35 minutes)** so players experience the full rags-to-silver-fortress-to-betrayal climax in one sitting.
+
+---
+
+## 1B. Dead by Daylight-Inspired Gamification (Intuitive Chase, Basebuilding & PvP)
+
+| Mechanic | How It Works (Intuitive Loop) | Why It Balances Basebuilding + PvP + Deduction |
+|---|---|---|
+| **Terror Radius & Red Stain** | At night, a transformed Werewolf emits a rising **Heartbeat** within 24m and a faint crimson forward gaze through fog. | Settlers immediately *feel* danger approaching and can mind-game corners instead of getting silently one-shot from nowhere. |
+| **Basebuilt Chase Loops (Barricades & Vaults)** | Homestead upgrades add **Vaultable Barn Windows**, **Droppable Timber Barricades (Pallets)**, **Bear Traps**, and **Crossbow Towers**. Slamming a barricade stuns the chasing Werewolf for 2.5s! | Turns basebuilding into active PvP chase playgrounds—smart homestead layout saves your life even if the gate breaks. |
+| **Witchfire Lantern Blind** | Focusing a Tier-2 **Witchfire Lantern** beam on the Werewolf's face for 1.5s blinds & staggers them (classic DbD flashlight save!). | Creates clutch team-save hero moments during night rescues and boss fights. |
+| **Skill Checks & Subtle Sabotage** | Upgrading gates, smelting silver, and channeling Boss Altars feature snappy **1-button timing Skill Checks**. Great hit = +15% speed; Miss = loud *CLANG!* + smoke ping visible across the valley. | Keeps crafting/rituals engaging—and lets the hidden Werewolf *intentionally blow up* a forge or altar to stall settlers while claiming "oops, missed the check!" |
+| **Downed Rescue Loop (No Instant Night-1 Elimination)** | First/second down at night doesn't instantly delete a player—the Werewolf drags them to a **Cursed Blood Totem** (crimson sky beam alerts the valley for 45s). Allies can raid the totem to rescue! | Guarantees awesome small-group PvP rescues and keeps everyone playing instead of spectating early. |
+| **Scratch Marks & Noise Pings** | Sprinting leaves glowing **Scent/Scratch Marks** for the Werewolf at night; walking leaves none. | Teaches stealth vs. escape instincts in 5 seconds with zero tutorial text. |
+| **Suspect Duels & Chain-Trial PvP** | Settlers can attack a suspected player in small PvP skirmishes (non-silver only *downs*, never kills), bind them in iron chains, and drag them to the **Town Square Silver Stake**. | Gives suspicion an immediate physical PvP payoff—wrongly staking an innocent buffs the real Werewolf; staking the real Werewolf triggers a chaotic Town Square beast breakout! |
 
 ---
 
@@ -141,7 +158,7 @@ All 4 bosses run on a shared modular **Boss State Machine** (Idle/Roam → Teleg
 
 ---
 
-## 7. The Werewolf Role & Tactile Deduction
+## 7. The Werewolf Role, Tactile Deduction & Signature Moments
 
 ### Werewolf Gameplay Loop
 * **By Day (Cover Identity):** Plays the exact same homesteading/trading loop. Can perform subtle sabotage:
@@ -150,7 +167,13 @@ All 4 bosses run on a shared modular **Boss State Machine** (Idle/Roam → Teleg
   * **Pilfer Unlocked Chests** or fake distress flares to split groups.
   * **Decoy Hearth:** Craft a cheap smoldering log trick that keeps your cabin chimney smoking and lantern glowing while you sneak away at dusk.
 * **By Night (The Hunt):** Transforms in secluded woods (1.5s howl/morph animation—audible nearby!). Kills wild game, NPCs, livestock, or isolated players for **Blood Essence** to fuel abilities.
-* **Boss Heist Incentive:** During every boss fight, the Werewolf can discreetly interact with the boss's corpse/altar (2s channel) to siphon **Apex Blood**—risking getting caught red-handed if someone watches the body.
+* **Boss Heist Incentive:** During/after every boss fight, the Werewolf can discreetly interact with the boss's corpse/altar (2s channel) to siphon **Apex Blood**—turning post-boss looting into an electric paranoia moment (*"Why is Dave lingering on the Stag's body?!"*).
+
+### Four Signature "Stream-Clip" Systems
+1. **The Morning Crime Ledger (Town Square Board):** At dawn, the Town Square notice board posts 2–3 physical overnight events (*"North Homestead: 2 sheep slaughtered · Watchdog silenced at Dusk · Red Flare West at 01:40"*). Ignites immediate proximity-chat investigation without pausing the game for vote menus.
+2. **The Silver Handshake Test:** Trading Silver Ingots/Coins at market stalls triggers a brief hand-to-hand exchange. Unless the Werewolf burns consumable leather trading gloves, their hand visibly **steams and flinches (1 HP)** right in front of the trader.
+3. **Chain-Capture & Town Square Trial:** Downing a suspect with non-silver weapons lets settlers bind them in iron chains and drag them to the **Town Square Silver Stake**. Executing an *innocent* tolls the bell darkly and hands the real Werewolf a free Bloodlust surge; chaining the *real Werewolf* triggers a desperate beast-form breakout brawl right in Town Square.
+4. **Crisp 3-Hit Boss Telegraphs (Zero Damage Sponges):** Every boss attack has a distinct audio wind-up + readable silhouette cue (gold flash = parryable for stagger; crimson ground decal = dodge-roll). Boss HP scales smoothly across 1–8 players so fights stay punchy (**2–3 minutes** each).
 
 ### Tactile Deduction Clues (Zero-UI Investigation)
 | Clue / Tool | How Settlers Spot It | Werewolf Counterplay |

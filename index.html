@@ -255,6 +255,52 @@
       transition: width 0.35s ease;
     }
 
+    .voter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      min-height: 22px;
+    }
+
+    .voter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(11, 14, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px 2px 3px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .voter-chip img {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    .voter-chip.empty {
+      background: transparent;
+      border-style: dashed;
+      color: var(--muted);
+      padding: 2px 8px;
+      font-weight: 500;
+    }
+
+    .live-badge {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--witchfire);
+      background: rgba(99, 230, 190, 0.1);
+      border: 1px solid rgba(99, 230, 190, 0.3);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
@@ -1466,14 +1512,19 @@
         <div class="vote-dash-top">
           <div class="vote-status">
             <span class="live-dot"></span>
-            <span id="tally-status">Syncing live team votes from GitHub…</span>
+            <span id="tally-status">Syncing live GitHub votes…</span>
+            <span class="live-badge" id="last-synced-badge">AUTO-SYNC ON</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="edit-btn" id="refresh-votes-btn" type="button">↻ Refresh Tally</button>
-            <a class="edit-btn" href="https://github.com/Eng1879/bloodmoon-homestead/issues/1" target="_blank" rel="noopener">Open Poll on GitHub ↗</a>
+            <button class="edit-btn" id="refresh-votes-btn" type="button">↻ Refresh Live Votes</button>
+            <a class="edit-btn" href="https://github.com/Eng1879/bloodmoon-homestead/issues/1" target="_blank" rel="noopener">View All Votes on GitHub ↗</a>
           </div>
         </div>
         <div class="tally-rows" id="tally-rows"></div>
+        <div style="margin-top:12px;font-size:0.79rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span>Counts every live <strong>👍 GitHub reaction</strong> + <strong>VOTE:</strong> comment on Issue #1 (deduplicated per GitHub user per theme). Auto-refreshes when you return from GitHub!</span>
+          <span id="total-voters-summary" style="color:var(--amber);font-weight:700;"></span>
+        </div>
       </div>
 
       <!-- 5 Theme Cards -->
@@ -1504,9 +1555,9 @@
         </div>
 
         <div class="ballot-feed">
-          <h3 style="margin-bottom:8px;">Team Votes &amp; Notes</h3>
+          <h3 style="margin-bottom:8px;">Live Voter Roster &amp; Notes</h3>
           <div class="feed-list" id="feed-list">
-            <div class="feed-item" style="color:var(--muted);">Loading team comments from GitHub Issue #1…</div>
+            <div class="feed-item" style="color:var(--muted);">Loading live GitHub voters from Issue #1…</div>
           </div>
         </div>
       </div>
@@ -1757,43 +1808,44 @@
       </div>
     </section>
 
-    <!-- 5. CORE PILLARS & DEDUCTION -->
+    <!-- 5. CORE PILLARS, DBD GAMIFICATION & DEDUCTION -->
     <section id="pillars">
       <div class="section-head">
-        <h2>05. Core Systems &amp; Social Deduction</h2>
-        <p>Compact 400m × 400m valley · 4–5 Day/Night cycles (~30 min full match) · 1–8 players with AI Villager fallback.</p>
+        <h2>05. Core Loop — Basebuilding × DbD Chase PvP × Social Deduction</h2>
+        <p>Balanced <strong>40% Basebuilding</strong> · <strong>35% Bosses &amp; Small PvP</strong> · <strong>25% Deduction</strong> — intuitive in 10 seconds with zero rulebook.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <h3>Family Economy &amp; Stakes</h3>
-          <p>Fast generational scaling fits a 30-minute match while preserving the heart of WC3 Transylvania:</p>
+          <h3>DbD-Inspired Intuitive Gamification</h3>
+          <p>Instant readability borrowed from <em>Dead by Daylight</em> so chases, rescues, and sabotage feel electric:</p>
           <ul>
-            <li><strong>Day 1 (Spouse):</strong> Court in Town Square (+50% output, defends gate).</li>
-            <li><strong>Day 2 (Child):</strong> Auto-waters crops &amp; feeds livestock (must shelter at dusk).</li>
-            <li><strong>Day 3 (Apprentice):</strong> Mines, smiths, or mans Watchtower Crossbow.</li>
-            <li><strong>3 Specializations:</strong> Agrarian (food/heals), Mine &amp; Forge (iron/silver), Timber &amp; Masonry (walls/flares/traps).</li>
+            <li><strong>Heartbeat &amp; Crimson Gaze:</strong> 24m Terror Radius heartbeat at night + faint red forward stain so players read lunges &amp; mind-game corners.</li>
+            <li><strong>Basebuilt Chase Loops:</strong> Homesteads feature <em>vaultable barn windows</em>, <em>droppable timber barricades (2.5s stun!)</em>, and bear traps.</li>
+            <li><strong>Skill Checks &amp; Sabotage:</strong> Forges, gates &amp; boss altars use snappy 1-button timing checks—great hits speed up; Werewolf can intentionally blow one up!</li>
+            <li><strong>Blood Totem Rescues &amp; Lantern Blinds:</strong> First downs go to a Cursed Totem (45s sky beam) for clutch ally rescues &amp; Witchfire Lantern blinds.</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Tactile Deduction (Zero Vote Menus)</h3>
-          <p>No cross-map nameplates. Players catch the traitor through physical world cues:</p>
+          <h3>Signature "Clip-Worthy" Deduction &amp; Small PvP</h3>
+          <p>Zero Among Us menus—every clue is physical, playable, and sparks organic PvP skirmishes:</p>
           <ul>
-            <li><strong>Bloody Tracks:</strong> Paw-to-boot trails force the Werewolf to wash in a creek before dawn.</li>
-            <li><strong>Farm Watchdogs:</strong> Bark furiously at the Werewolf even in human disguise (poisonable by day!).</li>
-            <li><strong>Silver Sizzle:</strong> Holding silver causes subtle steam + 1 HP flinch.</li>
-            <li><strong>Plausible Deniability:</strong> Rare night-only herbs tempt greedy humans outside + Werewolf Decoy Hearth.</li>
+            <li><strong>Morning Crime Ledger:</strong> Town board posts overnight events (<em>"2 sheep slain · Watchdog poisoned · Flare West 01:40"</em>).</li>
+            <li><strong>Silver Handshake Test:</strong> Trading silver visibly steams &amp; flinches the Werewolf's hands unless they burn leather gloves.</li>
+            <li><strong>Scratch Marks &amp; Watchdogs:</strong> Sprinting leaves scent trails; kennel dogs bark at disguised Werewolves.</li>
+            <li><strong>Chain-Capture Trial PvP:</strong> Down a suspect (non-silver never permakills) and chain them to the Town Silver Stake—wrong call buffs the real beast; right call triggers a Town Square breakout brawl!</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>Anti-Turtle &amp; Eliminated Players</h3>
-          <p>Solves the two classic social-deduction survival pitfalls:</p>
+          <h3>Family Economy, Bosses &amp; 1–8p Scale</h3>
+          <p>Fast 30-minute Transylvania progression built for both 8-player lobbies and solo judge testing:</p>
           <ul>
-            <li><strong>Distress Flares:</strong> Red sky flares force neighbors to choose between rescue or suspected ambush bait.</li>
-            <li><strong>Homestead Wiped Early:</strong> Respawn as a <em>Refugee / Hired Hand</em> working under another player's roof.</li>
-            <li><strong>Solo / Judge Mode:</strong> Empty slots become AI Homesteaders + optional AI Werewolf so 1–4 players get the full match.</li>
+            <li><strong>Generational Engine:</strong> Spouse Day 1 (+50% yield) → Child Day 2 (chores) → Apprentice Day 3 (mans Watchtower Crossbow).</li>
+            <li><strong>3 Interdependent Specs:</strong> Agrarian (food/heals), Mine &amp; Forge (iron/silver), Timber &amp; Masonry (barricades/flares/traps).</li>
+            <li><strong>3-Hit Boss Telegraphs:</strong> Crisp parry flashes &amp; dodge rings + post-boss 2s <em>Apex Blood Siphon</em> paranoia window.</li>
+            <li><strong>Solo / Judge Mode:</strong> Empty slots become AI Homesteaders + optional AI Werewolf.</li>
           </ul>
         </div>
       </div>
@@ -2155,15 +2207,18 @@
     // State
     let localPick = localStorage.getItem('bh_theme_pick') || '';
     let remoteVotes = { uraya: 0, slavic: 0, transylvania: 0, witcher: 0, valheim: 0 };
+    let votersByTheme = { uraya: [], slavic: [], transylvania: [], witcher: [], valheim: [] };
+    let allVoterFeed = [];
     let viewMode = { uraya: 'hero', slavic: 'hero', transylvania: 'hero', witcher: 'hero', valheim: 'hero' };
     let activeHudTheme = 'uraya';
+    let lastFetchTime = 0;
 
     function renderThemes() {
       const grid = document.getElementById('theme-grid');
       grid.innerHTML = '';
 
       THEMES.forEach(t => {
-        const count = (remoteVotes[t.id] || 0) + (localPick === t.id ? 1 : 0);
+        const count = remoteVotes[t.id] || 0;
         const isPicked = localPick === t.id;
         const ghCommentUrl = `${POLL_ISSUE_URL}#issuecomment-${t.commentId}`;
         const mode = viewMode[t.id] || 'hero';
@@ -2175,7 +2230,7 @@
           <div class="theme-media">
             <img src="${activeSrc}" alt="${t.name}" />
             <span class="theme-badge">${t.badge}</span>
-            <span class="theme-votes-pill" id="pill-${t.id}">${count} vote${count === 1 ? '' : 's'}</span>
+            <span class="theme-votes-pill" id="pill-${t.id}">${count} live vote${count === 1 ? '' : 's'}</span>
             <div class="view-toggle">
               <button type="button" data-mode="hero" class="${mode === 'hero' ? 'active' : ''}">Hero Shot</button>
               <button type="button" data-mode="split" class="${mode === 'split' ? 'active' : ''}">Day / Night</button>
@@ -2193,12 +2248,12 @@
             </div>
             <div class="budget-note">${t.budget}</div>
             <div class="theme-actions">
-              <button class="btn btn-vote${isPicked ? ' picked' : ''}" data-pick="${t.id}" type="button">
-                ${isPicked ? '✓ Selected Pick' : '★ Vote Here'}
-              </button>
-              <a class="btn btn-gh" href="${ghCommentUrl}" target="_blank" rel="noopener" title="Add a live 👍 vote directly on GitHub">
-                👍 GitHub Vote ↗
+              <a class="btn btn-vote" href="${ghCommentUrl}" target="_blank" rel="noopener" title="Add a live 👍 vote directly on GitHub Issue #1">
+                👍 Live GitHub Vote ↗
               </a>
+              <button class="btn btn-gh${isPicked ? ' picked' : ''}" data-pick="${t.id}" type="button" title="Select to write a ballot note or copy for Discord">
+                ${isPicked ? '✓ Draft Selected' : '✎ Draft + Note'}
+              </button>
               <button class="btn btn-preview" data-hud="${t.id}" type="button" title="Open this theme in the Interactive Mock UI Studio">🎮 Mock UI</button>
             </div>
           </div>
@@ -2249,14 +2304,31 @@
       const container = document.getElementById('tally-rows');
       const items = THEMES.map(t => ({
         ...t,
-        votes: (remoteVotes[t.id] || 0) + (localPick === t.id ? 1 : 0)
+        votes: remoteVotes[t.id] || 0,
+        voters: votersByTheme[t.id] || []
       }));
       const total = items.reduce((s, x) => s + x.votes, 0);
       const maxVotes = Math.max(...items.map(x => x.votes), 0);
 
+      const uniquePeople = new Set();
+      items.forEach(it => it.voters.forEach(v => uniquePeople.add(v.login)));
+      const summaryEl = document.getElementById('total-voters-summary');
+      if (summaryEl) {
+        summaryEl.textContent = `${total} live vote${total === 1 ? '' : 's'} from ${uniquePeople.size} voter${uniquePeople.size === 1 ? '' : 's'}`;
+      }
+
       container.innerHTML = items.map(item => {
         const pct = total > 0 ? Math.round((item.votes / total) * 100) : 0;
         const isLeader = maxVotes > 0 && item.votes === maxVotes;
+        const chips = item.voters.length > 0
+          ? item.voters.map(v => `
+              <a class="voter-chip" href="https://github.com/${encodeURIComponent(v.login)}" target="_blank" rel="noopener" title="${escapeHtml(v.login)} (${v.via})">
+                ${v.avatar ? `<img src="${v.avatar}" alt="" />` : ''}
+                <span>@${escapeHtml(v.login)}</span>
+              </a>
+            `).join('')
+          : `<span class="voter-chip empty">No votes yet</span>`;
+
         return `
           <div class="tally-item${isLeader ? ' leading' : ''}">
             <div class="tally-label">
@@ -2266,6 +2338,7 @@
             <div class="tally-track">
               <div class="tally-fill" style="width:${pct}%;background:${item.barColor};"></div>
             </div>
+            <div class="voter-chips">${chips}</div>
           </div>
         `;
       }).join('');
@@ -2275,9 +2348,9 @@
       const hint = document.getElementById('ballot-hint');
       const chosen = THEMES.find(t => t.id === localPick);
       if (chosen) {
-        hint.textContent = `Selected: ${chosen.name}. Click "Copy Ballot & Post to GitHub" (or click 👍 GitHub Vote on the card) so teammates see your vote live.`;
+        hint.textContent = `Draft pick: ${chosen.name}. Click "Copy Ballot & Post to GitHub" (or click 👍 Live GitHub Vote on any card) to publish live!`;
       } else {
-        hint.textContent = 'Pick a theme card above to prepare your ballot.';
+        hint.textContent = 'Click "👍 Live GitHub Vote" on any card for a 1-click vote, or "✎ Draft + Note" to attach a written reason.';
       }
     }
 
@@ -2294,43 +2367,77 @@
 
     document.getElementById('publish-gh-btn').addEventListener('click', () => {
       const text = buildBallotText();
-      if (!text) { showToast('Select a theme card first!'); return; }
+      if (!text) { showToast('Click "✎ Draft + Note" on a theme card first!'); return; }
       if (navigator.clipboard) navigator.clipboard.writeText(text);
-      showToast(`Copied "${text}"! Paste in the GitHub comment box & click Comment.`);
+      showToast(`Copied "${text}"! Paste in GitHub & click Comment — this page auto-updates when you come back!`);
       window.open(`${POLL_ISSUE_URL}#new_comment_field`, '_blank', 'noopener');
     });
 
     document.getElementById('copy-discord-btn').addEventListener('click', () => {
       const chosen = THEMES.find(t => t.id === localPick);
-      if (!chosen) { showToast('Select a theme card first!'); return; }
+      if (!chosen) { showToast('Click "✎ Draft + Note" on a theme card first!'); return; }
       const name = document.getElementById('voter-name').value.trim();
       const note = document.getElementById('voter-note').value.trim();
-      const discordMsg = `🗳️ **Bloodmoon Homestead Theme Vote**${name ? ` (${name})` : ''}: **${chosen.name}**${note ? ` — "${note}"` : ''}\nVote here: https://eng1879.github.io/bloodmoon-homestead/#themes`;
+      const discordMsg = `🗳️ **Bloodmoon Homestead Theme Vote**${name ? ` (${name})` : ''}: **${chosen.name}**${note ? ` — "${note}"` : ''}\nVote live here: https://eng1879.github.io/bloodmoon-homestead/#themes`;
       if (navigator.clipboard) navigator.clipboard.writeText(discordMsg);
       showToast('Copied formatted vote for Discord!');
     });
 
-    async function fetchLiveVotes() {
-      const statusEl = document.getElementById('tally-status');
+    function renderVoterFeed() {
       const feedEl = document.getElementById('feed-list');
-      statusEl.textContent = 'Syncing live team votes from GitHub…';
+      if (allVoterFeed.length === 0) {
+        feedEl.innerHTML = `<div class="feed-item" style="color:var(--muted);">No live GitHub votes yet — click <strong>👍 Live GitHub Vote</strong> on any theme card above, react with 👍, and switch back to this tab to see your name appear!</div>`;
+        return;
+      }
+
+      feedEl.innerHTML = allVoterFeed.map(b => {
+        const t = THEMES.find(x => x.id === b.id);
+        return `
+          <div class="feed-item">
+            <div class="feed-head">
+              <span class="feed-user">${b.avatar ? `<img src="${b.avatar}" alt="" />` : ''}@${escapeHtml(b.login)}</span>
+              <span class="feed-theme">${t ? t.short : b.id} · ${escapeHtml(b.via)}</span>
+            </div>
+            ${b.note ? `<div style="color:var(--muted);">${escapeHtml(b.note)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function fetchLiveVotes(force = false) {
+      const now = Date.now();
+      if (!force && now - lastFetchTime < 2500) return;
+      lastFetchTime = now;
+
+      const statusEl = document.getElementById('tally-status');
+      const badgeEl = document.getElementById('last-synced-badge');
+      statusEl.textContent = 'Syncing live GitHub votes…';
 
       try {
-        const res = await fetch(POLL_API_URL, { headers: { Accept: 'application/vnd.github+json' } });
+        const res = await fetch(POLL_API_URL, {
+          cache: 'no-store',
+          headers: { Accept: 'application/vnd.github+json' }
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const comments = await res.json();
 
-        const counts = { uraya: 0, slavic: 0, transylvania: 0, witcher: 0, valheim: 0 };
-        const ballotNotes = [];
-        const userVoteByLogin = new Map();
+        const perThemeMap = {
+          uraya: new Map(),
+          slavic: new Map(),
+          transylvania: new Map(),
+          witcher: new Map(),
+          valheim: new Map()
+        };
+        const optionCommentsToFetch = [];
+        const feedEntries = [];
 
         comments.forEach(c => {
           const body = c.body || '';
           const optMatch = body.match(/<!--\s*THEME_OPTION:([a-z]+)\s*-->/i);
           if (optMatch) {
             const id = optMatch[1].toLowerCase();
-            if (counts[id] !== undefined) {
-              counts[id] += (c.reactions && c.reactions['+1']) ? c.reactions['+1'] : 0;
+            if (perThemeMap[id] && c.reactions && c.reactions['+1'] > 0) {
+              optionCommentsToFetch.push({ id, commentId: c.id });
             }
             return;
           }
@@ -2340,46 +2447,89 @@
             const id = voteMatch[1].toLowerCase();
             const login = c.user ? c.user.login : 'teammate';
             const avatar = c.user ? c.user.avatar_url : '';
-            const rest = (voteMatch[2] || '').replace(/^[\s—–-]+/, '').trim();
-            userVoteByLogin.set(login, { id, login, avatar, note: rest, url: c.html_url });
+            const note = (voteMatch[2] || '').replace(/^[\s—–-]+/, '').trim();
+            perThemeMap[id].set(login, { id, login, avatar, note, via: '💬 Ballot' });
           }
         });
 
-        userVoteByLogin.forEach(entry => {
-          counts[entry.id] += 1;
-          ballotNotes.push(entry);
+        // Only fetch per-comment reactions for themes that actually have >=1 thumbs-up (saves API quota!)
+        await Promise.all(optionCommentsToFetch.map(async item => {
+          const rRes = await fetch(`https://api.github.com/repos/${REPO}/issues/comments/${item.commentId}/reactions?per_page=100`, {
+            cache: 'no-store',
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!rRes.ok) return;
+          const reactions = await rRes.json();
+          reactions.forEach(rx => {
+            if (rx.content !== '+1' || !rx.user) return;
+            const login = rx.user.login;
+            const avatar = rx.user.avatar_url || '';
+            if (!perThemeMap[item.id].has(login)) {
+              perThemeMap[item.id].set(login, { id: item.id, login, avatar, note: '', via: '👍 Reaction' });
+            } else {
+              // User both reacted AND wrote a ballot — keep their written note and mark both
+              const existing = perThemeMap[item.id].get(login);
+              existing.via = '👍 + 💬';
+            }
+          });
+        }));
+
+        const counts = {};
+        const lists = {};
+        Object.keys(perThemeMap).forEach(id => {
+          const arr = Array.from(perThemeMap[id].values());
+          counts[id] = arr.length;
+          lists[id] = arr;
+          arr.forEach(entry => feedEntries.push(entry));
         });
 
         remoteVotes = counts;
+        votersByTheme = lists;
+        allVoterFeed = feedEntries;
+
         const totalRemote = Object.values(counts).reduce((a, b) => a + b, 0);
-        statusEl.textContent = `Live GitHub Tally synced · ${totalRemote} shared team vote${totalRemote === 1 ? '' : 's'}${localPick ? ' (+ your local preview pick)' : ''}`;
+        const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        statusEl.textContent = `Live GitHub Poll connected · ${totalRemote} verified vote${totalRemote === 1 ? '' : 's'}`;
+        if (badgeEl) badgeEl.textContent = `SYNCED ${ts}`;
 
-        if (ballotNotes.length === 0) {
-          feedEl.innerHTML = `<div class="feed-item" style="color:var(--muted);">No written ballots yet — click <strong>👍 GitHub Vote</strong> or post a <code>VOTE: slavic</code> comment on Issue #1!</div>`;
-        } else {
-          feedEl.innerHTML = ballotNotes.map(b => {
-            const t = THEMES.find(x => x.id === b.id);
-            return `
-              <div class="feed-item">
-                <div class="feed-head">
-                  <span class="feed-user">${b.avatar ? `<img src="${b.avatar}" alt="" />` : ''}${escapeHtml(b.login)}</span>
-                  <span class="feed-theme">${t ? t.name : b.id}</span>
-                </div>
-                ${b.note ? `<div style="color:var(--muted);">${escapeHtml(b.note)}</div>` : ''}
-              </div>
-            `;
-          }).join('');
-        }
+        // Cache valid live tally in case of temporary offline/rate-limit
+        try {
+          localStorage.setItem('bh_cached_tally', JSON.stringify({ counts, lists, feedEntries, ts }));
+        } catch (_) {}
 
         renderThemes();
+        renderVoterFeed();
       } catch (err) {
-        statusEl.textContent = 'Offline / local preview mode (votes save locally; open live GitHub Pages URL for shared tally).';
-        feedEl.innerHTML = `<div class="feed-item" style="color:var(--muted);">View &amp; vote directly on <a href="${POLL_ISSUE_URL}" target="_blank" rel="noopener" style="color:var(--amber)">GitHub Issue #1 ↗</a>.</div>`;
+        // Fallback to cached live tally if available
+        try {
+          const cached = JSON.parse(localStorage.getItem('bh_cached_tally') || 'null');
+          if (cached) {
+            remoteVotes = cached.counts;
+            votersByTheme = cached.lists;
+            allVoterFeed = cached.feedEntries;
+            statusEl.textContent = `Showing cached live tally from ${cached.ts} (GitHub API briefly busy — click Refresh in a moment).`;
+            renderThemes();
+            renderVoterFeed();
+            return;
+          }
+        } catch (_) {}
+        statusEl.textContent = `Could not reach GitHub API (${err.message}). Vote directly on GitHub Issue #1.`;
         renderThemes();
+        renderVoterFeed();
       }
     }
 
-    document.getElementById('refresh-votes-btn').addEventListener('click', fetchLiveVotes);
+    document.getElementById('refresh-votes-btn').addEventListener('click', () => fetchLiveVotes(true));
+
+    // Auto-sync the instant a user switches back from voting on GitHub, plus every 90s while visible
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        setTimeout(() => fetchLiveVotes(true), 1200);
+      }
+    });
+    setInterval(() => {
+      if (document.visibilityState === 'visible') fetchLiveVotes(false);
+    }, 90000);
 
     /* ---- INTERACTIVE MOCK UI STUDIO ---- */
     let hudNightMode = true;
