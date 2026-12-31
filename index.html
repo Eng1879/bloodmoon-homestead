@@ -335,6 +335,36 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
+    .view-toggle {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: inline-flex;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .view-toggle button.active {
+      background: var(--amber);
+      color: #101216;
+    }
+
     .mini-swatches {
       display: flex;
       height: 10px;
@@ -1320,6 +1350,7 @@
         id: 'uraya',
         badge: 'Xenoblade 2 Inspired',
         name: 'Uraya Bioluminescent Cavern',
+        heroImg: 'assets/moodboard/hero-uraya.jpg',
         img: 'assets/moodboard/theme-uraya.jpg',
         commentId: 8245144206,
         barColor: '#f48fb1',
@@ -1332,17 +1363,18 @@
       },
       {
         id: 'slavic',
-        badge: 'Eastern European Folklore',
-        name: 'Slavic Izba & Leshy Woods',
+        badge: 'Snowy Slavic Folklore',
+        name: 'Snowy Slavic Winter Folklore',
+        heroImg: 'assets/moodboard/hero-slavic.jpg',
         img: 'assets/moodboard/theme-slavic.jpg',
         commentId: 8245144700,
-        barColor: '#d9a441',
-        glow1: 'rgba(193, 56, 56, 0.24)',
-        glow2: 'rgba(217, 164, 65, 0.14)',
-        swatches: ['#D9A441', '#C13838', '#D6D3C9', '#52B788'],
-        tags: ['Painted Izba Shutters', 'White Birch Groves', 'Pagan Totems', 'Leshy & Will-o-Wisps'],
-        desc: 'Warm carved log cabins with embroidered red-and-white folk motifs, woven wattle fences, and golden birch trees by day—turning into milky marsh fog, glowing will-o\'-wisps, and towering antlered Leshy dread by night.',
-        budget: '2 GB Fit: ~1.0 GB · Birch bark, log planks, and one shared folk-pattern trim atlas dress everything.'
+        barColor: '#7ec8e3',
+        glow1: 'rgba(201, 42, 42, 0.26)',
+        glow2: 'rgba(126, 200, 227, 0.18)',
+        swatches: ['#E8EEF2', '#C92A2A', '#F2A65A', '#1B2A4A'],
+        tags: ['Snow-Draped Izba & Konyok', 'Baba Yaga Chicken Hut', 'Kizhi Onion Domes', 'Blood Tracks on Snow'],
+        desc: 'Unmistakable winter Eastern European folklore: snow-heavy carved log izbas with vivid red-and-white nalichniki shutters, pagan idol posts, distant Baba Yaga chicken-legged hut, and stark crimson wolf blood streaking across white snow.',
+        budget: '2 GB Fit: ~1.0 GB · World-space snow shader + birch bark + one shared folk-pattern trim atlas dress everything.'
       },
       {
         id: 'transylvania',
@@ -1407,6 +1439,7 @@
     let localPick = localStorage.getItem('bh_theme_pick') || '';
     let remoteVotes = { uraya: 0, slavic: 0, transylvania: 0, witcher: 0, valheim: 0 };
     let remoteComments = [];
+    let viewMode = { uraya: 'hero', slavic: 'hero' };
 
     function renderThemes() {
       const grid = document.getElementById('theme-grid');
@@ -1416,14 +1449,23 @@
         const count = (remoteVotes[t.id] || 0) + (localPick === t.id ? 1 : 0);
         const isPicked = localPick === t.id;
         const ghCommentUrl = `${POLL_ISSUE_URL}#issuecomment-${t.commentId}`;
+        const hasHero = Boolean(t.heroImg);
+        const mode = hasHero ? (viewMode[t.id] || 'hero') : 'split';
+        const activeSrc = mode === 'hero' && hasHero ? t.heroImg : t.img;
 
         const card = document.createElement('article');
         card.className = `theme-card${isPicked ? ' selected' : ''}`;
         card.innerHTML = `
           <div class="theme-media">
-            <img src="${t.img}" alt="${t.name}" />
+            <img src="${activeSrc}" alt="${t.name}" />
             <span class="theme-badge">${t.badge}</span>
             <span class="theme-votes-pill" id="pill-${t.id}">${count} vote${count === 1 ? '' : 's'}</span>
+            ${hasHero ? `
+              <div class="view-toggle">
+                <button type="button" data-mode="hero" class="${mode === 'hero' ? 'active' : ''}">Hero Shot</button>
+                <button type="button" data-mode="split" class="${mode === 'split' ? 'active' : ''}">Day / Night</button>
+              </div>
+            ` : ''}
           </div>
           <div class="mini-swatches">
             ${t.swatches.map(c => `<span style="background:${c}" title="${c}"></span>`).join('')}
@@ -1447,9 +1489,16 @@
           </div>
         `;
 
-        card.querySelector('img').addEventListener('click', () => openLightbox(t.img));
+        card.querySelector('img').addEventListener('click', () => openLightbox(activeSrc));
         card.querySelector('[data-pick]').addEventListener('click', () => selectPick(t.id));
         card.querySelector('[data-preview]').addEventListener('click', () => applyMood(t));
+        card.querySelectorAll('.view-toggle button').forEach(b => {
+          b.addEventListener('click', e => {
+            e.stopPropagation();
+            viewMode[t.id] = b.dataset.mode;
+            renderThemes();
+          });
+        });
         grid.appendChild(card);
       });
 
