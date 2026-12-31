@@ -2505,7 +2505,7 @@
       <div class="eyebrow">30-Day Game Jam · Full Art Sets, Mock UI Studio &amp; Team Vote</div>
       <h1>BLOODMOON <span>HOMESTEAD</span></h1>
       <p class="subtitle">
-        <strong>WC3 Werewolf Transylvania × Valheim.</strong> Compare all <strong>5 complete visual themes</strong>—each with a <strong>Hero Shot</strong>, <strong>Day/Night Diptych</strong>, <strong>Architecture &amp; Creature Moodboard</strong>, and bespoke <strong>Interactive In-Game Mock UI</strong>—then vote on our direction!
+        <strong>WC3 Werewolf Transylvania × Valheim.</strong> Compare all <strong>5 complete visual themes</strong>—each with a <strong>Game camera</strong>, <strong>Day/Night Diptych</strong>, <strong>Architecture &amp; Creature Moodboard</strong>, and bespoke <strong>Interactive In-Game Mock UI</strong>—then vote on our direction!
       </p>
       <div class="pills">
         <span class="pill accent">5 Complete Art Sets · Live Team Vote</span>
@@ -2541,7 +2541,7 @@
     <section id="themes">
       <div class="section-head">
         <h2>01. Art Direction Sets &amp; Live Team Vote</h2>
-        <p>Switch each card between <strong>Hero Shot</strong>, <strong>Day / Night</strong>, and <strong>Moodboard</strong> (click image to zoom). Votes sync live via GitHub Issue #1.</p>
+        <p>Switch each card between <strong>Game camera</strong>, <strong>Day / Night</strong>, and <strong>Moodboard</strong> (click image to zoom). Votes sync live via GitHub Issue #1.</p>
       </div>
 
       <!-- Live Tally Bar -->
@@ -2632,7 +2632,7 @@
         </div>
 
         <div class="hud-stage hud-uraya night-tint heartbeat-on" id="hud-stage">
-          <img class="hud-bg" id="hud-bg" src="assets/moodboard/hero-uraya.jpg" alt="Theme HUD Preview Backdrop" />
+          <img class="hud-bg" id="hud-bg" src="assets/ink/camera-uraya.jpg" alt="Theme HUD Preview Backdrop" />
           <div class="hud-vignette"></div>
 
           <!-- Ghost Recon / Mount & Blade Smart 1-Button Context Pings -->
@@ -3555,7 +3555,7 @@
         short: 'Uraya Cavern',
         badge: 'Xenoblade 2 Inspired',
         name: 'Uraya Bioluminescent Cavern',
-        heroImg: 'assets/moodboard/hero-uraya.jpg',
+        cameraImg: 'assets/ink/camera-uraya.jpg',
         img: 'assets/moodboard/theme-uraya.jpg',
         moodImg: 'assets/moodboard/mood-uraya.jpg',
         commentId: 8245144206,
@@ -3589,7 +3589,7 @@
         short: 'Snowy Slavic',
         badge: 'Snowy Slavic Folklore',
         name: 'Snowy Slavic Winter Folklore',
-        heroImg: 'assets/moodboard/hero-slavic.jpg',
+        cameraImg: 'assets/ink/camera-slavic.jpg',
         img: 'assets/moodboard/theme-slavic.jpg',
         moodImg: 'assets/moodboard/mood-slavic.jpg',
         commentId: 8245144700,
@@ -3623,7 +3623,7 @@
         short: 'Transylvania',
         badge: 'Universal / Hammer Cinema',
         name: 'Classic Movie Transylvania',
-        heroImg: 'assets/moodboard/hero-transylvania.jpg',
+        cameraImg: 'assets/ink/camera-transylvania.jpg',
         img: 'assets/moodboard/theme-transylvania.jpg',
         moodImg: 'assets/moodboard/mood-transylvania.jpg',
         commentId: 8245145024,
@@ -3657,7 +3657,7 @@
         short: 'Witcher Grit',
         badge: 'Velen / Monster Hunter Grit',
         name: 'Witcher Gritty Dark Fantasy',
-        heroImg: 'assets/moodboard/hero-witcher.jpg',
+        cameraImg: 'assets/ink/camera-witcher.jpg',
         img: 'assets/moodboard/theme-witcher.jpg',
         moodImg: 'assets/moodboard/mood-witcher.jpg',
         commentId: 8245145286,
@@ -3691,7 +3691,7 @@
         short: 'Valheim Base',
         badge: 'Original Baseline',
         name: 'Valheim Gothic Autumn',
-        heroImg: 'assets/moodboard/hero-valheim.jpg',
+        cameraImg: 'assets/ink/camera-valheim.jpg',
         img: 'assets/moodboard/01-day-night-atmosphere.jpg',
         moodImg: 'assets/moodboard/02-homestead-and-materials.jpg',
         commentId: 8245143852,
@@ -3754,7 +3754,7 @@
         const isPicked = localPick === t.id;
         const ghCommentUrl = `${POLL_ISSUE_URL}#issuecomment-${t.commentId}`;
         const mode = viewMode[t.id] || 'hero';
-        const activeSrc = mode === 'hero' ? t.heroImg : mode === 'mood' ? t.moodImg : t.img;
+        const activeSrc = mode === 'hero' ? t.cameraImg : mode === 'mood' ? t.moodImg : t.img;
 
         const card = document.createElement('article');
         card.className = `theme-card${isPicked ? ' selected' : ''}`;
@@ -3764,7 +3764,7 @@
             <span class="theme-badge">${t.badge}</span>
             <span class="theme-votes-pill" id="pill-${t.id}">${count} live vote${count === 1 ? '' : 's'}</span>
             <div class="view-toggle">
-              <button type="button" data-mode="hero" class="${mode === 'hero' ? 'active' : ''}">Hero Shot</button>
+              <button type="button" data-mode="hero" class="${mode === 'hero' ? 'active' : ''}">Game camera</button>
               <button type="button" data-mode="split" class="${mode === 'split' ? 'active' : ''}">Day / Night</button>
               <button type="button" data-mode="mood" class="${mode === 'mood' ? 'active' : ''}">Moodboard</button>
             </div>
@@ -4082,7 +4082,7 @@
       const stage = document.getElementById('hud-stage');
       const hb = document.getElementById('toggle-hb').classList.contains('on');
       stage.className = `hud-stage ${t.hud.cssClass} ${hudNightMode ? 'night-tint' : 'day-tint'}${hb ? ' heartbeat-on' : ''}`;
-      document.getElementById('hud-bg').src = t.heroImg;
+      document.getElementById('hud-bg').src = t.cameraImg;
       document.getElementById('hud-boss-name').textContent = t.hud.bossName;
       document.getElementById('hud-alert').textContent = t.hud.alert;
       document.getElementById('hud-extra-label').textContent = t.hud.extraLabel;

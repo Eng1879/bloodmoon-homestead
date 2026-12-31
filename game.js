@@ -2,7 +2,12 @@
    Each step is data: a scene image, HUD settings, copy, and one interaction
    (pick, ring, hold, mash). To change the walkthrough, edit SETTLER and WOLF. */
 const $ = (s, r = document) => r.querySelector(s);
-const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const sprites = 'axe shield dodge bow lantern flare heart coin gate tower house paw eye wolf settler moon'.split(' ');
+function icon(name) {
+  const i = sprites.indexOf(name);
+  return `<span class="ic" aria-hidden="true" style="background-position:${(i%4)*100/3}% ${Math.floor(i/4)*100/3}%"></span>`;
+}
+const scene = name => `assets/${['build','market','stag','run','hunt','showdown','valley','camera-slavic'].includes(name) ? 'ink' : 'play'}/${name}.jpg`;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const stage = $('#stage'), panel = $('#panel'), under = $('#under');
 
@@ -24,11 +29,12 @@ const good = t => ({ t, k: 'good' }), bad = t => ({ t, k: 'bad' });
 
 /* ---------- the match, as a settler ---------- */
 const SETTLER = [
-  { rail: 'Build', img: 'build', x: 70, phase: 'Day 1', p: 8, goal: 'Raise the wall',
-    title: 'Raise your wall', does: 'Carry logs and stone to a marked spot, then hammer. No free-form snapping.',
-    why: 'Building takes seconds, and the werewolf always has a fair route in.',
-    hold: { key: 'E', label: 'Hold to hammer', secs: 1.6, tip: 'Hold the key or the button until the wall is up.' },
-    done: () => { S.log.push('Raised the wall'); return good('The wall stands, and you have a wooden barricade ready to drop at the gate.'); } },
+  { rail: 'Build', img: 'build', x: 50, phase: 'Day 1', p: 8, goal: 'Drag 6 logs into the wall',
+    title: 'Drag logs 1-by-1 (The Forest style)',
+    does: 'Fell a pine with physics, shoulder up to 2 logs (hands full—no weapon or lantern!), and slot each log 1-by-1 into the ghost wall blueprint.',
+    why: 'Hands-full hauling creates real dusk risk, while fixed plot blueprints keep AI pathing and 2 GB physics rock-solid.',
+    logs: { key: 'E', need: 6, tip: 'Click or press E to slot each felled log 1-by-1 into the ghost palisade.' },
+    done: () => { S.log.push('Slotted 6 physics logs into the wall'); return good('THUNK—all 6 logs locked. Your palisade stands with a 3-log drop barricade ready at the gate.'); } },
 
   { rail: 'Marry', img: 'market', x: 60, phase: 'Day 1', p: 38, goal: 'Win over Anya', title: 'Marry a villager',
     does: 'Bring one gift. Your spouse moves in, speeds up your work and can take up arms.',
@@ -138,14 +144,15 @@ const WOLF = [
     hold: { key: 'X', label: 'Hold to drink', secs: 2, gaze: true, tip: 'Drinking while he watches raises suspicion.' },
     done: () => { S.alpha = 1; S.log.push('Drank the Stag’s blood'); return good('The blood takes hold. You can leap any fence in the valley now.'); } },
 
-  { rail: 'Alibi', img: 'bell', x: 45, phase: 'Dusk', p: 62, goal: 'Prepare your alibi', title: 'Pretend to go home',
-    does: 'Everyone runs for their gates. Set up one lie before you slip out.', why: 'Being missing at dusk is evidence, so you need an answer ready.',
+  { rail: 'Sabotage', img: 'bell', x: 45, phase: 'Dusk', p: 62, goal: 'Pick one night play', title: 'Set the trap at dusk',
+    does: 'Everyone runs for their gates. Use one of your three readable sabotage plays before transforming.',
+    why: 'MDA cut fiddly gimmicks (like fake chimneys) so every traitor move leaves a tense, visible consequence.',
     pick: [
-      { b: 'Light a decoy hearth', s: 'Your chimney smokes while you’re out.', do: () => { sus(-12); S.log.push('Left a decoy hearth burning'); return good('Smoke rises from your cabin. Anyone who checks will think you’re in.'); } },
-      { b: 'Poison the watchdog', s: 'No barking tonight.', do: () => { S.wide = true; sus(6); S.log.push('Poisoned a watchdog'); return good('The dog sleeps. Your prey won’t get a warning, so the pounce will be easier.'); } },
-      { b: 'Fire a false flare', s: 'Draw a neighbour out alone.', do: () => { S.blood += 20; sus(8); S.log.push('Fired a false flare'); return good('A red flare climbs in the west. Someone brave opens their gate.'); } } ] },
+      { b: 'Poison the watchdog', s: 'Silent raid tonight, but its body is found at dawn.', do: () => { S.wide = true; sus(8); S.log.push('Poisoned a watchdog'); return good('The dog collapses silently. Your prey won’t get an 8m warning—but someone will find it at sunrise.'); } },
+      { b: 'Fire a false red flare', s: 'Draw a brave neighbour out into pitch-black fog.', do: () => { S.blood += 20; sus(10); S.log.push('Fired a false red flare'); return good('A red flare climbs in the west. A neighbour unlocks their gate to help—and walks right into you.'); } },
+      { b: 'Ambush the Cold Creek trail', s: 'Rushing water masks your 24m heartbeat.', do: () => { S.blood += 15; sus(-6); S.log.push('Ambushed a late log-hauler at the creek'); return good('A settler carrying two shouldered logs drops them in panic—no weapon drawn, clean ambush.'); } } ] },
 
-  { rail: 'Stalk', img: 'run', x: 60, phase: 'Night 2', p: 74, goal: 'Follow the runner', beat: 1, title: 'Hunt a runner',
+  { rail: 'Stalk', img: 'hunt', x: 60, phase: 'Night 2', p: 74, goal: 'Follow the runner', beat: 1, title: 'Hunt a runner',
     does: 'Sprinting leaves glowing marks only you can see. They can hear your heartbeat at 24 metres.', why: 'Both sides get information, and both can use it to bluff.',
     pick: [
       { b: 'Follow the marks', s: 'Quick and direct. They hear you coming.', do: () => { hurt(10); S.blood += 20; return { t: 'You close fast. A bolt from a tower clips your shoulder.' }; } },
@@ -190,8 +197,8 @@ const SLOTS = [['axe', 'LMB'], ['shield', 'RMB'], ['dodge', 'Space'], ['bow', 'Q
 const POST = { gate: 'at the gate', tower: 'in the tower', house: 'at home' }, POSTI = { gate: 'gate', tower: 'tower', house: 'house' };
 function hudHTML(h) {
   const wolf = h.wolf;
-  return `<div class="goal">${h.goal || ''}</div>
-  <div class="phase">${h.phase}<div class="track"><i style="left:${h.p}%"></i></div></div>
+  return `${h.goal ? `<div class="goal">${icon(wolf ? 'wolf' : 'settler')}${h.goal}</div>` : ''}
+  <div class="phase">${icon('moon')}${h.phase}<div class="track"><i style="left:${h.p}%"></i></div></div>
   ${h.boss ? `<div class="boss">${h.boss}<div class="bar"><i style="width:${h.bossHp ?? 100}%"></i></div></div>` : ''}
   <div class="vitals"><div class="row">${icon('heart')}<span>${h.hp}</span></div><div class="bar"><i style="width:${h.hp}%"></i></div><div class="bar st" style="margin-top:4px"><i style="width:${h.beat ? 45 : 88}%"></i></div></div>
   <div class="slots">${(wolf ? [['paw', 'LMB'], ['dodge', 'Space'], ['eye', 'F'], ['heart', 'X']] : SLOTS).map(([i, k], n) => `<div class="slot${n === h.slot ? ' on' : ''}">${icon(i)}<kbd>${k}</kbd></div>`).join('')}</div>
@@ -208,21 +215,27 @@ function drawHud(bossHp) {
 /* ---------- screens ---------- */
 const TOP = { stag: 0, showdown: 4, build: 22, market: 35, bell: 12, window: 45 }; // vertical focus for the squarer paintings
 function setImg(name, x) {
-  const bg = $('#bg'), src = name.includes('/') ? name : `assets/play/${name}.jpg`;
+  const bg = $('#bg'), src = scene(name);
   bg.style.objectPosition = `${x ?? 50}% ${TOP[name] ?? 50}%`;
   if (!bg.src.endsWith(src)) { bg.style.opacity = .15; bg.onload = () => { bg.style.opacity = 1; }; bg.src = src; }
 }
 function intro() {
   role = null; run++; press = release = null; reset();
-  stage.classList.remove('beating'); setImg('assets/moodboard/hero-slavic.jpg', 30);
-  $('#bg').alt = 'A settler and a barking dog follow bloody pawprints to a snowbound cabin under a red moon';
+  stage.classList.remove('beating'); stage.classList.add('opening'); setImg('valley', 78);
+  $('#bg').alt = 'A hunter and his dog overlook a village beneath the blood moon';
   $('#hudroot').innerHTML = '';
-  panel.innerHTML = `<div class="title"><h1>Bloodmoon Homestead</h1><p>Build a farm, raise a family, and work out which neighbour is the werewolf. A third-person survival game for 1 to 8 players.</p>
-    <div class="opts"><button class="opt" id="as-settler"><b>Play as a settler</b>13 steps, about 3 minutes</button><button class="opt red" id="as-wolf"><b>Play as the werewolf</b>9 steps, about 2 minutes</button></div></div>`;
+  panel.innerHTML = `<div class="title">
+    <div class="kicker">Interactive mockup</div>
+    <h1>Bloodmoon<br><span>Homestead</span></h1>
+    <p>Raise a family. Guard your gate. One of your neighbours hunts on four legs.</p>
+    <div class="opts">
+      <button class="opt" id="as-settler">${icon('settler')}<b>Play as a settler</b>${SETTLER.length} steps &middot; 3 min</button>
+      <button class="opt red" id="as-wolf">${icon('wolf')}<b>Play as the werewolf</b>${WOLF.length} steps &middot; 2 min</button>
+    </div></div>`;
   $('#as-settler').onclick = () => begin('settler'); $('#as-wolf').onclick = () => begin('wolf');
-  under.innerHTML = '<div class="cap"><p>Pick a side to play through one match, step by step.</p><p>Use the mouse, touch or the keys shown on screen.</p><p>You can jump to any step from the bar that appears here.</p></div>';
+  under.innerHTML = '<div class="prologue">1&ndash;8 players <span>&#9670;</span> Four nights <span>&#9670;</span> One hidden werewolf</div>';
 }
-function begin(r) { role = r; reset(); go(0); }
+function begin(r) { stage.classList.remove('opening'); role = r; reset(); go(0); }
 
 function go(i) {
   at = i; run++; press = release = null;
@@ -230,7 +243,7 @@ function go(i) {
   if (role === 'settler' && i > 1 && !S.fam) { S.fam = 'Anya'; S.post = 'house'; } // jumped ahead on the step bar
   setImg(s.img, s.x); $('#bg').alt = s.title; stage.classList.toggle('beating', !!s.beat);
   under.innerHTML = `<ol class="rail">${steps().map((q, n) => `<li class="${n < i ? 'done' : n === i ? 'now' : ''}"><button type="button" data-n="${n}" aria-label="Step ${n + 1}: ${q.rail}"${n === i ? ' aria-current="step"' : ''}>${q.rail}</button></li>`).join('')}</ol>
-    <div class="cap"><div><h2>${s.title}</h2><button class="restart" type="button">Switch sides</button></div><p>${s.does} <b>${s.why}</b></p><div class="notes" id="notes"></div></div>`;
+    <div class="cap"><div><small class="chapter">${role === 'wolf' ? 'Werewolf' : 'Settler'} &middot; Step ${i+1} of ${steps().length}</small><h2>${s.title}</h2><button class="restart" type="button">Switch sides</button></div><p>${s.does} <b>${s.why}</b></p><div class="notes" id="notes"></div></div>`;
   under.querySelectorAll('[data-n]').forEach(b => b.onclick = () => go(+b.dataset.n));
   $('.restart', under).onclick = intro;
   drawHud(100); interact();
@@ -244,10 +257,37 @@ function notes() {
 }
 function interact() {
   const s = steps()[at];
+  if (s.logs) return logBuild(s);
   if (s.pick) return pick(s);
   if (s.ring) return ring(s);
   if (s.hold) return hold(s);
   mash(s);
+}
+function logBuild(s) {
+  const need = s.logs.need;
+  let placed = 0, hands = 2;
+  function render(msg) {
+    panel.innerHTML = `<div class="act logact">
+      <div class="logghost" aria-label="Blueprint progress: ${placed} of ${need} logs">
+        ${Array.from({ length: need }, (_, i) => `<i class="${i < placed ? 'in' : ''}">${i < placed ? '🪵' : i + 1}</i>`).join('')}
+      </div>
+      <div>
+        ${button(s.logs.key, hands ? `Slot log (${placed}/${need}) · Hands full (${hands}/2)` : `Hoist 2 felled logs onto shoulder`)}
+        <small>${msg || s.logs.tip}</small>
+      </div>
+    </div>`;
+    wire(() => {
+      if (!hands) {
+        hands = Math.min(2, need - placed);
+        render('Shouldered 2 physics logs (-15% speed, no sword or lantern until dropped).');
+        return;
+      }
+      hands--; placed++; shake();
+      if (placed >= need) return say(s.done());
+      render(hands ? `THUNK! Log ${placed}/${need} snapped into blueprint.` : `Log ${placed}/${need} locked. Grab the next pair of felled logs!`);
+    });
+  }
+  render();
 }
 function say(r) {
   press = release = null; run++;
@@ -324,7 +364,7 @@ stage.addEventListener('pointerdown', e => {
   if (keyFor(steps()[at]) === (e.button === 2 ? 'RMB' : e.button === 0 ? 'LMB' : '')) press();
 });
 let down = false;
-const keyFor = s => (s.ring || s.hold || s.mash)?.key;
+const keyFor = s => (s.logs || s.ring || s.hold || s.mash)?.key;
 const onscreen = () => { const r = stage.getBoundingClientRect(); return r.bottom > 120 && r.top < innerHeight - 120; };
 addEventListener('keydown', e => {
   if (!role || e.ctrlKey || e.metaKey || e.altKey || !onscreen()) return;
@@ -360,55 +400,193 @@ if (!calm) {
 /* ---------- HUD section ---------- */
 const base = { hp: 100, coins: 2, fam: 'Anya', post: 'house', goal: '' };
 const MOMENTS = [
-  { n: 'Working by day', img: 'build', x: 70, h: { ...base, phase: 'Day 2', p: 30, goal: 'Raise the wall' }, d: [['Clock', 'One bar for the whole cycle: day, dusk, night. No numbers until the last 15 seconds.'], ['Current job', 'One short line, top left. It fades once you start.'], ['Family', 'Where each person is, in words you can read at a glance.']] },
+  { n: 'Working by day', img: 'camera-slavic', x: 50, h: { ...base, phase: 'Day 2', p: 30, goal: 'Raise the wall' }, d: [['Clock', 'One bar for the whole cycle: day, dusk, night. No numbers until the last 15 seconds.'], ['Current job', 'One short line, top left. It fades once you start.'], ['Family', 'Where each person is, in words you can read at a glance.']] },
   { n: 'Boss fight', img: 'stag', x: 62, h: { ...base, phase: 'Day 2', p: 45, hp: 74, boss: 'The Briar Stag', bossHp: 38, slot: 1 }, d: [['Boss health', 'Appears when the fight starts and leaves when it ends.'], ['Lit slot', 'The action that answers the current attack lights up.'], ['Health and stamina', 'Always in the same corner, so you never search for them.']] },
-  { n: 'Chased at night', img: 'barricade', x: 58, h: { ...base, phase: 'Night 2', p: 80, hp: 58, beat: 1, post: 'gate', alarm: 1, slot: 2 }, d: [['Heartbeat', 'The screen edge pulses faster as the werewolf gets closer. It never says where.'], ['Family alarm', 'Turns red only when someone you love is being hurt.'], ['Drop or vault', 'One key does whatever is in front of you.']] },
-  { n: 'Being the werewolf', img: 'siphon', x: 50, h: { phase: 'Day 2', p: 52, hp: 100, wolf: 1, blood: 40, susp: 34, slot: 3 }, d: [['Suspicion', 'How much evidence you’ve left behind. Only you can see it.'], ['Blood', 'What you spend on leaping, tracking and calling the pack.'], ['Four actions', 'Claw, leap, scent and feed. By day your bar looks like everyone else’s.']] }
+  { n: 'Chased at night', img: 'run', x: 58, h: { ...base, phase: 'Night 2', p: 80, hp: 58, beat: 1, post: 'gate', alarm: 1, slot: 2 }, d: [['Heartbeat', 'The screen edge pulses faster as the werewolf gets closer. It never says where.'], ['Family alarm', 'Turns red only when someone you love is being hurt.'], ['Drop or vault', 'One key does whatever is in front of you.']] },
+  { n: 'Being the werewolf', img: 'hunt', x: 50, h: { phase: 'Night 2', p: 74, hp: 100, wolf: 1, blood: 40, susp: 34, slot: 3 }, d: [['Suspicion', 'How much evidence you’ve left behind. Only you can see it.'], ['Blood', 'What you spend on leaping, tracking and calling the pack.'], ['Four actions', 'Claw, leap, scent and feed. By day your bar looks like everyone else’s.']] }
 ];
 function moment(i) {
   const m = MOMENTS[i];
   $('#hudtabs').innerHTML = MOMENTS.map((q, n) => `<button type="button" aria-pressed="${n === i}">${q.n}</button>`).join('');
   [...$('#hudtabs').children].forEach((b, n) => b.onclick = () => { moment(n); $('#hudtabs').children[n].focus(); });
-  const bg = $('#demobg'); bg.src = `assets/play/${m.img}.jpg`; bg.alt = m.n; bg.style.objectPosition = `${m.x}% ${TOP[m.img] ?? 50}%`;
+  const bg = $('#demobg'); bg.src = scene(m.img); bg.alt = m.n; bg.style.objectPosition = `${m.x}% ${TOP[m.img] ?? 50}%`;
   $('#demohud').innerHTML = hudHTML(m.h); $('#demo').classList.toggle('beating', !!m.h.beat);
   $('#hudnotes').innerHTML = m.d.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
 }
 
 /* ---------- valley map ---------- */
 const ZONES = [
-  { n: 'Town square', x: 400, y: 306, r: 'Low risk', d: 'Trade, find a spouse, read the morning board and hold trials.', g: 'The bell calls everyone at once. Whether they come is another matter.' },
-  { n: 'Cold Creek', x: 232, y: 176, r: 'Medium risk', d: 'Planks, clay and wolf pelts.', g: 'Moon-bloom herbs open only at night. It is also the only place to wash off blood, and the water hides the heartbeat.' },
-  { n: 'Whispering Woods', x: 138, y: 342, r: 'Medium risk', d: 'The Briar Stag, heartwood, and leather for gloves.', g: 'Amber sap glows on the trunks and makes bolts hit harder. The trees block every line of sight.' },
-  { n: 'Deep Quarry', x: 420, y: 122, r: 'High risk', d: 'The Ironjaw Warden, iron and silver ore.', g: 'Carry 5 ore quietly, or 25 in a cart that creaks. Pickaxes can be heard across the valley.' },
-  { n: 'Black Marsh', x: 392, y: 506, r: 'High risk', d: 'The Bog Matriarch, and witchfire for your lantern.', g: 'Double witchfire after dark. The mud slows you by a fifth and there is nothing to hide behind.' },
-  { n: 'Ruined Cathedral', x: 672, y: 306, r: 'Extreme risk', d: 'The Bloodmoon Patriarch, and wolfsbane for true silver.', g: 'From night 3 a reliquary holds ready-made silver. Opening it is loud.' }
+  { n: 'Town square', x: 50, y: 47, r: 'Low risk', d: 'Trade, find a spouse, read the morning board and hold trials.', g: 'The bell calls everyone at once. Whether they come is another matter.' },
+  { n: 'Cold Creek', x: 16, y: 18, r: 'Medium risk', d: 'Planks, clay and wolf pelts.', g: 'Moon-bloom herbs open only at night. It is also the only place to wash off blood, and the water hides the heartbeat.' },
+  { n: 'Whispering Woods', x: 9, y: 51, r: 'Medium risk', d: 'The Briar Stag, heartwood, and leather for gloves.', g: 'Amber sap glows on the trunks and makes bolts hit harder. The trees block every line of sight.' },
+  { n: 'Deep Quarry', x: 52, y: 11, r: 'High risk', d: 'Rich iron and silver ore veins (no mandatory 4th boss gate—pure extraction tension).', g: 'Carry 5 ore quietly, or load 25 into a creaking physics handcart that begs for a family squad escort. Pickaxes echo across the valley.' },
+  { n: 'Black Marsh', x: 50, y: 88, r: 'High risk', d: 'The Bog Matriarch, and witchfire for your lantern.', g: 'Double witchfire after dark. The mud slows you by a fifth and there is nothing to hide behind.' },
+  { n: 'Ruined Cathedral', x: 89, y: 40, r: 'Extreme risk', d: 'The Bloodmoon Patriarch, and wolfsbane for true silver.', g: 'From night 3 a reliquary holds ready-made silver. Opening it is loud.' }
 ];
 function drawMap(sel) {
-  const tree = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-34 11-14H6L15 2H8L18 18H-18L-8 2H-15L-6-14H-11Z" fill="#2f5350"/><path transform="translate(${x} ${y}) scale(${s})" d="M0-34-11-14H-6L-15 2H-8L-18 18H-4L0 2Z" fill="#dfeaea"/>`;
-  const hut = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-13 0H13V15H-13Z" fill="#6b4632"/><path d="M-18 2 0-15 18 2Z" fill="#fff" stroke="#a9b8bb" stroke-width="1.500"/><path d="M-4 5H4V11H-4Z" fill="#ffb35c"/></g>`;
-  const T = [[60, 250], [95, 285, 1.2], [135, 255, .9], [165, 295, 1.1], [60, 320, 1.1], [190, 250, .8], [40, 410], [90, 430, .9], [160, 420, .8], [60, 130, .9], [110, 90, .8], [560, 90, .9], [610, 120], [700, 110, .8], [740, 180, .9], [590, 440], [640, 470, 1.1], [710, 430, .9], [220, 500, .9], [750, 390, 1.1]];
-  $('#map').innerHTML = `<svg viewBox="0 0 800 560" aria-hidden="true"><path fill="#e3ecec" d="M0 0H800V560H0z"/>
-   <path fill="#cfdcde" d="M0 0H800V70Q700 40 600 78T400 48 190 70 0 60Z"/>
-   <path d="M330 100 390 20 432 72 462 34 520 104Z" fill="#7c8a92"/><path d="M390 20 366 52 388 60 402 46 432 72ZM462 34 446 53 470 62 488 66Z" fill="#fff"/><path d="M408 104V84A14 14 0 0 1 436 84V104Z" fill="#1b1c22"/>
-   <path d="M210-5C250 70 190 110 225 165S330 240 290 330 250 440 300 565" fill="none" stroke="#7fb6c4" stroke-width="17" stroke-linecap="round"/><path d="M210-5C250 70 190 110 225 165S330 240 290 330 250 440 300 565" fill="none" stroke="#b7dbe2" stroke-width="7"/>
-   <ellipse cx="400" cy="480" rx="125" ry="50" fill="#8ba39a"/><ellipse cx="372" cy="470" rx="46" ry="13" fill="#5d7a72"/><ellipse cx="448" cy="492" rx="38" ry="11" fill="#5d7a72"/>
-   <g fill="none" stroke="#b9a68c" stroke-width="6" stroke-dasharray="2 11" stroke-linecap="round"><path d="M400 280C405 220 425 170 420 120M400 290C400 350 385 400 392 450M400 285C300 260 200 330 130 318M400 285C500 270 590 300 670 282"/></g>
-   ${T.map(t => tree(...t)).join('')}
-   ${[[330, 215], [470, 205], [530, 255], [345, 360], [465, 365], [525, 335]].map(h => hut(...h)).join('')}
-   <g transform="translate(400 262)"><path d="M-20 34V6H20V34Z" fill="#6b4632"/><path d="M-26 8 0-14 26 8Z" fill="#b01e28"/><path d="M-6-10V-28H6V-10Z" fill="#6b4632"/><path d="M-10-27 0-42 10-27Z" fill="#fff" stroke="#a9b8bb"/></g>
-   <g transform="translate(672 258)" fill="#4a4f5c"><path d="M-34 40V4L-24-10-14 4V40ZM14 40V0L24-14 34 0V40ZM-14 40V12H14V40Z"/><path d="M-12-2C-18-20 0-22 0-38 0-22 18-20 12-2V14H-12Z" fill="#b01e28"/></g></svg>` +
-   ZONES.map((z, i) => `<button type="button" aria-pressed="${i === sel}" style="left:${z.x / 8}%;top:${z.y / 5.6}%">${z.n}</button>`).join('');
-  $('#map').querySelectorAll('button').forEach((b, i) => b.onclick = () => { drawMap(i); $('#map').querySelectorAll('button')[i].focus(); });
+  for (const root of [$('#map'), $('#landmarks')]) {
+    const pins = root.id === 'map';
+    if (!root.children.length) {
+      root.innerHTML = ZONES.map((z, i) => `<button type="button" aria-label="${z.n}" title="${z.n}" style="left:${z.x}%;top:${z.y}%">${i+1}${pins ? '' : ' · '+z.n}</button>`).join('');
+      [...root.children].forEach((button,i) => button.onclick = () => drawMap(i));
+    }
+    [...root.children].forEach((button,i) => button.setAttribute('aria-pressed', i === sel));
+  }
   const z = ZONES[sel];
   $('#zone').innerHTML = `<h3>${z.n}</h3><p class="risk">${z.r}</p><h4>Why you go</h4><p>${z.d}</p><h4>${sel ? 'Why you go at night' : 'The catch'}</h4><p>${z.g}</p>`;
 }
 
-/* ---------- bosses ---------- */
+/* ---------- bosses (MDA-trimmed to 3 core bosses) ---------- */
 $('#bosslist').innerHTML = [
-  ['stag', 'The Briar Stag', 'Charges you can parry, and roots that hold you still.', 'Iron and stone walls', 'Leap fences'],
-  ['hag', 'The Bog Matriarch', 'Pools of bile, thick fog, and the drowned getting up.', 'Witchfire lantern and crossbow towers', 'Hear heartbeats through fog'],
-  ['warden', 'The Ironjaw Warden', 'Slow, crushing blows that bring down the ceiling.', 'Silver ore', 'Call two spectral wolves'],
-  ['patriarch', 'The Bloodmoon Patriarch', 'Leaps, frenzies, and a howl that empties your stamina.', 'True silver', 'Become the Alpha']
+  ['stag', 'The Briar Stag (Tier 1)', 'Parryable antler charges, root snares, and wolf pack adds at 50% HP.', 'Antler pickaxe → Quarry Iron & Stone walls', 'Apex Blood I: Leap & wall-climb fences'],
+  ['hag', 'The Bog Matriarch (Tier 2)', 'Acid bile pools, creeping bog fog, and shambling drowned dead.', 'Witchfire lantern (1.5s blind + tracks) & towers', 'Apex Blood II: Hear heartbeats through fog'],
+  ['patriarch', 'The Bloodmoon Patriarch (Tier 3)', 'Colossal alpha flurries, leap shockwaves, and stamina-draining Blood-Howl.', 'Wolfsbane → True Silver lethal blades', 'Apex Blood III: Full Alpha Bloodmoon form']
 ].map(b => `<article><img src="assets/play/boss-${b[0]}.jpg" alt="${b[1]}"><h3>${b[1]}</h3><p>${b[2]}</p><p><b>Settlers get:</b> ${b[3]}</p><p class="w"><b>Werewolf gets:</b> ${b[4]}</p></article>`).join('');
 
-moment(0); drawMap(1); intro();
+/* ---------- 6 fleshed-out core systems (MDA-backed) ---------- */
+const SYSTEMS = [
+  ['1 · Physics Log Building (The Forest)',
+    'Chop real trees, haul logs 1-by-1, slot into plot blueprints.',
+    [
+      ['Felling & Physics', '4 chunky axe swings topple a pine into 3–4 rolling physics logs (lightweight client-predicted physics keeps build <2 GB and netcode clean).'],
+      ['Hands-Full Carrying', 'Shoulder up to 2 logs (-15% speed, hands occupied—cannot block, shoot or hold a lantern until dropped with G!).'],
+      ['Rolling Handcart', 'Load 8 logs or 25 quarry ore into a two-wheel cart (-30% speed, loud creaking wheels → prime Werewolf ambush target).'],
+      ['Blueprint Sockets', 'Snap logs 1-by-1 with E (Palisade: 6 logs · Drop-Barricade: 3 logs · Watchtower: 8 logs + 4 stone). Zero AI navmesh exploits.'],
+      ['Family Haulers', 'Tap G on felled logs and your Spouse & Kid shoulder 1 log each behind you.']
+    ],
+    'Hands-full log hauling & creaking carts', 'Vulnerability outside walls + organic family hauling', 'Tension + Fantasy + Fellowship'],
+  ['2 · Family Troops & Commands',
+    'Marry day 1, arm your kin by day 3, command with one key.',
+    [
+      ['Courtship (Day 1)', 'Complete one Town Square favor (20g, 3 wheat or 1 wolf pelt) → Spouse moves in (+50% craft speed) and unlocks the Family Armory Rack.'],
+      ['Kids → Troops (Day 2–3)', 'Day 2 Child handles crops/logs and hides at dusk; Day 3 Apprentice equips forged weapons & armor.'],
+      ['Armory Rack', 'Drop spare Iron/Silver halberds, crossbows & mail onto Spouse/Apprentice so they survive Werewolf swipes and escort your ore cart.'],
+      ['3-Input Squad UX', 'Tap G (Smart Context Ping: Gate / Tower / Logs / Boss) · Hold G (Mount & Blade ground banner) · C (Whistle follow / Dusk shelter). Zero RTS menus.']
+    ],
+    'Armory gear slots + 1-button context ping & whistle', 'Homestead economy doubles as your boss/cart escort squad', 'Fantasy + Fellowship'],
+  ['3 · Action Combat & 3 Bosses',
+    'Valheim-weighty parries, 3-hit telegraphs, dual-faction loot.',
+    [
+      ['Weighty Controls', 'Light/heavy stamina swings (50ms hitstop), 0.25s timed parry → 1.5s stagger (2× damage), i-frame dodge roll/vault, arched crossbow bolts.'],
+      ['3 Core Bosses (2–3 min)', 'Briar Stag (Iron/Stone) → Bog Matriarch (Witchfire/Towers) → Bloodmoon Patriarch (True Silver). HP scales smoothly for 1–8 players.'],
+      ['Post-Boss Siphon', 'The Werewolf needs a 2-second channel on a slain boss corpse to evolve—turning boss loot grabs into high-paranoia mind-games.']
+    ],
+    '3-hit telegraphed bosses + 2s corpse siphon channel', 'Both sides push summons forward, then watch each other loot', 'Challenge + Tension'],
+  ['4 · Night Chase & Totem Saves',
+    'Dead by Daylight readability turns your farm into a chase arena.',
+    [
+      ['24m Heartbeat & Red Stain', 'Rising heartbeat & faint crimson forward gaze through pitch-black fog let settlers read lunges without a minimap.'],
+      ['Basebuilt Loops', 'Slam 3-log Timber Barricades for a 2.5s stun; vault barn windows; sprinting leaves glowing Scratch Marks, walking leaves none.'],
+      ['Blood Totem Rescues', 'Downs 1–2 hang on a 45s sky-beacon totem so allies can rush in for a 1.5s Witchfire Lantern blind-save—no Night-1 spectator boredom!']
+    ],
+    '24m heartbeat, 2.5s drop barricades & 45s totem rescues', 'Negative feedback loop prevents early snowballs & fuels rescues', 'Drama + Fellowship'],
+  ['5 · Sabotage & Physical Proof',
+    'Zero vote menus—three traitor moves vs. five world clues.',
+    [
+      ['3 High-Drama Sabotages', '1) Blow Forge/Altar Skill Checks (-18% + smoke ping) · 2) Poison Kennel Watchdog · 3) Fire Fake Red Flares at night.'],
+      ['5 Settler Proofs', 'Morning Crime Ledger · Bloody tracks to Cold Creek · 8m Watchdog bark · Silver Handshake steam/flinch (-1 HP) · Boss Siphon catch.'],
+      ['Chain-Capture Trials', 'Non-silver PvP only downs suspects—chain & drag them to the Town Silver Stake (wrong call buffs real beast; right call sparks a breakout brawl).']
+    ],
+    'Physical tells + non-lethal suspect capture & stake trials', 'Every dawn sparks 60s of evidence-backed proximity-chat bluffing', 'Discovery + Tension'],
+  ['6 · Risk Zones & Minimal HUD',
+    'Leave walls to progress; hide every pixel not needed right now.',
+    [
+      ['Night Greed & Alibis', 'Cold Creek Moon-Bloom herbs, Woods Amber Sap (+35% bolts) & Cathedral Reliquaries spawn only at night—giving humans greed and the wolf plausible deniability.'],
+      ['Sound-Masking Terrain', 'Rushing Cold Creek water masks the 24m heartbeat; Quarry pickaxes echo across the valley.'],
+      ['V Rising Minimal HUD', 'Bottom-center Health/Role Orbs + 6 tight slots + 2 tiny squad pips. Boss bar, Skill Check & Log Blueprint counter appear only while active.']
+    ],
+    'Night-only spawns + sound masking + contextual minimal HUD', 'High-stakes nocturnal crossings with full sensory immersion', 'Sensation + Tension']
+];
+choices($('#systabs'), SYSTEMS.map(s => s[0]), i => {
+  const [title, sub, bullets, m, d, a] = SYSTEMS[i];
+  $('#sysdetail').innerHTML = `
+    <h3>${title}</h3>
+    <p class="sys-sub">${sub}</p>
+    <dl class="sys-dl">${bullets.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <div class="mda-bar">
+      <div><span>Mechanic</span><b>${m}</b></div>
+      <div><span>Dynamic</span><b>${d}</b></div>
+      <div><span>Aesthetic</span><b>${a}</b></div>
+    </div>`;
+});
+
+moment(0); drawMap(0); intro();
+
+/* Keep the original board links usable even without scripting. */
+const boardView = $('.board-view');
+const boards = document.querySelectorAll('.boards a');
+boards.forEach((link, index) => {
+  const image = new Image();
+  image.alt = '';
+  image.src = link.href;
+  image.loading = 'lazy';
+  link.prepend(image);
+  if (!index) link.setAttribute('aria-current', 'true');
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    boards.forEach(item => item.removeAttribute('aria-current'));
+    link.setAttribute('aria-current', 'true');
+    boardView.href = link.href;
+    const preview = $('img', boardView);
+    preview.alt = link.textContent;
+    preview.src = link.href;
+  };
+});
+
+function choices(root, labels, select) {
+  const buttons = labels.map((label,i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.onclick = () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+      select(i);
+    };
+    root.append(button);
+    return button;
+  });
+  buttons[0].click();
+}
+
+const views = [
+  ['Slavic folklore','slavic','Raise the palisade','Snowy lane between a sawpit and a carved timber house'],
+  ['Uraya cavern','uraya','Collect flour','Watermill beneath giant pink trees in a luminous cavern'],
+  ['Transylvania','transylvania','Visit the market','Lanterns around a cobbled square beneath a distant castle'],
+  ['Witcher grit','witcher','Deliver the ore','Mine carts and an open forge beside a muddy road'],
+  ['Valheim baseline','valheim','Gather wheat','Sheep, barley and a thatched longhouse beside the fjord']
+];
+choices($('#views'), views.map(v => v[0]), i => {
+  const [,key,goal,alt] = views[i];
+  $('#vista').src = `assets/ink/camera-${key}.jpg`;
+  $('#vista').alt = alt;
+  $('#vista-hud').innerHTML = hudHTML({...base,goal,phase:i===2 || i===3 ? 'Dusk' : 'Day 1',p:[12,36,65,60,28][i]});
+});
+$('#show-hud').onchange = e => { $('#vista-hud').hidden = !e.target.checked; };
+
+const buildings = [
+  ['Farmhouse','Seed and labour','Wheat for the mill or the Stag altar'],
+  ['Creek mill','Wheat','Flour for travel bread and malt for brewing'],
+  ['Brewery','Malt and marsh herbs','Healing brews for the quarry crew'],
+  ['Sheep barn','Feed and pasture','Meat for feasts and wool for trade'],
+  ['Sawmill','Logs from the woods','Planks for gates and towers'],
+  ['Masonry yard','Quarry stone','Cut blocks for walls and tower foundations'],
+  ['Watchtower','Blocks, planks and a crossbow','Cover for carts returning after dusk'],
+  ['Gatehouse','Planks and forged hinges','A barred entrance to protect the stockpile'],
+  ['Deep mine','Pickaxe and cart','Iron ore, then silver after the Warden falls'],
+  ['Smelter','Ore and charcoal','Ingots for the smith or a silver handshake'],
+  ['Forge','Ingots and timber','Hinges, bolts and blades. Add wolfsbane for True Silver'],
+  ['Market','Surplus goods','Trade for supplies your workshop cannot make']
+];
+const trades = [
+  ['Farm & brewery',[0,3,1,2,11],'Keep wheat for the Stag altar or sell a batch of brews to the miners for iron hinges.'],
+  ['Timber & masonry',[4,5,7,6,11],'Trade a tower kit for a crossbow. Leave an apprentice on watch while you escort the ore cart.'],
+  ['Mine & forge',[8,9,10,11],'Pay the farmers in hinges for the next expedition. Save one silver ingot to test a suspect at the market.']
+];
+choices($('#trades'), trades.map(t => t[0]), i => {
+  const [,ids,decision] = trades[i];
+  $('#supply').innerHTML = `<ul>${ids.map(id => {
+    const [name,input,output] = buildings[id];
+    return `<li><div class="building" style="background-position:${id%4*100/3}% ${Math.floor(id/4)*50}%"></div><h3>${name}</h3><b>${input}</b><p>${output}</p></li>`;
+  }).join('')}</ul><p class="decision">${decision}</p>`;
+});
