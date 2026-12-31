@@ -1439,6 +1439,150 @@
       animation: hbPulse 1.35s infinite;
     }
 
+    /* Interactive Troop Context-Ping Hotspots in Mock UI */
+    .ping-hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .ping-target {
+      position: absolute;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(11, 14, 20, 0.72);
+      border: 1px dashed rgba(242, 166, 90, 0.65);
+      color: #ffe2b8;
+      font-size: 0.67rem;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.15s;
+      opacity: 0.82;
+    }
+
+    .ping-target:hover, .ping-target.pinned {
+      opacity: 1;
+      transform: scale(1.06);
+      border-style: solid;
+      border-color: var(--witchfire);
+      background: rgba(14, 34, 38, 0.88);
+      color: #d6fff2;
+      box-shadow: 0 0 14px rgba(99, 230, 190, 0.45);
+    }
+
+    .ping-hotspots.hidden { display: none; }
+
+    /* RISK VS REWARD VALLEY MAP */
+    .valley-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) { .valley-layout { grid-template-columns: 1fr; } }
+
+    .valley-map {
+      position: relative;
+      min-height: 410px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(242, 166, 90, 0.15) 0 16%, transparent 16.5%),
+        radial-gradient(circle at 50% 50%, rgba(99, 230, 190, 0.08) 16.5% 36%, transparent 36.5%),
+        radial-gradient(circle at 50% 50%, rgba(230, 57, 70, 0.12) 36.5% 68%, rgba(10, 13, 20, 0.95) 69%),
+        #0b0f17;
+      overflow: hidden;
+    }
+
+    .ring-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .ring-label {
+      position: absolute;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    .map-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(15, 20, 30, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+      min-width: 112px;
+    }
+
+    .map-node:hover { border-color: var(--amber); transform: translate(-50%, -50%) scale(1.05); }
+    .map-node.active {
+      border-color: var(--witchfire);
+      background: rgba(16, 36, 40, 0.95);
+      box-shadow: 0 0 18px rgba(99, 230, 190, 0.35);
+    }
+
+    .risk-pip {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .r-low { background: rgba(99, 230, 190, 0.16); color: #8af5d3; }
+    .r-med { background: rgba(242, 166, 90, 0.18); color: #ffd19e; }
+    .r-high { background: rgba(230, 57, 70, 0.22); color: #ff9ba3; }
+    .r-ext { background: rgba(181, 23, 158, 0.28); color: #ffb3ef; }
+
+    .zone-inspector {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zone-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .zone-box strong { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+
     /* SCENE-BY-SCENE IN-GAME HUD FLOWCHART */
     .flow-controls {
       display: flex;
@@ -1916,6 +2060,96 @@
       font-size: 0.88rem;
     }
 
+    /* RESEARCH & INSPIRATION BOARD */
+    .ref-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+
+    .ref-card:hover { transform: translateY(-2px); border-color: rgba(242, 166, 90, 0.55); }
+    .ref-card.hidden { display: none; }
+
+    .ref-thumb {
+      width: 100%;
+      aspect-ratio: 460 / 215;
+      object-fit: cover;
+      display: block;
+      background: #0a0d14;
+    }
+
+    .ref-banner {
+      aspect-ratio: 460 / 215;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ref-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .ref-cat {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .ref-body h3 { font-size: 1.02rem; color: #f6efe4; }
+    .ref-body p { font-size: 0.85rem; color: var(--muted); }
+
+    .ref-links {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 6px;
+    }
+
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #ffd9a8;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ref-link:hover { border-color: var(--amber); color: #fff; }
+
     /* Moodboard Cards */
     .board-grid {
       display: grid;
@@ -2286,12 +2520,12 @@
     <div class="container">
       <div class="nav-links">
         <a href="#themes">Theme Vote (5)</a>
-        <a href="#mock-ui">Mock UI (5 Systems)</a>
-        <a href="#storyboards">Scene-by-Scene HUD Flow</a>
+        <a href="#mock-ui">Mock UI &amp; Troops</a>
+        <a href="#storyboards">Scene HUD Flow</a>
+        <a href="#risk-reward">Risk vs. Reward</a>
         <a href="#mda">MDA Polish</a>
         <a href="#gameplay-vote">Mechanics Vote</a>
-        <a href="#bosses">4 Bosses</a>
-        <a href="#budget">2 GB Budget</a>
+        <a href="#references">Research Board</a>
         <a href="#docs">Team Docs</a>
       </div>
       <a class="edit-btn" href="https://github.com/Eng1879/bloodmoon-homestead/edit/main/index.html" target="_blank" rel="noopener">
@@ -2377,10 +2611,11 @@
           <div class="ui-tabs" id="ui-theme-tabs"></div>
           <div class="ui-toggles">
             <button class="ui-toggle on" id="toggle-boss" type="button">Boss Bar</button>
+            <button class="ui-toggle on" id="toggle-pings" type="button">Troop Ping [G]</button>
             <button class="ui-toggle" id="toggle-wheel" type="button">Family Wheel [Tab]</button>
-            <button class="ui-toggle on" id="toggle-alert" type="button">Deduction Alert</button>
-            <button class="ui-toggle on" id="toggle-hb" type="button">Terror Heartbeat</button>
-            <button class="ui-toggle on" id="toggle-night" type="button">Bloodmoon Night</button>
+            <button class="ui-toggle" id="btn-whistle" type="button">📯 Whistle [C]</button>
+            <button class="ui-toggle on" id="toggle-hb" type="button">Heartbeat</button>
+            <button class="ui-toggle on" id="toggle-night" type="button">Bloodmoon</button>
           </div>
         </div>
 
@@ -2398,6 +2633,14 @@
         <div class="hud-stage hud-uraya night-tint heartbeat-on" id="hud-stage">
           <img class="hud-bg" id="hud-bg" src="assets/moodboard/hero-uraya.jpg" alt="Theme HUD Preview Backdrop" />
           <div class="hud-vignette"></div>
+
+          <!-- Ghost Recon / Mount & Blade Smart 1-Button Context Pings -->
+          <div class="ping-hotspots" id="ping-hotspots">
+            <button class="ping-target" style="top:54%;left:18%;" data-ping-icon="🚩" data-ping-msg="[Hold G] Banner Placed: Family Holding Bridge Position!" type="button">🚩 Hold Here [Hold G]</button>
+            <button class="ping-target" style="top:42%;left:62%;" data-ping-icon="🛡️" data-ping-msg="[Tap G] Context Ping: Spouse Guarding Homestead Gate!" type="button">🛡️ Guard Gate [G]</button>
+            <button class="ping-target" style="top:36%;left:79%;" data-ping-icon="🏹" data-ping-msg="[Tap G] Context Ping: Apprentice Manning Watchtower!" type="button">🏹 Man Tower [G]</button>
+            <button class="ping-target" style="top:64%;left:72%;" data-ping-icon="⚔️" data-ping-msg="[Tap G] Focus Target: Family Squad Engaging Boss!" type="button">⚔️ Focus Target [G]</button>
+          </div>
 
           <div class="hud-layer">
             <!-- Top-Center ONLY (V Rising Minimal: zero left/right corner walls) -->
@@ -2644,6 +2887,101 @@
           <div class="sheet-thumb"><img src="assets/storyboards/01-day-night-core-loop.jpg" alt="6-Panel Core Loop Sheet" /><div>Sheet 01 · 6-Panel Day/Night Core Loop</div></div>
           <div class="sheet-thumb"><img src="assets/storyboards/02-dbd-chase-and-pvp-flow.jpg" alt="4-Panel DbD Chase and PvP Sheet" /><div>Sheet 02 · DbD Chase, Barricades &amp; Chain-Trial</div></div>
           <div class="sheet-thumb"><img src="assets/storyboards/03-werewolf-sabotage-and-deduction.jpg" alt="4-Panel Sabotage vs Deduction Sheet" /><div>Sheet 03 · Werewolf Sabotage vs. Tactile Clues</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3A. RISK VS REWARD VALLEY ZONES & TROOP COMMAND UX -->
+    <section id="risk-reward">
+      <div class="section-head">
+        <h2>03A. Risk vs. Reward Zones &amp; 3rd-Person Troop Command UX</h2>
+        <p>Click any valley zone to inspect why settlers <strong>must</strong> leave their walls—and how <strong>Mount &amp; Blade × Ghost Recon × V Rising</strong> troop controls keep family squads effortless in 3rd-person.</p>
+      </div>
+
+      <div class="valley-layout">
+        <div class="valley-map" id="valley-map">
+          <div class="ring-circle" style="width:128px;height:128px;"></div>
+          <div class="ring-circle" style="width:255px;height:255px;"></div>
+          <div class="ring-circle" style="width:390px;height:390px;"></div>
+          <span class="ring-label" style="top:50%;left:50%;transform:translate(-50%, 42px);">Ring 0 · Town</span>
+          <span class="ring-label" style="top:16%;left:50%;transform:translateX(-50%);">Outer Boss &amp; Night Greed Ring (~200m)</span>
+
+          <button class="map-node" style="top:50%;left:50%;" data-zone="town" type="button">
+            <span>🏛️ Town Square</span>
+            <span class="risk-pip r-low">Low · Crossroads</span>
+          </button>
+          <button class="map-node active" style="top:34%;left:32%;" data-zone="creek" type="button">
+            <span>🌊 Cold Creek Mill</span>
+            <span class="risk-pip r-med">Med · Sound Mask</span>
+          </button>
+          <button class="map-node" style="top:54%;left:15%;" data-zone="woods" type="button">
+            <span>🦌 Whispering Briars</span>
+            <span class="risk-pip r-med">Med · Tier 1</span>
+          </button>
+          <button class="map-node" style="top:84%;left:50%;" data-zone="marsh" type="button">
+            <span>☠️ Black Marsh</span>
+            <span class="risk-pip r-high">High · -20% Slow</span>
+          </button>
+          <button class="map-node" style="top:14%;left:50%;" data-zone="quarry" type="button">
+            <span>⛏️ Ironjaw Quarry</span>
+            <span class="risk-pip r-high">High · Ore Carts</span>
+          </button>
+          <button class="map-node" style="top:52%;left:84%;" data-zone="cathedral" type="button">
+            <span>🔔 Ruined Cathedral</span>
+            <span class="risk-pip r-ext">Extreme · Silver</span>
+          </button>
+        </div>
+
+        <div class="zone-inspector" id="zone-inspector">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h3 id="zi-title">🌊 Sunken Mill &amp; Cold Creek</h3>
+            <span class="risk-pip r-med" id="zi-risk">Medium Risk · Ambush Trap</span>
+          </div>
+          <p id="zi-desc" style="font-size:0.89rem;color:var(--muted);">Sits right between the homestead ring and outer woods. Rushing water masks the Werewolf's 24m Terror Heartbeat—and creates the map's juiciest natural collisions.</p>
+          <div class="zone-box">
+            <strong style="color:var(--witchfire);">Day Reward (Why You Leave Base)</strong>
+            <span id="zi-day">Fast timber planks, river clay, and the ONLY creek where the Werewolf can wash bloody boots before dawn.</span>
+          </div>
+          <div class="zone-box">
+            <strong style="color:#ff9ba3;">Night-Time Greed Twist</strong>
+            <span id="zi-night"><strong>Moon-Bloom Herbs</strong> bloom ONLY at night for high-stamina elixirs—greedy humans sneak out and catch the Werewolf washing blood off their boots!</span>
+          </div>
+          <div class="zone-box">
+            <strong style="color:var(--amber);">Family Squad / PvP Synergy</strong>
+            <span id="zi-squad">Bring 1 geared family escort or drop a <strong>Mount &amp; Blade Ground Banner [Hold G]</strong> on the bridge choke while you harvest.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3rd-Person Troop Command Design Comparison -->
+      <div class="grid-3" style="margin-top:20px;">
+        <div class="card">
+          <h3>1 · Smart Context Ping (`Tap G / MMB`)</h3>
+          <p>Borrowed from <strong>Ghost Recon &amp; Mass Effect</strong>—zero menus for 90% of play:</p>
+          <ul>
+            <li>Aim at <strong>Gate / Barricade</strong> → <em>Guard Gate</em></li>
+            <li>Aim at <strong>Watchtower</strong> → <em>Man Crossbow Tower</em></li>
+            <li>Aim at <strong>Boss / Werewolf</strong> → <em>Focus Attack!</em></li>
+            <li>Aim at <strong>Forge / Crops</strong> → <em>Resume Work</em></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2 · Ground Banner (`Hold G`) &amp; Whistle (`C`)</h3>
+          <p>Borrowed from <strong>Mount &amp; Blade + Pikmin</strong> for instant combat panic reflexes:</p>
+          <ul>
+            <li><strong>Hold `G` on Ground:</strong> Translucent banner flag previews exact hold spot → release to march!</li>
+            <li><strong>Tap `C` (Whistle):</strong> Geared Spouse &amp; Kid sprint to follow your ore handcart or boss run.</li>
+            <li><strong>Double-Tap `C`:</strong> Emergency Dusk Whistle—drop tools, sprint indoors, bar doors!</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3 · Minimal Squad Pips (V Rising Style)</h3>
+          <p>Zero cluttered RTS unit frames—only show what matters right now:</p>
+          <ul>
+            <li><strong>2 Tiny Pips</strong> beside your right V Rising orb (🛡️ Gate / 🏹 Tower / ⚔️ Follow / 🚪 Sheltered).</li>
+            <li><strong>Flashing Red Pip:</strong> Instant glance warning that your family is taking damage.</li>
+            <li><strong>Hold `Tab` (Optional):</strong> Minimal 4-slice wheel + `[1] Spouse / [2] Kid / [3] Both` filter.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -2960,6 +3298,169 @@
       </div>
     </section>
 
+    <!-- 7B. RESEARCH & INSPIRATION BOARD (CURATED WEB REFERENCES) -->
+    <section id="references">
+      <div class="section-head">
+        <h2>07B. Research &amp; Inspiration Reference Board</h2>
+        <p>Curated real-world game, UI, folklore &amp; design-theory references for the team. <a href="https://github.com/Eng1879/bloodmoon-homestead/edit/main/docs/REFERENCES.md" target="_blank" rel="noopener" style="color:var(--amber);">✎ Add more links in REFERENCES.md ↗</a></p>
+      </div>
+
+      <div class="ref-filters" id="ref-filters">
+        <button class="ui-tab active" data-rf="all" type="button">All References (10)</button>
+        <button class="ui-tab" data-rf="ui" type="button">UI / UX</button>
+        <button class="ui-tab" data-rf="gameplay" type="button">Chase, PvP &amp; Troops</button>
+        <button class="ui-tab" data-rf="art" type="button">Art &amp; Folklore</button>
+        <button class="ui-tab" data-rf="theory" type="button">Design Theory (MDA)</button>
+      </div>
+
+      <div class="ref-grid" id="ref-grid">
+        <article class="ref-card" data-cat="ui gameplay">
+          <img class="ref-thumb" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1604030/header.jpg" alt="V Rising Reference" loading="lazy" />
+          <div class="ref-body">
+            <div class="ref-cat">UI / UX · Core HUD Benchmark</div>
+            <h3>V Rising</h3>
+            <p><strong>What we steal:</strong> Ultra-minimal bottom-center Blood-Health Orb + tight square skillbar + tiny squad pips; zero corner quest clutter; V-Blood boss progression gates.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://store.steampowered.com/app/1604030/V_Rising/" target="_blank" rel="noopener">Steam Page ↗</a>
+              <a class="ref-link" href="https://www.gameuidatabase.com/index.php?scrn=0&search=V+Rising" target="_blank" rel="noopener">Game UI DB ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="gameplay ui">
+          <img class="ref-thumb" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg" alt="Dead by Daylight Reference" loading="lazy" />
+          <div class="ref-body">
+            <div class="ref-cat">Asymmetric Chase · Gamification</div>
+            <h3>Dead by Daylight</h3>
+            <p><strong>What we steal:</strong> 24m Terror Radius Heartbeat, crimson Red Stain, droppable timber barricade stuns (pallets), 1-button forge/altar Skill Checks, lantern blinds &amp; Blood Totem rescues.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://store.steampowered.com/app/381210/Dead_by_Daylight/" target="_blank" rel="noopener">Steam Page ↗</a>
+              <a class="ref-link" href="https://deadbydaylight.wiki.gg/wiki/Terror_Radius" target="_blank" rel="noopener">Terror Radius Wiki ↗</a>
+              <a class="ref-link" href="https://deadbydaylight.wiki.gg/wiki/Skill_Checks" target="_blank" rel="noopener">Skill Checks Wiki ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="art gameplay">
+          <img class="ref-thumb" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/892970/header.jpg" alt="Valheim Reference" loading="lazy" />
+          <div class="ref-body">
+            <div class="ref-cat">&lt; 2 GB Pipeline · Combat &amp; Lighting</div>
+            <h3>Valheim</h3>
+            <p><strong>What we steal:</strong> "Lo-Fi HD" low-poly silhouettes + 512px painterly textures elevated by volumetric fog &amp; dynamic firelight (under 1.5 GB total!), weighty stamina parry combat &amp; biome boss gates.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://store.steampowered.com/app/892970/Valheim/" target="_blank" rel="noopener">Steam Page ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="gameplay ui">
+          <img class="ref-thumb" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/261550/header.jpg" alt="Mount and Blade II Bannerlord Reference" loading="lazy" />
+          <div class="ref-body">
+            <div class="ref-cat">3rd-Person Troop Command UX</div>
+            <h3>Mount &amp; Blade II: Bannerlord</h3>
+            <p><strong>What we steal:</strong> Zero-pause <strong>Hold-to-Place Ground Banner</strong> spatial orders—simplified with Ghost Recon's 1-button context ping (`G`) and instant whistle rally (`C`) for 2–3 family troops.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://store.steampowered.com/app/261550/Mount__Blade_II_Bannerlord/" target="_blank" rel="noopener">Steam Page ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="art gameplay">
+          <img class="ref-thumb" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg" alt="The Witcher 3 Reference" loading="lazy" />
+          <div class="ref-body">
+            <div class="ref-cat">Gritty Frontier &amp; Monster Contracts</div>
+            <h3>The Witcher 3: Wild Hunt</h3>
+            <p><strong>What we steal:</strong> Rain-slicked Velen hamlets, wooden Town Notice Boards (our Morning Crime Ledger!), glinting silver blades, monster oils &amp; gritty Slavic folk-horror atmosphere.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/" target="_blank" rel="noopener">Steam Page ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="theory">
+          <div class="ref-banner" style="background:linear-gradient(135deg,#182338,#0f1420);">
+            <span style="font-size:1.8rem;">📐</span>
+            <strong class="serif" style="font-size:1.05rem;color:#ffd9a8;">M → D → A Framework (2004)</strong>
+            <span style="font-size:0.76rem;color:var(--muted);">Hunicke · LeBlanc · Zubek</span>
+          </div>
+          <div class="ref-body">
+            <div class="ref-cat">Formal Game Design Theory</div>
+            <h3>MDA: A Formal Approach to Game Design</h3>
+            <p><strong>What we steal:</strong> Designing backwards from Aesthetics (Drama, Fellowship, Challenge, Fantasy, Discovery) and using negative feedback loops (Blood Totem rescues) to kill runaway snowballs.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://users.cs.northwestern.edu/~hunicke/MDA.pdf" target="_blank" rel="noopener">Read Original PDF ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="art">
+          <div class="ref-banner" style="background:linear-gradient(135deg,#2a1242,#0d2e3d);">
+            <span style="font-size:1.8rem;">🌸</span>
+            <strong class="serif" style="font-size:1.05rem;color:#f48fb1;">Kingdom of Uraya</strong>
+            <span style="font-size:0.76rem;color:#9de8f7;">Xenoblade Chronicles 2</span>
+          </div>
+          <div class="ref-body">
+            <div class="ref-cat">Theme 1 · Bioluminescent Cavern</div>
+            <h3>Uraya Titan Interior &amp; Bioluminescence</h3>
+            <p><strong>What we steal:</strong> Colossal stone ribcage arches framing a rural valley, turquoise waterfalls, glowing pink spore trees &amp; surreal day-to-crimson-eclipse emissive lighting shifts.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://www.xenoserieswiki.org/wiki/Kingdom_of_Uraya" target="_blank" rel="noopener">Xeno Series Wiki ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="art">
+          <div class="ref-banner" style="background:linear-gradient(135deg,#381515,#162436);">
+            <span style="font-size:1.8rem;">❄️</span>
+            <strong class="serif" style="font-size:1.05rem;color:#f5efe6;">Slavic Winter Architecture</strong>
+            <span style="font-size:0.76rem;color:#ffb3b9;">Kizhi Pogost · Izba · Nalichniki</span>
+          </div>
+          <div class="ref-body">
+            <div class="ref-cat">Theme 2 · Eastern European Folklore</div>
+            <h3>Kizhi Onion Domes, Izbas &amp; Folk Motifs</h3>
+            <p><strong>What we steal:</strong> Multi-tiered snow-capped wooden churches, carved log izbas with red-and-white window frames (nalichniki), horse-head roof ridges (konyok), and stark blood tracks on snow.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://en.wikipedia.org/wiki/Kizhi_Pogost" target="_blank" rel="noopener">Kizhi Pogost ↗</a>
+              <a class="ref-link" href="https://en.wikipedia.org/wiki/Izba" target="_blank" rel="noopener">Izba Architecture ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="art">
+          <div class="ref-banner" style="background:linear-gradient(135deg,#12291e,#1e1429);">
+            <span style="font-size:1.8rem;">🌲</span>
+            <strong class="serif" style="font-size:1.05rem;color:#a7f5dc;">Baba Yaga &amp; Leshy</strong>
+            <span style="font-size:0.76rem;color:var(--muted);">Slavic Myth &amp; Forest Horror</span>
+          </div>
+          <div class="ref-body">
+            <div class="ref-cat">Theme 2 · Boss &amp; Landmark Lore</div>
+            <h3>Chicken-Legged Huts &amp; Woodland Spirits</h3>
+            <p><strong>What we steal:</strong> Unmistakable distant landmark silhouette (Baba Yaga's hut on chicken legs) and the towering frost-antlered Leshy woodland guardian.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://en.wikipedia.org/wiki/Baba_Yaga" target="_blank" rel="noopener">Baba Yaga ↗</a>
+              <a class="ref-link" href="https://en.wikipedia.org/wiki/Leshy" target="_blank" rel="noopener">Leshy Folklore ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card" data-cat="art">
+          <div class="ref-banner" style="background:linear-gradient(135deg,#330a10,#151822);">
+            <span style="font-size:1.8rem;">🏰</span>
+            <strong class="serif" style="font-size:1.05rem;color:#e63946;">Classic Transylvania</strong>
+            <span style="font-size:0.76rem;color:#cbd6e2;">Bran Castle &amp; Universal Gothic</span>
+          </div>
+          <div class="ref-body">
+            <div class="ref-cat">Theme 3 · Gothic Cinema Silhouette</div>
+            <h3>Bran Castle &amp; Hammer Horror Aesthetics</h3>
+            <p><strong>What we steal:</strong> Dramatic cliffside gothic castle looming over cobblestone mountain lanes, wrought-iron gates, flickering amber gaslamps &amp; forked storm lightning.</p>
+            <div class="ref-links">
+              <a class="ref-link" href="https://en.wikipedia.org/wiki/Bran_Castle" target="_blank" rel="noopener">Bran Castle ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- 8. 4-WEEK ROADMAP -->
     <section id="roadmap">
       <div class="section-head">
@@ -3020,6 +3521,7 @@
             <button class="doc-tab active" data-doc="docs/GDD.md">Game Design Doc (GDD)</button>
             <button class="doc-tab" data-doc="docs/ART_AND_TECH_DIRECTION.md">Art &amp; 2 GB Tech</button>
             <button class="doc-tab" data-doc="docs/PRODUCTION_ROADMAP.md">4-Week Roadmap</button>
+            <button class="doc-tab" data-doc="docs/REFERENCES.md">Research Links</button>
           </div>
           <a id="doc-edit-link" class="edit-btn" href="https://github.com/Eng1879/bloodmoon-homestead/edit/main/docs/GDD.md" target="_blank" rel="noopener">
             ✎ Edit GDD.md on GitHub
@@ -3600,9 +4102,96 @@
       document.getElementById('hud-wheel').classList.toggle('hidden', !this.classList.contains('on'));
     });
 
-    document.getElementById('toggle-alert').addEventListener('click', function () {
+    document.getElementById('toggle-pings').addEventListener('click', function () {
       this.classList.toggle('on');
-      document.getElementById('hud-alert').classList.toggle('hidden', !this.classList.contains('on'));
+      document.getElementById('ping-hotspots').classList.toggle('hidden', !this.classList.contains('on'));
+    });
+
+    document.getElementById('btn-whistle').addEventListener('click', () => {
+      document.getElementById('pip-spouse').textContent = '⚔️';
+      document.getElementById('pip-kid').textContent = '⚔️';
+      document.getElementById('hud-alert').textContent = '📯 Whistle Rally: Family Squad Following You!';
+      showToast('📯 Whistle [C]: Spouse & Apprentice sprinting to escort you!');
+    });
+
+    document.querySelectorAll('.ping-target').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ping-target').forEach(b => b.classList.remove('pinned'));
+        btn.classList.add('pinned');
+        const icon = btn.dataset.pingIcon;
+        document.getElementById('pip-spouse').textContent = icon;
+        document.getElementById('hud-alert').textContent = btn.dataset.pingMsg;
+        showToast(btn.dataset.pingMsg);
+      });
+    });
+
+    // Interactive Valley Risk vs. Reward Zones
+    const ZONES = {
+      town: {
+        title: '🏛️ Ring 0 · Central Town Square',
+        riskCls: 'r-low', riskTxt: 'Low Risk (Day) · Open Ambush (Night)',
+        desc: 'The social heart of the valley: Dawn Crime Ledger board, Silver Handshake trade stalls, tavern courtship favors, Kennel Watchdogs, and the Town Silver Execution Stake.',
+        day: 'Marry a villager (+50% craft yield), trade specializations, buy Farm Watchdogs, and test suspects with Silver trades.',
+        night: 'Crossing open moonlit cobblestones after the Dusk Bell exposes you cleanly—perfect spot for Werewolf fake-flare traps.',
+        squad: 'Leave family guarding your homestead while you trade; drag chained suspects here for the Town Square Silver Trial!'
+      },
+      creek: {
+        title: '🌊 Sunken Mill & Cold Creek',
+        riskCls: 'r-med', riskTxt: 'Medium Risk · Sound-Mask Trap',
+        desc: 'Sits right between the homestead ring and outer woods. Rushing water masks the Werewolf\'s 24m Terror Heartbeat—creating the map\'s juiciest natural collisions.',
+        day: 'Fast timber planks, river clay, and the ONLY creek where the Werewolf can wash bloody boots before dawn.',
+        night: 'Moon-Bloom Herbs bloom ONLY at night for stamina elixirs—greedy humans sneak out and catch the Werewolf washing blood!',
+        squad: 'Bring 1 geared family escort or drop a Mount & Blade Ground Banner [Hold G] on the bridge choke while harvesting.'
+      },
+      woods: {
+        title: '🦌 Whispering Briars (West)',
+        riskCls: 'r-med', riskTxt: 'Medium Risk · Dense Fog Sightlines',
+        desc: 'Tight pine and birch forest with broken visibility, prowling wolf packs, and the Tier 1 Forest Altar.',
+        day: 'Hunt Wolf Pelts (courtship & Leather Gloves that block Silver Sizzle), Heartwood Logs, and summon The Briar Stag (unlocks Iron & Stone Walls).',
+        night: 'Cursed Amber Sap glows on ancient trunks ONLY at night—coats crossbow bolts for +35% damage.',
+        squad: 'Whistle [C] your geared Spouse & Apprentice to flank timber wolf adds during the Briar Stag charge!'
+      },
+      marsh: {
+        title: '☠️ Black Marsh & Drowned Causeway (South)',
+        riskCls: 'r-high', riskTxt: 'High Risk · -20% Mud Slow · No Barricades',
+        desc: 'Ankle-deep bog water cuts sprint speed by 20% with zero built vault/barricade loops—every step into the marsh is a real commitment.',
+        day: 'Burn 3 cursed effigies to summon The Bog Matriarch (T2) and harvest Witchfire Essence (unlocks fog-piercing lanterns & Werewolf blinds).',
+        night: 'Double Witchfire Essence spawns in dense bog mist—huge payoff if you survive a 10m lantern visibility cone.',
+        squad: 'Ping [G] your Apprentice to hold the dry causeway entrance with a crossbow while you torch effigies.'
+      },
+      quarry: {
+        title: '⛏️ Ironjaw Deep Quarry (North)',
+        riskCls: 'r-high', riskTxt: 'High Risk · Echoing Pickaxes · Handcart Ambush',
+        desc: 'Steep rocky canyon choke-points where every pickaxe strike echoes across the valley—acting as an open dinner bell for the hidden Werewolf.',
+        day: 'Mine Rich Iron & Silver Veins and ring the shaft bell for The Ironjaw Warden (T3, unlocks Silver Smelting & Family Troop armor).',
+        night: 'Pocket 5 ore solo OR load 25 ore into a slow creaking Handcart—massive haul, extreme ambush magnet!',
+        squad: 'Peak Handcart Escort moment: march both geared family troops with [C] Whistle to guard the canyon exit!'
+      },
+      cathedral: {
+        title: '🔔 Ruined Cathedral & Silver Belfry (East)',
+        riskCls: 'r-ext', riskTxt: 'Extreme Risk · Endgame Silver Arena',
+        desc: 'High-ground gothic ruins overlooking the valley. Ringing the Cathedral Bell with Silver forces a valley-wide Bloodmoon for Tier 4.',
+        day: 'Scout cathedral grounds, stock silver bolts, and prepare the midnight ritual for The Bloodmoon Patriarch (drops Wolfsbane Essence for lethal True Silver blades).',
+        night: 'Bloodmoon Supply Reliquaries unlock Night 3+—instant refined Silver Ingots guarded by a loud DbD Skill Check!',
+        squad: 'Deploy full geared Family Squad + allied settlers; focus-ping [G] the Patriarch during its stamina-draining Blood-Howl.'
+      }
+    };
+
+    document.querySelectorAll('#valley-map .map-node').forEach(node => {
+      node.addEventListener('click', () => {
+        document.querySelectorAll('#valley-map .map-node').forEach(n => n.classList.remove('active'));
+        node.classList.add('active');
+        const z = ZONES[node.dataset.zone];
+        if (!z) return;
+        document.getElementById('zi-title').textContent = z.title;
+        const rk = document.getElementById('zi-risk');
+        rk.className = `risk-pip ${z.riskCls}`;
+        rk.textContent = z.riskTxt;
+        document.getElementById('zi-desc').textContent = z.desc;
+        document.getElementById('zi-day').textContent = z.day;
+        document.getElementById('zi-night').textContent = z.night;
+        document.getElementById('zi-squad').textContent = z.squad;
+      });
     });
 
     document.getElementById('toggle-hb').addEventListener('click', function () {
@@ -4101,6 +4690,19 @@
         const hex = sw.dataset.hex;
         if (navigator.clipboard) navigator.clipboard.writeText(hex);
         showToast(`Copied ${hex}`);
+      });
+    });
+
+    // Research Board category filters
+    document.querySelectorAll('#ref-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#ref-filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.rf;
+        document.querySelectorAll('#ref-grid .ref-card').forEach(card => {
+          const cats = (card.dataset.cat || '').split(/\s+/);
+          card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+        });
       });
     });
 

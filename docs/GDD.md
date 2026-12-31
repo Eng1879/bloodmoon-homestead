@@ -101,8 +101,22 @@ Designed so any landmark is a **30–60 second jog**, ensuring constant player c
 ```
 
 * **Central Town:** Tavern (courtship, stew buffs, gossip), Market Stalls (player-to-player trade & NPC gold sink), Town Bell (emergency summon / Town Trial execution gallows), Kennel (buy farm Watchdogs).
-* **Inner Ring (6–8 Socketed Homestead Plots):** Within sightline of at least 2 neighbors and the Town Bell. Connected by muddy dirt roads (which hold footprints!).
+* **Inner Ring (6–8 Socketed Homestead Plots):** Within sightline of at least 2 neighbors and the Town Bell. Connected by muddy/snowy roads (which hold footprints!).
 * **Outer Corners (4 Boss Lairs):** Each biome has distinct color grading, unique harvestable resources, and a ritual altar.
+
+### 3B. Risk vs. Reward Zones (Why Players MUST Leave Their Base)
+
+Staying inside your walls gives safety, *never* progression. Every weapon tier, Family Troop armor kit, and silver trade good forces calculated expeditions across escalating Risk-Reward zones:
+
+| Zone / Hotspot | Risk Factors | Day Reward (Why You Leave Base) | Night-Time Greed Twist |
+|---|---|---|---|
+| **Sunken Mill & Cold Creek** *(Inner Crossroads)* | Rushing water **masks the 24m Terror Heartbeat**; open bridge choke point. | Fast timber planks, clay, wolf pelts — AND the **only creek where the Werewolf can wash bloody boots**. | **Moon-Bloom Herbs** spawn *only* at night (stamina elixirs) — greedy humans collide with the Werewolf washing blood! |
+| **Whispering Briars** *(West, ~180m)* | Dense pine/birch fog breaks sightlines; prowling timber wolves. | **Briar Stag Altar (T1)**, Heartwood Logs, Leather Gloves (blocks Silver Sizzle). | **Cursed Amber Sap** glows on trunks at night (+35% crossbow bolt damage). |
+| **Black Marsh & Causeway** *(South, ~200m)* | Ankle-deep bog slows sprint speed **-20%**; zero built barricades. | **Bog Matriarch Altar (T2)**, **Witchfire Essence** (tracks + lantern blind), Bog Iron. | Lantern beams pierce barely 10m through bog fog; double Witchfire yield. |
+| **Ironjaw Deep Quarry** *(North, ~210m)* | Steep canyon choke-points; **pickaxe clangs echo across the valley** (Werewolf audio ping!). | **Ironjaw Warden Altar (T3)**, **Rich Iron & Silver Veins** (required for Family Troop armor & Silver Bolts). | **Heavy Handcart Risk:** Pocket 5 ore solo, OR haul **25 ore in a slow creaking Handcart**—making geared Family Squad escorts essential! |
+| **Ruined Cathedral & Belfry** *(East, ~220m)* | Open graveyard sightlines; high Werewolf ambush zone. | **Bloodmoon Patriarch Altar (T4)**, **Wolfsbane Essence** (lethal True Silver blades) & **Tracking Totem**. | **Bloodmoon Reliquary** unlocks Night 3+ (instant refined Silver Ingots behind a loud DbD Skill Check!). |
+
+**MDA Risk-Reward Payoff:** Night-only spawns (*Moon-Bloom, Amber Sap, Reliquaries*) tempt brave settlers outside after dusk—which simultaneously breaks night stalemates AND gives the Werewolf **plausible deniability** if spotted near the treeline at dawn.
 
 ---
 
@@ -152,6 +166,17 @@ Marrying and raising kids isn't just passive gold—it's how you build your own 
      * **Man Watchtower:** Climbs Tier 2+ tower to rain iron/silver bolts over your perimeter.
      * **Follow Squad (Boss / Rescue Escort):** Marches out of your compound behind you to help fight Apex Bosses, escort ore carts, or raid Blood Totems—huge firepower, high stakes if ambushed!
 4. **The Stakes:** Leaving your plot unguarded at night risks the Werewolf breaching the gate and slaughtering livestock or ungeared family—crushing your economy and leaving gruesome crime-scene clues at dawn.
+
+### 5B. Third-Person Family Troop Command UX (Mount & Blade × Ghost Recon × V Rising)
+
+Commanding AI family troops in a tense 3rd-person action game fails if it forces deep submenus (`F1→F4→F2`) or fills the screen with RTS boxes. We combine the sharpest patterns from proven 1st/3rd-person squad games:
+
+| Inspiration | Pattern We Borrow | Why It Wins Here |
+|---|---|---|
+| **Ghost Recon / Mass Effect / Brothers in Arms** | **1-Button Smart Context Ping (`G` / `MMB`)** | Aim at your Gate → *Guard Gate*; aim at Watchtower → *Man Tower*; aim at Forge/Crops → *Work*; aim at Boss/Werewolf → *Focus Attack*. **90% of play requires zero UI menus!** |
+| **Mount & Blade: Bannerlord** | **Hold-to-Place Ground Banner (`Hold G`)** | Hold `G` looking at any spot on the ground → translucent banner pin previews where your family squad will hold formation → release to move! |
+| **Pikmin / Overlord** | **Instant Whistle Rally (`C`)** | Short tap = *Follow Me* (Boss/Cart Escort); Double-tap or Dusk Bell = *Drop Tools & Shelter Indoors*! Instant panic-proof muscle memory. |
+| **V Rising** | **2 Tiny Glanceable Squad Pips + Hold-Radial (`Tab`)** | Zero permanent squad boxes—just **2 tiny circular portraits** next to your right orb showing icon state (`🛡️` Gate · `🏹` Tower · `⚔️` Follow · `🌾` Work · `🚪` Sheltered) + radial HP border. Hold `Tab` only when you need bulk orders or to toggle `[1] Spouse / [2] Kid / [3] Both`. |
 
 ### Three Homestead Specializations (Driving Player Trade)
 Players pick one primary workshop socket on Day 1, forcing active town-square trading:
