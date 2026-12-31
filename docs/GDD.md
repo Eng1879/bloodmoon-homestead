@@ -35,6 +35,29 @@
 
 ---
 
+## 1C. MDA Framework Polish *(Hunicke, LeBlanc & Zubek, 2004)*
+
+Using the **MDA (Mechanics → Dynamics → Aesthetics)** framework, we design *backwards from player Aesthetics* so every single mechanic exists to generate a specific runtime dynamic—and cut anything that doesn't:
+
+### Target Aesthetics (Hunicke's 8-Aesthetic Taxonomy)
+1. **Drama / Tension:** Rising 24m Terror Radius heartbeat, 45s Dusk Bell scramble, 2s post-boss Apex Blood Siphon risk, and Town Square Chain-Capture trials.
+2. **Fellowship:** Interdependent 3-specialization trading, raising & gearing a family troop squad, heroic 45s Blood Totem rescues, and proximity-chat Dawn Ledger accusations.
+3. **Challenge:** 3-hit telegraphed Valheim boss fights, timed shield parries, DbD skill checks, and tight basebuilt barricade/vault chase routing.
+4. **Fantasy:** Rising from humble settler + spouse to armored silver-bearing hunter marching geared-up family troops against a hidden ancient beast.
+5. **Discovery:** Reading physical world clues (crimson blood tracks on snow/mud, barking kennel watchdogs, steaming silver handshakes) and unlocking 4 biome bosses.
+
+### MDA Runtime Stress-Test (Fixing Broken Dynamics Before Week 1 Code)
+
+| Potential Broken Dynamic | Root Cause | MDA Mechanic Fix (Feedback Loop) | Resulting Aesthetic |
+|---|---|---|---|
+| **Town Hall Turtle Meta** | Settlers huddle 7v1 in town every night; Werewolf can't hunt. | **Unattended Homestead Bleed** (Werewolf raids family/livestock) + **Boss-Gated Progression** (must leave walls for Iron/Witchfire/Silver). | **Tension + Challenge** |
+| **Night-1 Elimination Spiral** | Early death leaves a player spectating for 25 min; Werewolf snowballs. | **Negative Feedback / Rubber-Banding:** 1st/2nd downs go to a 45s sky-beam **Blood Totem** for ally rescues; wiped plots respawn as **Refugee Hired Hands**. | **Fellowship + Drama** |
+| **Silent Dawn Freeze** | Nobody has concrete evidence at dawn; deduction stalls into random guessing. | **Guaranteed Information Injection:** **Morning Crime Ledger** + **Watchdogs** + **Silver Handshake Sizzle** + **Forge Skill-Check Smoke Pings** inject ≥2 leads every morning. | **Discovery + Fellowship** |
+| **Werewolf Stalling Forever** | Traitor sabotages every boss summon to prevent Silver crafting; match drags. | **Dual-Incentive Escalation:** Werewolf *needs* 2s **Apex Blood Siphons** on slain bosses to unlock Wall-Climb, Blood Scent, Pack Call & Alpha Form. | **Tension + Challenge** |
+| **HUD Clutter Killing Dread** | Quest logs, minimaps & cross-map nameplates ruin pitch-black immersion. | **V Rising Minimalist HUD:** Hide every element not required this exact second; move threats to audio/world VFX (heartbeat, red stain, barking dogs, flares). | **Sensation + Drama** |
+
+---
+
 ## 2. Core Match Loop & Pacing
 
 | Phase | Duration | Core Activities | Atmosphere |
