@@ -1,0 +1,174 @@
+# Bloodmoon Homestead — Game Design Document (GDD)
+
+> **Working Title:** Bloodmoon Homestead  
+> **Genre:** Third-Person Co-op Survival RPG / Social Deduction / Homestead Sim  
+> **Core Pitch:** *WC3 Werewolf Transylvania* meets *Valheim* — build a rural homestead, raise a working family, hunt 4 cursed apex bosses to forge silver weapons, and unmask the hidden player Werewolf before the valley falls.  
+> **Target Scope:** 30-Day Game Jam (Small Team + AI Pipeline) · **< 2 GB Build Cap**  
+> **Players:** 1–8 Players (6–8 optimal; empty slots filled by AI Homesteaders, plus Solo/Co-op AI Werewolf mode for instant playtesting & judging).
+
+---
+
+## 1. Design Pillars
+
+1. **Cozy by Day, Paranoid by Night** — Warm autumn homesteading, trading, and proximity-chat banter collide with pitch-black fog, alarm flares, and creeping dread at dusk.
+2. **Bosses Break the Turtle** — Progression is gated behind 4 Valheim-style Apex Bosses. Settlers *must* leave their walls to unlock Iron, Witchfire, and Silver—and the Werewolf *wants* bosses summoned to siphon Apex Blood.
+3. **Tactile Deduction, Zero UI Menus** — No floating cross-map nameplates or Among Us vote screens. Catch the traitor through muddy tracks, barking farm dogs, bloodied boots, silver burns, and broken alibis.
+4. **Family Is Economy *and* Leverage** — Marrying a villager and raising working children powers your economy—and gives the Werewolf terrifying stakes to raid your farm instead of only chasing solo kills.
+5. **Streamable 30-Minute Full Arc** — A complete match runs **4–5 day/night cycles (~25–35 minutes)** so players experience the full rags-to-silver-fortress-to-betrayal climax in one sitting.
+
+---
+
+## 2. Core Match Loop & Pacing
+
+| Phase | Duration | Core Activities | Atmosphere |
+|---|---|---|---|
+| **Day** | `4:30` | Farm, mine, haul materials, upgrade homestead sockets, court/marry villagers, trade in Town Square, summon & fight bosses, inspect clues. | Golden autumn sunlight, warm folk stems, bustling tavern. |
+| **Dusk** | `0:45` | Cathedral bells toll across the valley. Rush back to homesteads, bar gates, assign family to towers/indoors, light torches. | Deep burnt-orange sky, lengthening shadows, rising tension drone. |
+| **Night** | `2:30` | Pitch-black fog with lantern cones. Werewolf transforms to hunt, raid unattended farms, or harvest night essence. Settlers defend, fire distress flares, or risk sneaking out for night-only herbs. | Midnight indigo-teal fog, crimson moon, howling wind, howling wolves. |
+
+### Match Flow (Target: 4–5 Cycles = ~30 Minutes)
+* **Day 1 (Wood Era):** Claim a homestead plot, gather wood/crops, court a spouse in Town Square, summon **The Briar Stag** (Tier 1).
+* **Night 1:** Basic wooden palisades tested; first tracks, missing alibis, or early livestock raid.
+* **Day 2 (Iron Era):** Unlock Iron & Stone Walls, first child joins chores, trade between homesteads, summon **The Bog Matriarch** (Tier 2).
+* **Night 2:** Witchfire Lanterns pierce the fog; Werewolf unlocks Wall-Climb / Minions; paranoia spikes.
+* **Day 3 (Quarry Era):** Child matures into Apprentice (mines/mans crossbow tower), summon **The Ironjaw Warden** (Tier 3) to unlock Silver Smelting.
+* **Night 3–4 (Silver & Bloodmoon Endgame):** Forge Silver weapons, ring the Cathedral Bell for **The Bloodmoon Patriarch** (Tier 4), track & slay the player Werewolf—or fall to the Alpha.
+
+### Keeping Eliminated Players Engaged
+* **Homestead Wiped (Days 1–2):** Respawn at the Village Square as a **Refugee / Hired Hand**—you can work for another player's homestead for gold/gear (creating hilarious trust tension: *"Did you burn your own barn to get inside my gate?"*).
+* **Late-Game Death (Night 3+):** Optional toggle (on by default in 6–8p) to rise as a **Lesser Pack Wolf / Thrall** serving the Werewolf, accelerating the endgame climax and eliminating 20-minute spectator boredom.
+
+---
+
+## 3. World Layout — The Compact Valley (~400m × 400m)
+
+Designed so any landmark is a **30–60 second jog**, ensuring constant player crossings, audible distress flares, and zero empty walking simulator downtime.
+
+```text
+                       [N] DEEP QUARRY
+                    (T3: Ironjaw Warden)
+                             |
+                     [Homestead Plots]
+                      /      |      \
+   [W] WHISPERING    |  CENTRAL TOWN  |    [E] RUINED CATHEDRAL
+       WOODS     ----+  Market/Tavern +---- (T4: Bloodmoon Patriarch)
+  (T1: Briar Stag)   |  Bell & Trial  |
+                      \      |      /
+                     [Homestead Plots]
+                             |
+                       [S] BLACK MARSH
+                    (T2: Bog Matriarch)
+```
+
+* **Central Town:** Tavern (courtship, stew buffs, gossip), Market Stalls (player-to-player trade & NPC gold sink), Town Bell (emergency summon / Town Trial execution gallows), Kennel (buy farm Watchdogs).
+* **Inner Ring (6–8 Socketed Homestead Plots):** Within sightline of at least 2 neighbors and the Town Bell. Connected by muddy dirt roads (which hold footprints!).
+* **Outer Corners (4 Boss Lairs):** Each biome has distinct color grading, unique harvestable resources, and a ritual altar.
+
+---
+
+## 4. Controls & Third-Person Action Combat
+
+Tactile, readable **Valheim-inspired** third-person over-the-shoulder action:
+
+| Action | Input (KBM) | Feel & Mechanics |
+|---|---|---|
+| **Move / Sprint** | `WASD` / `Shift` | Stamina-gated sprint; hauling handcart slows speed (vulnerable in woods!). |
+| **Light / Heavy Attack** | `LMB` / `Hold LMB` | Directional swings with chunky hitstop, stamina cost, and stagger buildup. |
+| **Block / Timed Parry** | `RMB` | Timed parry triggers sparks + loud metallic clang + 1.5s boss/wolf stagger window. |
+| **Dodge Roll** | `Space` | Invulnerability frames (i-frames) costing stamina; directional roll. |
+| **Ranged Aim & Fire** | `Q` / `RMB` (Bow/Crossbow) | Over-the-shoulder zoom, projectile arc, headshot stagger; loads iron/silver/flare bolts. |
+| **Lantern / Torch Toggle** | `F` | Off-hand light source; Witchfire Lantern highlights hidden blood trails & fog silhouettes. |
+| **Family Radial Wheel** | `Tab` / `E` (Hold) | Contextual orders for spouse/kids: *Tend Crops*, *Mine/Smith*, *Man Crossbow*, *Shelter Inside*. |
+| **Proximity Voice / Emotes** | `V` (Push-to-Talk) / `G` | Spatial 3D audio attenuated by walls and fog; quick-callouts (*"Flare West!"*, *"Check His Boots!"*) for no-mic players. |
+
+---
+
+## 5. Socketed Homesteads, Family & Interdependent Economy
+
+### Why Socketed Plots (Not Freeform Snapping)
+Each homestead plot features **pre-placed upgrade sockets** (Perimeter Wall, Gatehouse, Farmhouse, Workshop/Field, Watchtower, Kennel). Players physically carry logs/stone/ore to a socket and hammer it to upgrade—preserving 100% of the Valheim tactile loop while eliminating building-netcode exploits and guaranteeing flawless NPC/Werewolf pathfinding.
+
+| Tier | Perimeter & Gate | Key Benefit |
+|---|---|---|
+| **Tier 1 — Timber** | Wood Palisade + Barred Gate | Stops wild wolves; Werewolf can claw through slowly or Leap over once evolved. |
+| **Tier 2 — Iron & Stone** | Mossy Stone Wall + Iron Gate + Watchtower | Resists basic claws; unlocks mounted crossbow turret manned by family. |
+| **Tier 3 — Silver Bastion** | Spiked Stone Keep + Silver Gate Bars + Witchfire Braziers | Burns Werewolf on contact; reveals stealthed approaches; fortress-grade defense. |
+
+### The Family Engine (Transylvania Heart)
+1. **Courtship (Day 1):** Visit the Tavern/Square; complete a quick errand or pay a gold dowry to marry an NPC villager who moves to your homestead.
+2. **Spouse Role:** Immediately boosts your chosen specialization output (+50%) and defends the gate with basic weapons.
+3. **Children → Apprentices (Day 2 → Day 3):**
+   * *Day 2 (Child):* Non-combatant; waters crops, feeds livestock, gathers sticks automatically. Must be ordered *Shelter Inside* at dusk.
+   * *Day 3 (Apprentice):* Adult worker who can smelt ore, craft bolts, or **man your Watchtower Crossbow** during night sieges.
+4. **The Stakes:** Leaving your plot unguarded at night risks the Werewolf breaching the gate and killing livestock/family—crushing your income and leaving gruesome crime-scene clues at dawn.
+
+### Three Homestead Specializations (Driving Player Trade)
+Players pick one primary workshop socket on Day 1, forcing active town-square trading:
+
+* **Agrarian Farm & Brewery:** Produces high-stamina feasts, healing brews, livestock, and **Boss Bait crops**.
+* **Mountain Mine & Forge:** Smelts Iron & Silver ingots, forges weapons, shields, reinforced gate locks, and **Silver Bolts**.
+* **Timber & Masonry Yard:** Crafts structural wall kits, Watchtower kits, **Signal Flares**, and **Bear Traps**.
+
+---
+
+## 6. The Four Apex Bosses (Progression Gates)
+
+All 4 bosses run on a shared modular **Boss State Machine** (Idle/Roam → Telegraphed Combo → Signature AoE/Mechanic → Summon Adds → Phase-2 Enrage at 50% HP) for rapid 1-month implementation with distinct silhouettes and fights.
+
+### Tier 1: The Briar Stag *(Whispering Woods — West)*
+* **Summon:** Offer harvested wheat + 3 wolf pelts at the Forest Stone Altar.
+* **Fight:** High-speed charging elk wrapped in thorny vines. Telegraph-heavy antler charges (parryable for massive stagger!), erupting root snares that trap careless players, and 2–3 timber wolves at 50% HP.
+* **Settler Reward:** **Antler Pickaxes & Mason Runes** → unlocks Tier 2 Stone Walls & Quarry Iron Mining.
+* **Werewolf Siphon:** Grants **Apex Blood I** → unlocks **Wall-Climb / Fence Leap**.
+
+### Tier 2: The Bog Matriarch *(Black Marsh — South)*
+* **Summon:** Torch 3 cursed wicker effigies around the sunken marsh shrine.
+* **Fight:** Towering hunched swamp hag-beast. Lobs toxic bile pools that deny ground, shrouds the arena in creeping bog fog, and raises shambling **Drowned Corpses** (nod to WC3 Transylvania necromancy).
+* **Settler Reward:** **Witchfire Lanterns** (pierces night fog + illuminates invisible/washed werewolf tracks) & **Watchtower Crossbows**.
+* **Werewolf Siphon:** Grants **Apex Blood II** → unlocks **Blood Scent Tracking** (sees isolated player heartbeats through fog).
+
+### Tier 3: The Ironjaw Warden *(Deep Quarry — North)*
+* **Summon:** Ring the quarry shaft iron bell using forged Iron Ingots.
+* **Fight:** Hulking rusted-iron mine juggernaut dragging broken chains. Heavy overhead maul slams that shake loose falling stalactites, sweeping chain pulls (forces dodge-rolls), and glowing furnace-core weak point during cooldowns.
+* **Settler Reward:** **Smelter Bellows & Silver Keys** → unlocks **Silver Ore Veins** and basic silver-tipped ammunition/blades.
+* **Werewolf Siphon:** Grants **Apex Blood III** → unlocks **Pack Call** (summons 2 spectral night wolves to distract crossbow towers).
+
+### Tier 4: The Bloodmoon Patriarch *(Ruined Cathedral — East)*
+* **Summon:** Ring the Cathedral Bell at **Dusk or Midnight** with refined Silver Ingots.
+* **Fight:** Colossal, silver-scarred progenitor werewolf under a forced crimson Bloodmoon. Multi-hit claw flurries, leap-slam shockwaves, a terrifying Blood-Howl (drains stamina unless blocked/behind cover), and brutal Phase-2 feral rush.
+* **Settler Reward:** **Wolfsbane Essence** → crafts **True Silver Weapons** (permanently kills the player Werewolf—non-silver only forces them to flee at 1 HP!) + **Tracking Totem** (pings the Werewolf's general compass direction for 10 seconds on cooldown).
+* **Werewolf Siphon:** Grants **Full Alpha Evolution** — massive HP/claw surge, allowing the Werewolf to contest the valley outright in an explosive final showdown.
+
+---
+
+## 7. The Werewolf Role & Tactile Deduction
+
+### Werewolf Gameplay Loop
+* **By Day (Cover Identity):** Plays the exact same homesteading/trading loop. Can perform subtle sabotage:
+  * **Poison Tavern Stew** (halves stamina regen for drinkers that night).
+  * **Poison Farm Watchdogs** (silences the dog before a night raid).
+  * **Pilfer Unlocked Chests** or fake distress flares to split groups.
+  * **Decoy Hearth:** Craft a cheap smoldering log trick that keeps your cabin chimney smoking and lantern glowing while you sneak away at dusk.
+* **By Night (The Hunt):** Transforms in secluded woods (1.5s howl/morph animation—audible nearby!). Kills wild game, NPCs, livestock, or isolated players for **Blood Essence** to fuel abilities.
+* **Boss Heist Incentive:** During every boss fight, the Werewolf can discreetly interact with the boss's corpse/altar (2s channel) to siphon **Apex Blood**—risking getting caught red-handed if someone watches the body.
+
+### Tactile Deduction Clues (Zero-UI Investigation)
+| Clue / Tool | How Settlers Spot It | Werewolf Counterplay |
+|---|---|---|
+| **Muddy/Bloody Tracks** | Transforming or killing leaves pawprints transitioning to bloody bootprints leading toward the killer's plot. | Must **wash up in a creek/well** before dawn (takes time & leaves wet trail near water). |
+| **Farm Watchdogs** | Bought at Town Kennel; bark and growl furiously when the Werewolf walks within 8m *even in human form*. | Avoid kennels, secretly slip poisoned meat to the dog by day, or frame a neighbor by killing *their* dog. |
+| **Silver Sizzle** | Holding or trading Silver Ingots/Coins deals 1 HP tick + emits a faint hiss and tiny puff of smoke on the Werewolf's hands. | Wear leather trading gloves (limited uses) or push others to handle silver trades. |
+| **Night Alibis & Plausible Deniability** | Why was someone outside at night? **Moon-Bloom Herbs & Glow-Mushrooms** only spawn at night—giving greedy humans a reason to sneak out, so being caught outside isn't an instant autoloss! | Carry Moon-Bloom herbs as an alibi when caught near the treeline at dawn. |
+| **Distress Flares** | Red sky flares tell the valley someone is under attack. | Fire a fake flare from an empty road to lure neighbors out of their locked gates. |
+
+### Win Conditions
+* **Settlers Win:** Identify and slay the player Werewolf with a **True Silver Weapon** (or down/capture them and execute them at the Town Square Bell/Gallows).
+* **Werewolf Wins:** Eliminate all human settlers, **OR** survive to reach **Full Alpha Evolution** (consuming 3+ Boss Essences & 5+ kills) and ring/shatter the Town Bell during Bloodmoon Night.
+
+---
+
+## 8. 1–8 Player Scaling (Judge & Streamer Mode)
+
+* **6–8 Players (Flagship Mode):** 1 Player Werewolf, 5–7 Player Settlers. Full proximity-chat social deduction.
+* **2–5 Players (Small Squad Co-op):** Remaining homestead plots populated by **AI Homesteaders** (who farm, walk to town, lock up at dusk, and fire flares if attacked). Lobby host chooses **Hidden Player Werewolf** *or* **AI Werewolf Mode** (full PvE co-op mystery!).
+* **1 Player (Solo / Judge Quick-Play):** 1 Player Settler + 5 AI Homesteaders + 1 hidden **AI Werewolf** who fakes daytime chores, leaves real tracks/dog reactions, and hunts at night. Guarantees every judge can experience the entire game solo in 25 minutes.

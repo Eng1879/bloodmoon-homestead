@@ -1,5 +1,21 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Brainstorm: Asmongold Gamejam
+# Bloodmoon Homestead — Game Jam Design Kit
 
-Created in [T3 Code](https://t3.codes).
+> **Live Pitch & Moodboard:** https://eng1879.github.io/bloodmoon-homestead/  
+> **WC3 Werewolf Transylvania × Valheim** — A third-person co-op survival RPG, homestead sim, and tactile social-deduction game scoped for a **30-day game jam** with a **< 2 GB build cap**.
+
+---
+
+## Shareable Team Pack
+
+* **[Live Hosted Pitch & Moodboard](https://eng1879.github.io/bloodmoon-homestead/)** (`index.html`) — Visual concept boards, Day/Dusk/Night/Bloodmoon color scripts, 4-boss progression cards, 2 GB disk budget, and live-rendered Markdown docs with one-click GitHub edit buttons.
+* **[Game Design Document (GDD)](docs/GDD.md)** — Core loop, 30-min pacing, controls, socketed homesteads, family economy, all 4 Apex Bosses, Werewolf kit, tactile deduction, and 1–8p AI scaling.
+* **[Art & Technical Direction (2 GB Budget)](docs/ART_AND_TECH_DIRECTION.md)** — Visual style, lighting script, shared trim-sheet strategy, AI-mesh decimation rules, and strict 1.03 GB target budget.
+* **[4-Week Production Roadmap](docs/PRODUCTION_ROADMAP.md)** — Role split, weekly playtest gates, and smart Week-3 scope-cut fallbacks.
+
+## How Teammates Can Edit
+
+1. Ask the repo owner (`Eng1879`) to add your GitHub username under **Settings → Collaborators**.
+2. Click any **✎ Edit on GitHub** button on the live site (or open any file in `docs/` or `index.html` on GitHub and click the pencil icon).
+3. Commit directly to `main` — GitHub Pages automatically republishes the live link in ~30 seconds.
