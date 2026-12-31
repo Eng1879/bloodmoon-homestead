@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bloodmoon Homestead — Theme Variations, Voting &amp; Design Kit</title>
+  <title>Bloodmoon Homestead — Art Sets, Mock UI Studio &amp; Team Vote</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -74,7 +74,7 @@
     .subtitle {
       font-size: 1.05rem;
       color: var(--muted);
-      max-width: 840px;
+      max-width: 860px;
       margin-bottom: 22px;
     }
 
@@ -102,7 +102,7 @@
     nav {
       position: sticky;
       top: 0;
-      z-index: 25;
+      z-index: 30;
       background: rgba(11, 14, 20, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -170,15 +170,8 @@
       padding-bottom: 10px;
     }
 
-    .section-head h2 {
-      font-size: 1.52rem;
-      color: #f4eee4;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.91rem;
-    }
+    .section-head h2 { font-size: 1.52rem; color: #f4eee4; }
+    .section-head p { color: var(--muted); font-size: 0.91rem; }
 
     /* THEME VOTING SECTION */
     .vote-dashboard {
@@ -264,7 +257,7 @@
 
     .theme-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
       gap: 22px;
     }
 
@@ -340,7 +333,7 @@
       bottom: 10px;
       right: 10px;
       display: inline-flex;
-      background: rgba(11, 14, 20, 0.88);
+      background: rgba(11, 14, 20, 0.90);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
@@ -352,9 +345,9 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.71rem;
+      font-size: 0.70rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s;
@@ -365,11 +358,7 @@
       color: #101216;
     }
 
-    .mini-swatches {
-      display: flex;
-      height: 10px;
-    }
-
+    .mini-swatches { display: flex; height: 10px; }
     .mini-swatches span { flex: 1; }
 
     .theme-body {
@@ -380,21 +369,10 @@
       flex: 1;
     }
 
-    .theme-body h3 {
-      font-size: 1.12rem;
-      color: #f8f2e8;
-    }
+    .theme-body h3 { font-size: 1.12rem; color: #f8f2e8; }
+    .theme-body p { font-size: 0.89rem; color: var(--muted); }
 
-    .theme-body p {
-      font-size: 0.89rem;
-      color: var(--muted);
-    }
-
-    .theme-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .theme-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .t-tag {
       font-size: 0.74rem;
@@ -424,14 +402,14 @@
 
     .btn {
       flex: 1;
-      min-width: 118px;
+      min-width: 112px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 12px;
+      padding: 9px 11px;
       border-radius: 8px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -461,10 +439,7 @@
       color: #d7fff1;
     }
 
-    .btn-gh {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--silver);
-    }
+    .btn-gh { background: rgba(255, 255, 255, 0.04); color: var(--silver); }
 
     .btn-preview {
       flex: 0 0 auto;
@@ -499,9 +474,7 @@
       margin-bottom: 12px;
     }
 
-    @media (max-width: 540px) {
-      .field-row { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 540px) { .field-row { grid-template-columns: 1fr; } }
 
     input[type="text"] {
       width: 100%;
@@ -559,11 +532,7 @@
       color: var(--text);
     }
 
-    .feed-user img {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-    }
+    .feed-user img { width: 18px; height: 18px; border-radius: 50%; }
 
     .feed-theme {
       font-size: 0.72rem;
@@ -572,6 +541,532 @@
       color: var(--witchfire);
     }
 
+    /* ============================================================
+       SECTION 02: INTERACTIVE PER-THEME MOCK UI HUD STUDIO
+       ============================================================ */
+    .ui-studio {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .ui-studio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ui-tabs, .ui-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ui-tab {
+      background: rgba(11, 14, 20, 0.55);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ui-tab:hover { color: #fff; border-color: rgba(242, 166, 90, 0.5); }
+    .ui-tab.active {
+      background: rgba(230, 57, 70, 0.22);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+
+    .ui-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ui-toggle.on {
+      background: rgba(99, 230, 190, 0.15);
+      border-color: rgba(99, 230, 190, 0.55);
+      color: #b7fae4;
+    }
+
+    .hud-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 420px;
+      background: #080a0f;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .hud-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.35s ease;
+    }
+
+    .hud-stage.night-tint .hud-bg { filter: brightness(0.86) contrast(1.06); }
+    .hud-stage.day-tint .hud-bg { filter: brightness(1.02) saturate(1.05); }
+
+    .hud-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 44%, rgba(5, 7, 11, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .hud-layer {
+      position: absolute;
+      inset: 0;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-layer button, .hud-layer .wheel-slice { pointer-events: auto; }
+
+    /* Top HUD Row */
+    .hud-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hud-top-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 190px;
+    }
+
+    .hud-top-center {
+      flex: 1;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto;
+    }
+
+    .hud-top-right {
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    /* Sun / Moon Phase Dial */
+    .hud-dial {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .dial-orb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* Boss Bar */
+    .hud-boss {
+      width: 100%;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .hud-boss.hidden { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+
+    .boss-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .boss-sub {
+      font-size: 0.68rem;
+      opacity: 0.78;
+      letter-spacing: 0.08em;
+    }
+
+    .boss-bar-track {
+      height: 11px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.62);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .boss-bar-fill {
+      height: 100%;
+      width: 64%;
+      transition: width 0.3s;
+    }
+
+    /* Quest / Objective & Deduction Alert */
+    .hud-panel {
+      padding: 9px 12px;
+      backdrop-filter: blur(8px);
+      font-size: 0.76rem;
+    }
+
+    .hud-panel-title {
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .hud-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.2s;
+    }
+
+    .hud-alert.hidden { opacity: 0; }
+
+    /* Center Interactive Family Radial Wheel */
+    .hud-center {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radial-wheel {
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+      padding: 10px;
+      backdrop-filter: blur(10px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .radial-wheel.hidden { opacity: 0; transform: scale(0.9); pointer-events: none; }
+
+    .wheel-slice {
+      border-radius: 12px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      cursor: pointer;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 14, 22, 0.72);
+      color: #f4efe6;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .wheel-slice:hover, .wheel-slice.active-order {
+      transform: scale(1.04);
+      background: rgba(242, 166, 90, 0.24);
+      border-color: var(--amber);
+    }
+
+    .wheel-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #0b0f17;
+      border: 2px solid var(--amber);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.63rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+      color: #ffd9a8;
+      pointer-events: none;
+    }
+
+    /* Bottom HUD Row */
+    .hud-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hud-vitals {
+      width: 270px;
+      padding: 11px 14px;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .vital-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+
+    .vital-label { width: 52px; opacity: 0.85; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .vital-track {
+      flex: 1;
+      height: 9px;
+      background: rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .vital-fill { height: 100%; }
+
+    .hud-hotbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slot {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      backdrop-filter: blur(8px);
+      font-size: 1.15rem;
+    }
+
+    .slot-key {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-size: 0.63rem;
+      font-weight: 800;
+      opacity: 0.8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .slot-sub {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    .hud-voice {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ---- 5 DISTINCT PER-THEME UI SKINS ---- */
+
+    /* 1. URAYA: Bioluminescent Glass & Faceted Crystal */
+    .hud-uraya .hud-dial,
+    .hud-uraya .hud-boss,
+    .hud-uraya .hud-panel,
+    .hud-uraya .hud-vitals,
+    .hud-uraya .slot,
+    .hud-uraya .hud-voice,
+    .hud-uraya .hud-alert,
+    .hud-uraya .radial-wheel {
+      background: rgba(14, 18, 38, 0.72);
+      border: 1px solid rgba(72, 202, 228, 0.55);
+      box-shadow: 0 0 18px rgba(72, 202, 228, 0.16), inset 0 0 14px rgba(244, 143, 177, 0.10);
+      border-radius: 12px;
+      color: #e8f7ff;
+    }
+    .hud-uraya .dial-orb { background: radial-gradient(circle, #ff5c8a, #7209b7); box-shadow: 0 0 12px #ff5c8a; }
+    .hud-uraya .boss-bar-track, .hud-uraya .vital-track { border-radius: 999px; border: 1px solid rgba(244, 143, 177, 0.4); }
+    .hud-uraya .boss-bar-fill { background: linear-gradient(90deg, #b5179e, #ff4d6d, #ff9ebb); }
+    .hud-uraya .vital-hp { background: linear-gradient(90deg, #ff4d6d, #f48fb1); }
+    .hud-uraya .vital-stam { background: linear-gradient(90deg, #00b4d8, #63e6be); }
+    .hud-uraya .vital-extra { background: linear-gradient(90deg, #9d4edd, #c77dff); }
+    .hud-uraya .slot.equipped { border-color: #f48fb1; box-shadow: 0 0 16px rgba(244, 143, 177, 0.45); }
+    .hud-uraya .hud-alert { border-color: #f48fb1; color: #ffd1e3; }
+
+    /* 2. SNOWY SLAVIC: Carved Timber + Red-and-White Embroidered Folk Trim */
+    .hud-slavic .hud-dial,
+    .hud-slavic .hud-boss,
+    .hud-slavic .hud-panel,
+    .hud-slavic .hud-vitals,
+    .hud-slavic .slot,
+    .hud-slavic .hud-voice,
+    .hud-slavic .hud-alert,
+    .hud-slavic .radial-wheel {
+      background: rgba(24, 18, 16, 0.84);
+      border: 2px solid #c92a2a;
+      outline: 1px solid rgba(232, 238, 242, 0.65);
+      outline-offset: -5px;
+      border-radius: 4px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      color: #f5efe6;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .hud-slavic .dial-orb { background: radial-gradient(circle, #ff6b6b, #8b1111); border: 1px solid #f5efe6; }
+    .hud-slavic .boss-bar-fill { background: linear-gradient(90deg, #7f1d1d, #dc2626, #f87171); }
+    .hud-slavic .vital-hp { background: linear-gradient(90deg, #991b1b, #ef4444); }
+    .hud-slavic .vital-stam { background: linear-gradient(90deg, #b45309, #f59e0b); }
+    .hud-slavic .vital-extra { background: linear-gradient(90deg, #0284c7, #bae6fd); }
+    .hud-slavic .slot.equipped { border-color: #f2a65a; outline-color: #ffd19e; }
+    .hud-slavic .hud-alert { background: rgba(120, 18, 18, 0.88); border-color: #f5efe6; color: #ffe4e4; }
+
+    /* 3. CLASSIC TRANSYLVANIA: Wrought-Iron Filigree & Victorian Gothic Velvet */
+    .hud-transylvania .hud-dial,
+    .hud-transylvania .hud-boss,
+    .hud-transylvania .hud-panel,
+    .hud-transylvania .hud-vitals,
+    .hud-transylvania .slot,
+    .hud-transylvania .hud-voice,
+    .hud-transylvania .hud-alert,
+    .hud-transylvania .radial-wheel {
+      background: rgba(12, 13, 18, 0.88);
+      border: 1px solid #a88b54;
+      box-shadow: inset 0 0 0 2px rgba(25, 28, 38, 0.9), 0 8px 26px rgba(0, 0, 0, 0.8);
+      border-radius: 2px;
+      color: #ede4d3;
+      font-family: "Cinzel", Georgia, serif;
+    }
+    .hud-transylvania .dial-orb { background: radial-gradient(circle, #e63946, #3d080e); border: 1px solid #c5a365; }
+    .hud-transylvania .boss-bar-track, .hud-transylvania .vital-track { border: 1px solid rgba(168, 139, 84, 0.55); }
+    .hud-transylvania .boss-bar-fill { background: linear-gradient(90deg, #4a070d, #b91c1c, #e63946); }
+    .hud-transylvania .vital-hp { background: linear-gradient(90deg, #6b0f1a, #c1121f); }
+    .hud-transylvania .vital-stam { background: linear-gradient(90deg, #8c6d36, #d9a441); }
+    .hud-transylvania .vital-extra { background: linear-gradient(90deg, #475569, #cbd5e1); }
+    .hud-transylvania .slot.equipped { border-color: #f2c46d; box-shadow: 0 0 14px rgba(242, 196, 109, 0.3); }
+    .hud-transylvania .hud-alert { border-color: #e63946; color: #ffccd0; }
+
+    /* 4. WITCHER GRIT: Angular Dark Steel + Vibrating Wolf Medallion */
+    .hud-witcher .hud-dial,
+    .hud-witcher .hud-boss,
+    .hud-witcher .hud-panel,
+    .hud-witcher .hud-vitals,
+    .hud-witcher .slot,
+    .hud-witcher .hud-voice,
+    .hud-witcher .hud-alert,
+    .hud-witcher .radial-wheel {
+      background: rgba(16, 18, 17, 0.86);
+      border: 1px solid #596057;
+      border-top: 2px solid #9aa497;
+      border-radius: 3px;
+      color: #e2e4dd;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+    }
+    .hud-witcher .dial-orb { background: radial-gradient(circle, #ff7a2f, #4a1c08); border: 1px solid #cbd6e2; }
+    .hud-witcher .boss-bar-fill { background: linear-gradient(90deg, #7c1d18, #c9382b); }
+    .hud-witcher .vital-hp { background: linear-gradient(90deg, #7f1d1d, #dc2626); }
+    .hud-witcher .vital-stam { background: linear-gradient(90deg, #a16207, #eab308); }
+    .hud-witcher .vital-extra { background: linear-gradient(90deg, #166534, #4ade80); }
+    .hud-witcher .slot.equipped { border-color: #cbd6e2; box-shadow: 0 0 12px rgba(203, 214, 226, 0.35); }
+    .hud-witcher .hud-alert { border-color: #ff7a2f; color: #ffd4b8; }
+
+    /* 5. VALHEIM BASELINE: Clean Minimalist Timber & Iron */
+    .hud-valheim .hud-dial,
+    .hud-valheim .hud-boss,
+    .hud-valheim .hud-panel,
+    .hud-valheim .hud-vitals,
+    .hud-valheim .slot,
+    .hud-valheim .hud-voice,
+    .hud-valheim .hud-alert,
+    .hud-valheim .radial-wheel {
+      background: rgba(18, 21, 26, 0.78);
+      border: 1px solid rgba(217, 164, 65, 0.45);
+      border-radius: 8px;
+      color: #f3ede2;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+    .hud-valheim .dial-orb { background: radial-gradient(circle, #f2a65a, #9b2226); }
+    .hud-valheim .boss-bar-fill { background: linear-gradient(90deg, #9b2226, #e63946, #f2a65a); }
+    .hud-valheim .vital-hp { background: #dc2626; }
+    .hud-valheim .vital-stam { background: #eab308; }
+    .hud-valheim .vital-extra { background: #63e6be; }
+    .hud-valheim .slot.equipped { border-color: #f2a65a; }
+    .hud-valheim .hud-alert { border-color: #f2a65a; color: #ffe2b8; }
+
+    .ui-notes-bar {
+      padding: 14px 18px;
+      background: rgba(11, 14, 20, 0.65);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .ui-notes-bar strong { color: var(--text); }
+
     /* Moodboard Cards */
     .board-grid {
       display: grid;
@@ -579,9 +1074,7 @@
       gap: 24px;
     }
 
-    @media (max-width: 600px) {
-      .board-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 600px) { .board-grid { grid-template-columns: 1fr; } }
 
     .board-card {
       background: var(--surface);
@@ -616,26 +1109,12 @@
       margin-bottom: 4px;
     }
 
-    .board-body h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-      color: #f6f0e6;
-    }
-
+    .board-body h3 { font-size: 1.15rem; margin-bottom: 8px; color: #f6f0e6; }
     .board-body p { color: var(--muted); font-size: 0.92rem; }
 
     /* Pillars & Generic Grids */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
 
     .card {
       background: var(--surface);
@@ -650,11 +1129,7 @@
     .card li { margin-bottom: 5px; }
 
     /* Swatches */
-    .palette-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
+    .palette-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
 
     .phase-card {
       background: var(--surface);
@@ -930,21 +1405,28 @@
     }
 
     .toast.show { opacity: 1; }
+
+    @media (max-width: 720px) {
+      .hud-stage { aspect-ratio: auto; min-height: 500px; }
+      .hud-top-left, .hud-top-right { min-width: auto; }
+      .hud-vitals { width: 100%; }
+      .slot { width: 48px; height: 48px; font-size: 1rem; }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="container">
-      <div class="eyebrow">30-Day Game Jam · Art Direction Variations &amp; Team Vote</div>
+      <div class="eyebrow">30-Day Game Jam · Full Art Sets, Mock UI Studio &amp; Team Vote</div>
       <h1>BLOODMOON <span>HOMESTEAD</span></h1>
       <p class="subtitle">
-        <strong>WC3 Werewolf Transylvania × Valheim.</strong> Compare our <strong>5 visual art-direction themes</strong> below and vote on the exact vibe we commit to before Week 1 production starts.
+        <strong>WC3 Werewolf Transylvania × Valheim.</strong> Compare all <strong>5 complete visual themes</strong>—each with a <strong>Hero Shot</strong>, <strong>Day/Night Diptych</strong>, <strong>Architecture &amp; Creature Moodboard</strong>, and bespoke <strong>Interactive In-Game Mock UI</strong>—then vote on our direction!
       </p>
       <div class="pills">
-        <span class="pill accent">5 Visual Themes · Live Team Vote</span>
-        <span class="pill amber">1–8 Players (AI Fallback Included)</span>
-        <span class="pill">~30-Min Streamable Match Arc</span>
+        <span class="pill accent">5 Complete Art Sets · Live Team Vote</span>
+        <span class="pill amber">Interactive Per-Theme Mock HUD Studio</span>
+        <span class="pill">1–8 Players (AI Fallback Included)</span>
         <span class="pill witch">4 Apex Bosses + Traitor Siphon</span>
         <span class="pill">Hard Build Cap: &lt; 2.0 GB</span>
       </div>
@@ -955,7 +1437,8 @@
     <div class="container">
       <div class="nav-links">
         <a href="#themes">Theme Vote (5)</a>
-        <a href="#moodboard">Core Moodboard</a>
+        <a href="#mock-ui">Mock UI Studio</a>
+        <a href="#moodboard">Core Boards</a>
         <a href="#colors">Color Script</a>
         <a href="#pillars">Core Loop</a>
         <a href="#bosses">4 Bosses</a>
@@ -974,8 +1457,8 @@
     <!-- 1. THEME VARIATIONS & LIVE VOTING SYSTEM -->
     <section id="themes">
       <div class="section-head">
-        <h2>01. Art Direction Variations &amp; Team Vote</h2>
-        <p>Click any image to zoom full-screen. Pick your favorite below and publish to the live team tally (backed by GitHub Issue #1).</p>
+        <h2>01. Art Direction Sets &amp; Live Team Vote</h2>
+        <p>Switch each card between <strong>Hero Shot</strong>, <strong>Day / Night</strong>, and <strong>Moodboard</strong> (click image to zoom). Votes sync live via GitHub Issue #1.</p>
       </div>
 
       <!-- Live Tally Bar -->
@@ -1001,11 +1484,11 @@
         <div>
           <h3>Cast &amp; Share Your Team Ballot</h3>
           <p>
-            Select a theme card above (or click <strong>👍 Vote on GitHub</strong> directly on any card for a 1-click live vote). Want to attach a reason so teammates see why? Enter your name &amp; note below:
+            Select a theme card above (or click <strong>👍 GitHub Vote</strong> directly on any card for a 1-click live vote). Want to attach a reason so teammates see why? Enter your name &amp; note below:
           </p>
           <div class="field-row">
             <input id="voter-name" type="text" placeholder="Your name / handle (optional)" />
-            <input id="voter-note" type="text" placeholder="Why this theme? (e.g. Uraya pops on stream!)" />
+            <input id="voter-note" type="text" placeholder="Why this theme? (e.g. Snowy Slavic pops on stream!)" />
           </div>
           <div class="ballot-btns">
             <button class="btn btn-vote" id="publish-gh-btn" type="button" style="flex:0 1 auto;">
@@ -1029,11 +1512,148 @@
       </div>
     </section>
 
-    <!-- 2. CORE MOODBOARD -->
+    <!-- 2. INTERACTIVE MOCK UI HUD STUDIO -->
+    <section id="mock-ui">
+      <div class="section-head">
+        <h2>02. Interactive In-Game Mock UI Studio (Per-Theme HUDs)</h2>
+        <p>Preview how each theme's bespoke HUD, boss bar, deduction cues, and family command wheel look overlaid on actual 16:9 key art.</p>
+      </div>
+
+      <div class="ui-studio">
+        <div class="ui-studio-bar">
+          <div class="ui-tabs" id="ui-theme-tabs"></div>
+          <div class="ui-toggles">
+            <button class="ui-toggle on" id="toggle-boss" type="button">Boss Bar</button>
+            <button class="ui-toggle" id="toggle-wheel" type="button">Family Wheel [Tab]</button>
+            <button class="ui-toggle on" id="toggle-alert" type="button">Deduction Alert</button>
+            <button class="ui-toggle on" id="toggle-night" type="button">Bloodmoon Night</button>
+          </div>
+        </div>
+
+        <div class="hud-stage hud-uraya night-tint" id="hud-stage">
+          <img class="hud-bg" id="hud-bg" src="assets/moodboard/hero-uraya.jpg" alt="Theme HUD Preview Backdrop" />
+          <div class="hud-vignette"></div>
+
+          <div class="hud-layer">
+            <!-- Top Row -->
+            <div class="hud-top">
+              <div class="hud-top-left">
+                <div class="hud-dial" id="hud-dial">
+                  <span class="dial-orb" id="hud-orb">☾</span>
+                  <div>
+                    <div id="hud-phase-title">NIGHT 3 · BLOODMOON</div>
+                    <div style="font-size:0.65rem;opacity:0.75;" id="hud-phase-sub">01:42 UNTIL DAWN</div>
+                  </div>
+                </div>
+                <div class="hud-alert" id="hud-alert">🐾 Watchdog barking at West Gate!</div>
+              </div>
+
+              <div class="hud-top-center">
+                <div class="hud-boss" id="hud-boss">
+                  <div class="boss-name-row">
+                    <span id="hud-boss-name">ABYSSAL SPORE STAG</span>
+                    <span class="boss-sub" id="hud-boss-sub">APEX TIER I · 64%</span>
+                  </div>
+                  <div class="boss-bar-track">
+                    <div class="boss-bar-fill" id="hud-boss-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hud-top-right">
+                <div class="hud-panel" id="hud-objective">
+                  <div class="hud-panel-title" id="hud-obj-title">VALLEY OBJECTIVE</div>
+                  <div id="hud-obj-line1">• Siphon or Guard Boss Altar</div>
+                  <div id="hud-obj-line2" style="opacity:0.8;">• Family: 2/2 Sheltered Inside</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Interactive Family Radial Command Wheel -->
+            <div class="hud-center">
+              <div class="radial-wheel hidden" id="hud-wheel">
+                <div class="wheel-slice" data-order="Tend Crops &amp; Livestock">
+                  <span style="font-size:1.15rem;">🌾</span>
+                  <span>Tend Crops</span>
+                </div>
+                <div class="wheel-slice active-order" data-order="Man Watchtower Crossbow">
+                  <span style="font-size:1.15rem;">🏹</span>
+                  <span>Man Crossbow</span>
+                </div>
+                <div class="wheel-slice" data-order="Smelt Silver &amp; Craft Bolts">
+                  <span style="font-size:1.15rem;">⚒️</span>
+                  <span>Mine / Smith</span>
+                </div>
+                <div class="wheel-slice" data-order="Shelter &amp; Bar Doors">
+                  <span style="font-size:1.15rem;">🚪</span>
+                  <span>Shelter Inside</span>
+                </div>
+                <div class="wheel-hub">FAMILY<br />ORDER</div>
+              </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="hud-bottom">
+              <div class="hud-vitals">
+                <div class="vital-row">
+                  <span class="vital-label">HEALTH</span>
+                  <div class="vital-track"><div class="vital-fill vital-hp" style="width:78%;"></div></div>
+                  <span>156</span>
+                </div>
+                <div class="vital-row">
+                  <span class="vital-label">STAMINA</span>
+                  <div class="vital-track"><div class="vital-fill vital-stam" style="width:62%;"></div></div>
+                  <span>94</span>
+                </div>
+                <div class="vital-row">
+                  <span class="vital-label" id="hud-extra-label">BLOOD</span>
+                  <div class="vital-track"><div class="vital-fill vital-extra" style="width:70%;"></div></div>
+                  <span id="hud-extra-val">70%</span>
+                </div>
+              </div>
+
+              <div class="hud-voice" id="hud-voice">
+                <span style="color:#63e6be;">●</span> PROX VOICE: "Flare up West—who's missing?!"
+              </div>
+
+              <div class="hud-hotbar" id="hud-hotbar">
+                <div class="slot equipped">
+                  <span class="slot-key">1</span>
+                  <span id="slot1-icon">⚔️</span>
+                  <span class="slot-sub" id="slot1-lbl">Silver</span>
+                </div>
+                <div class="slot">
+                  <span class="slot-key">2</span>
+                  <span>🏹</span>
+                  <span class="slot-sub">Bolts 9</span>
+                </div>
+                <div class="slot">
+                  <span class="slot-key">F</span>
+                  <span id="slot3-icon">🏮</span>
+                  <span class="slot-sub" id="slot3-lbl">Lantern</span>
+                </div>
+                <div class="slot">
+                  <span class="slot-key">R</span>
+                  <span>🧨</span>
+                  <span class="slot-sub">Flare 2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-notes-bar">
+          <div id="ui-style-note"><strong>Uraya UI Language:</strong> Translucent abyssal glass panels with cyan/magenta bioluminescent border glow &amp; faceted crystal eclipse orb.</div>
+          <div style="font-size:0.8rem;color:var(--amber);">Tip: Toggle <strong>Family Wheel [Tab]</strong> and click any slice to test orders!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CORE PRODUCTION BOARDS -->
     <section id="moodboard">
       <div class="section-head">
-        <h2>02. Core Production Boards (Architecture, Bosses &amp; Keyframes)</h2>
-        <p>Modular sockets, boss scale lineup, and third-person gameplay framing—adaptable to whichever theme wins the vote.</p>
+        <h2>03. Core Production Reference Boards</h2>
+        <p>Modular plot sockets, boss silhouette lineup, and third-person framing—shared foundation under any winning theme.</p>
       </div>
 
       <div class="board-grid">
@@ -1075,10 +1695,10 @@
       </div>
     </section>
 
-    <!-- 3. COLOR SCRIPT -->
+    <!-- 4. COLOR SCRIPT -->
     <section id="colors">
       <div class="section-head">
-        <h2>03. Core Day-to-Bloodmoon Lighting Script</h2>
+        <h2>04. Core Day-to-Bloodmoon Lighting Script</h2>
         <p>Click any swatch to copy its hex code for shaders, fog volumes, and UI.</p>
       </div>
 
@@ -1092,7 +1712,7 @@
           </div>
           <div class="phase-info">
             <h3>Day — Gather &amp; Trade (4:30)</h3>
-            <p>High readability for spotting muddy tracks, trading in Town Square, and summoning early bosses.</p>
+            <p>High readability for spotting muddy/snowy tracks, trading in Town Square, and summoning early bosses.</p>
           </div>
         </div>
 
@@ -1137,10 +1757,10 @@
       </div>
     </section>
 
-    <!-- 4. CORE PILLARS & DEDUCTION -->
+    <!-- 5. CORE PILLARS & DEDUCTION -->
     <section id="pillars">
       <div class="section-head">
-        <h2>04. Core Systems &amp; Social Deduction</h2>
+        <h2>05. Core Systems &amp; Social Deduction</h2>
         <p>Compact 400m × 400m valley · 4–5 Day/Night cycles (~30 min full match) · 1–8 players with AI Villager fallback.</p>
       </div>
 
@@ -1179,10 +1799,10 @@
       </div>
     </section>
 
-    <!-- 5. FOUR APEX BOSSES -->
+    <!-- 6. FOUR APEX BOSSES -->
     <section id="bosses">
       <div class="section-head">
-        <h2>05. The 4 Apex Bosses (Dual-Incentive Progression)</h2>
+        <h2>06. The 4 Apex Bosses (Dual-Incentive Progression)</h2>
         <p>Built on one shared modular Boss State Machine. Both Settlers AND the Werewolf want bosses summoned.</p>
       </div>
 
@@ -1225,10 +1845,10 @@
       </div>
     </section>
 
-    <!-- 6. 2 GB BUDGET -->
+    <!-- 7. 2 GB BUDGET -->
     <section id="budget">
       <div class="section-head">
-        <h2>06. The &lt; 2 GB Technical &amp; AI Asset Budget</h2>
+        <h2>07. The &lt; 2 GB Technical &amp; AI Asset Budget</h2>
         <p>Target packaged build: <strong>~1.03 GB</strong> (leaving ~970 MB safety buffer under the 2.0 GB jam cap).</p>
       </div>
 
@@ -1259,10 +1879,10 @@
       </div>
     </section>
 
-    <!-- 7. 4-WEEK ROADMAP -->
+    <!-- 8. 4-WEEK ROADMAP -->
     <section id="roadmap">
       <div class="section-head">
-        <h2>07. 4-Week Production Roadmap</h2>
+        <h2>08. 4-Week Production Roadmap</h2>
         <p>Playable networked core loop by Day 10; smart cut-order ready if Week 3 crunches.</p>
       </div>
 
@@ -1306,10 +1926,10 @@
       </div>
     </section>
 
-    <!-- 8. LIVE EDITABLE DOCS -->
+    <!-- 9. LIVE EDITABLE DOCS -->
     <section id="docs">
       <div class="section-head">
-        <h2>08. Full Team Design Docs (Live Editable)</h2>
+        <h2>09. Full Team Design Docs (Live Editable)</h2>
         <p>Click <strong>Edit on GitHub</strong> to edit plain Markdown in your browser—changes auto-publish here in ~30 seconds.</p>
       </div>
 
@@ -1348,10 +1968,12 @@
     const THEMES = [
       {
         id: 'uraya',
+        short: 'Uraya Cavern',
         badge: 'Xenoblade 2 Inspired',
         name: 'Uraya Bioluminescent Cavern',
         heroImg: 'assets/moodboard/hero-uraya.jpg',
         img: 'assets/moodboard/theme-uraya.jpg',
+        moodImg: 'assets/moodboard/mood-uraya.jpg',
         commentId: 8245144206,
         barColor: '#f48fb1',
         glow1: 'rgba(244, 143, 177, 0.24)',
@@ -1359,14 +1981,33 @@
         swatches: ['#48CAE4', '#F48FB1', '#3A1C5A', '#FF3355'],
         tags: ['Titan Ribcage Cavern', 'Glowing Sakura Trees', 'Crystal Crops', 'Crimson Eclipse'],
         desc: 'A surreal homestead valley inside a colossal living titan cavern—turquoise waterfalls and pink bioluminescent bloom by day flipping into pulsing crimson-violet abyssal horror at Bloodmoon eclipse.',
-        budget: '2 GB Fit: ~1.05 GB · Modular stone rib arches + emissive bloom masks carry 90% of the spectacle.'
+        budget: '2 GB Fit: ~1.05 GB · Modular stone rib arches + emissive bloom masks carry 90% of the spectacle.',
+        hud: {
+          cssClass: 'hud-uraya',
+          bossName: 'ABYSSAL SPORE STAG',
+          bossSub: 'APEX TIER I · 64%',
+          alert: '✦ Bioluminescent Spores Disturbed at West Bridge!',
+          objTitle: 'TITAN CAVERN OBJECTIVE',
+          obj1: '• Harvest Crystal Crops & Siphon Altar',
+          obj2: '• Family: 2/2 Sheltered Behind Spore-Gate',
+          extraLabel: 'ETHER',
+          extraVal: '74%',
+          slot1Icon: '🏹',
+          slot1Lbl: 'Silver Bow',
+          slot3Icon: '💠',
+          slot3Lbl: 'Prism Lamp',
+          voice: 'PROX VOICE: "Crimson fissure opened—get inside the rib-gate!"',
+          note: '<strong>Uraya UI Language:</strong> Translucent abyssal glass panels, cyan/magenta bioluminescent border glow, faceted crystal eclipse orb, and luminous ether gauge.'
+        }
       },
       {
         id: 'slavic',
+        short: 'Snowy Slavic',
         badge: 'Snowy Slavic Folklore',
         name: 'Snowy Slavic Winter Folklore',
         heroImg: 'assets/moodboard/hero-slavic.jpg',
         img: 'assets/moodboard/theme-slavic.jpg',
+        moodImg: 'assets/moodboard/mood-slavic.jpg',
         commentId: 8245144700,
         barColor: '#7ec8e3',
         glow1: 'rgba(201, 42, 42, 0.26)',
@@ -1374,13 +2015,33 @@
         swatches: ['#E8EEF2', '#C92A2A', '#F2A65A', '#1B2A4A'],
         tags: ['Snow-Draped Izba & Konyok', 'Baba Yaga Chicken Hut', 'Kizhi Onion Domes', 'Blood Tracks on Snow'],
         desc: 'Unmistakable winter Eastern European folklore: snow-heavy carved log izbas with vivid red-and-white nalichniki shutters, pagan idol posts, distant Baba Yaga chicken-legged hut, and stark crimson wolf blood streaking across white snow.',
-        budget: '2 GB Fit: ~1.0 GB · World-space snow shader + birch bark + one shared folk-pattern trim atlas dress everything.'
+        budget: '2 GB Fit: ~1.0 GB · World-space snow shader + birch bark + one shared folk-pattern trim atlas dress everything.',
+        hud: {
+          cssClass: 'hud-slavic',
+          bossName: 'LESHY OF THE WHITE BIRCH',
+          bossSub: 'FOREST HORROR · 64%',
+          alert: '🐾 Red Pawprints in Snow Leading to Ivan\'s Izba!',
+          objTitle: 'VILLAGE HEARTH',
+          obj1: '• Keep Hearth Lit & Guard Izba Gate',
+          obj2: '• Watchdog: Barking at Cloaked Visitor',
+          extraLabel: 'WARMTH',
+          extraVal: '68%',
+          slot1Icon: '🪓',
+          slot1Lbl: 'Silver Axe',
+          slot3Icon: '🏮',
+          slot3Lbl: 'Iron Lamp',
+          voice: 'PROX VOICE: "Fresh blood in the snow right outside your fence!"',
+          note: '<strong>Snowy Slavic UI Language:</strong> Carved dark timber frames with crisp red-and-white folk embroidery borders, serif woodcut headers, and a winter Warmth meter.'
+        }
       },
       {
         id: 'transylvania',
+        short: 'Transylvania',
         badge: 'Universal / Hammer Cinema',
         name: 'Classic Movie Transylvania',
+        heroImg: 'assets/moodboard/hero-transylvania.jpg',
         img: 'assets/moodboard/theme-transylvania.jpg',
+        moodImg: 'assets/moodboard/mood-transylvania.jpg',
         commentId: 8245145024,
         barColor: '#e63946',
         glow1: 'rgba(193, 18, 31, 0.28)',
@@ -1388,13 +2049,33 @@
         swatches: ['#6C7A89', '#222A35', '#FFB347', '#C1121F'],
         tags: ['Cliffside Vampire Castle', 'Cobblestones & Iron Gates', 'Gaslamp Fog', 'Storm Lightning'],
         desc: 'High-contrast theatrical gothic cinema: crooked cobblestone mountain streets, wrought-iron gates, horse wagons, and a jagged castle silhouetted against storm lightning and a colossal crimson moon.',
-        budget: '2 GB Fit: ~1.05 GB · Cobble/slate trims, alpha-cut wrought iron, and a dramatic low-poly castle landmark.'
+        budget: '2 GB Fit: ~1.05 GB · Cobble/slate trims, alpha-cut wrought iron, and a dramatic low-poly castle landmark.',
+        hud: {
+          cssClass: 'hud-transylvania',
+          bossName: 'BLOODMOON PATRIARCH',
+          bossSub: 'PROGENITOR · 64%',
+          alert: '🔔 Cathedral Bell Tolled — Wrought-Iron Gates Barred!',
+          objTitle: 'PARISH LEDGER',
+          obj1: '• Forge True Silver Bolts at Smithy',
+          obj2: '• Suspects: 1 Villager Missing From Tavern',
+          extraLabel: 'SILVER',
+          extraVal: '12 oz',
+          slot1Icon: '🏹',
+          slot1Lbl: 'Crossbow',
+          slot3Icon: '🕯️',
+          slot3Lbl: 'Gaslamp',
+          voice: 'PROX VOICE: "Something just vaulted the iron gate near the square!"',
+          note: '<strong>Classic Transylvania UI Language:</strong> High-contrast gothic black velvet & tarnished brass frames, Victorian serif headers, and theatrical candlelight contrast.'
+        }
       },
       {
         id: 'witcher',
+        short: 'Witcher Grit',
         badge: 'Velen / Monster Hunter Grit',
         name: 'Witcher Gritty Dark Fantasy',
+        heroImg: 'assets/moodboard/hero-witcher.jpg',
         img: 'assets/moodboard/theme-witcher.jpg',
+        moodImg: 'assets/moodboard/mood-witcher.jpg',
         commentId: 8245145286,
         barColor: '#ff7a2f',
         glow1: 'rgba(255, 122, 47, 0.20)',
@@ -1402,13 +2083,33 @@
         swatches: ['#5C6358', '#4A3B2C', '#FF7A2F', '#CBD6E2'],
         tags: ['Contract Notice Boards', 'Rain-Slicked Mud', 'Dual Blades & Silver', 'Grim Folk Beasts'],
         desc: 'Grounded, mud-soaked medieval frontier: half-timbered hamlets, weathered contract boards, leaning wind-whipped pines, and storm-drenched night hunts where torchlight catches wet blood and silver steel.',
-        budget: '2 GB Fit: ~1.1 GB · Desaturated plaster/mud trims + rain particles + crisp specular steel & firelight.'
+        budget: '2 GB Fit: ~1.1 GB · Desaturated plaster/mud trims + rain particles + crisp specular steel & firelight.',
+        hud: {
+          cssClass: 'hud-witcher',
+          bossName: 'FIEND OF VELEN MIRE',
+          bossSub: 'CONTRACT TARGET · 64%',
+          alert: '🐺 Medallion Hum — Cursed Silver Burn Nearby!',
+          objTitle: 'ACTIVE CONTRACT',
+          obj1: '• Track Muddy Claw Marks (Witcher Sense)',
+          obj2: '• Apply Wolfsbane Oil to Silver Blade',
+          extraLabel: 'TOXIC',
+          extraVal: '38%',
+          slot1Icon: '⚔️',
+          slot1Lbl: 'Silver',
+          slot3Icon: '🧪',
+          slot3Lbl: 'Oil / Lamp',
+          voice: 'PROX VOICE: "My silver coins hissed when I traded with him!"',
+          note: '<strong>Witcher Grit UI Language:</strong> Angular weathered steel borders, minimal contract tracker, toxicity/oil bar, and subtle medallion proximity pulse.'
+        }
       },
       {
         id: 'valheim',
+        short: 'Valheim Base',
         badge: 'Original Baseline',
         name: 'Valheim Gothic Autumn',
+        heroImg: 'assets/moodboard/hero-valheim.jpg',
         img: 'assets/moodboard/01-day-night-atmosphere.jpg',
+        moodImg: 'assets/moodboard/02-homestead-and-materials.jpg',
         commentId: 8245143852,
         barColor: '#63e6be',
         glow1: 'rgba(122, 20, 32, 0.26)',
@@ -1416,7 +2117,24 @@
         swatches: ['#7F98A8', '#F2A65A', '#4E3829', '#E63946'],
         tags: ['Cozy Autumn Pines', 'Timber Palisades', 'Distress Flares', 'Cleanest Jam Scope'],
         desc: 'Our original cozy-to-dread Valheim baseline: warm golden autumn pine valley, rustic timber palisades, and clean low/mid-poly readability transforming into pitch-black fog and glowing red sky flares.',
-        budget: '2 GB Fit: ~0.95 GB · Fastest 30-day asset pipeline with 12 core wood/stone/pine trims.'
+        budget: '2 GB Fit: ~0.95 GB · Fastest 30-day asset pipeline with 12 core wood/stone/pine trims.',
+        hud: {
+          cssClass: 'hud-valheim',
+          bossName: 'THE BRIAR STAG',
+          bossSub: 'TIER I BOSS · 64%',
+          alert: '🧨 Red Distress Flare Fired From East Homestead!',
+          objTitle: 'HOMESTEAD TIER 2',
+          obj1: '• Deliver 12 Iron to Stone Gate Socket',
+          obj2: '• Apprentice: Manning Crossbow Tower',
+          extraLabel: 'FOOD',
+          extraVal: '3/3 Buffs',
+          slot1Icon: '🪓',
+          slot1Lbl: 'Battleaxe',
+          slot3Icon: '🔵',
+          slot3Lbl: 'Witchfire',
+          voice: 'PROX VOICE: "Flare up East—could be bait, stay sharp!"',
+          note: '<strong>Valheim Baseline UI Language:</strong> Ultra-clean minimalist timber & iron frames, crisp food/stamina readability, and zero visual clutter in pitch-black fog.'
+        }
       }
     ];
 
@@ -1429,7 +2147,6 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
-    // Lightbox helper
     function openLightbox(src) {
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox').classList.add('open');
@@ -1438,8 +2155,8 @@
     // State
     let localPick = localStorage.getItem('bh_theme_pick') || '';
     let remoteVotes = { uraya: 0, slavic: 0, transylvania: 0, witcher: 0, valheim: 0 };
-    let remoteComments = [];
-    let viewMode = { uraya: 'hero', slavic: 'hero' };
+    let viewMode = { uraya: 'hero', slavic: 'hero', transylvania: 'hero', witcher: 'hero', valheim: 'hero' };
+    let activeHudTheme = 'uraya';
 
     function renderThemes() {
       const grid = document.getElementById('theme-grid');
@@ -1449,9 +2166,8 @@
         const count = (remoteVotes[t.id] || 0) + (localPick === t.id ? 1 : 0);
         const isPicked = localPick === t.id;
         const ghCommentUrl = `${POLL_ISSUE_URL}#issuecomment-${t.commentId}`;
-        const hasHero = Boolean(t.heroImg);
-        const mode = hasHero ? (viewMode[t.id] || 'hero') : 'split';
-        const activeSrc = mode === 'hero' && hasHero ? t.heroImg : t.img;
+        const mode = viewMode[t.id] || 'hero';
+        const activeSrc = mode === 'hero' ? t.heroImg : mode === 'mood' ? t.moodImg : t.img;
 
         const card = document.createElement('article');
         card.className = `theme-card${isPicked ? ' selected' : ''}`;
@@ -1460,12 +2176,11 @@
             <img src="${activeSrc}" alt="${t.name}" />
             <span class="theme-badge">${t.badge}</span>
             <span class="theme-votes-pill" id="pill-${t.id}">${count} vote${count === 1 ? '' : 's'}</span>
-            ${hasHero ? `
-              <div class="view-toggle">
-                <button type="button" data-mode="hero" class="${mode === 'hero' ? 'active' : ''}">Hero Shot</button>
-                <button type="button" data-mode="split" class="${mode === 'split' ? 'active' : ''}">Day / Night</button>
-              </div>
-            ` : ''}
+            <div class="view-toggle">
+              <button type="button" data-mode="hero" class="${mode === 'hero' ? 'active' : ''}">Hero Shot</button>
+              <button type="button" data-mode="split" class="${mode === 'split' ? 'active' : ''}">Day / Night</button>
+              <button type="button" data-mode="mood" class="${mode === 'mood' ? 'active' : ''}">Moodboard</button>
+            </div>
           </div>
           <div class="mini-swatches">
             ${t.swatches.map(c => `<span style="background:${c}" title="${c}"></span>`).join('')}
@@ -1484,14 +2199,18 @@
               <a class="btn btn-gh" href="${ghCommentUrl}" target="_blank" rel="noopener" title="Add a live 👍 vote directly on GitHub">
                 👍 GitHub Vote ↗
               </a>
-              <button class="btn btn-preview" data-preview="${t.id}" type="button" title="Preview page mood glow">✦ Mood</button>
+              <button class="btn btn-preview" data-hud="${t.id}" type="button" title="Open this theme in the Interactive Mock UI Studio">🎮 Mock UI</button>
             </div>
           </div>
         `;
 
         card.querySelector('img').addEventListener('click', () => openLightbox(activeSrc));
         card.querySelector('[data-pick]').addEventListener('click', () => selectPick(t.id));
-        card.querySelector('[data-preview]').addEventListener('click', () => applyMood(t));
+        card.querySelector('[data-hud]').addEventListener('click', () => {
+          setHudTheme(t.id);
+          applyMood(t);
+          document.getElementById('mock-ui').scrollIntoView({ behavior: 'smooth' });
+        });
         card.querySelectorAll('.view-toggle button').forEach(b => {
           b.addEventListener('click', e => {
             e.stopPropagation();
@@ -1509,7 +2228,6 @@
     function applyMood(theme) {
       document.documentElement.style.setProperty('--glow-1', theme.glow1);
       document.documentElement.style.setProperty('--glow-2', theme.glow2);
-      showToast(`Previewing ${theme.name} mood glow`);
     }
 
     function selectPick(id) {
@@ -1517,7 +2235,10 @@
       if (localPick) {
         localStorage.setItem('bh_theme_pick', localPick);
         const found = THEMES.find(t => t.id === localPick);
-        if (found) applyMood(found);
+        if (found) {
+          applyMood(found);
+          setHudTheme(found.id);
+        }
       } else {
         localStorage.removeItem('bh_theme_pick');
       }
@@ -1539,7 +2260,7 @@
         return `
           <div class="tally-item${isLeader ? ' leading' : ''}">
             <div class="tally-label">
-              <span>${isLeader ? '👑 ' : ''}${item.name.split(' ')[0]}${item.id === 'transylvania' ? ' Transylvania' : item.id === 'slavic' ? ' Folklore' : item.id === 'uraya' ? ' Cavern' : item.id === 'witcher' ? ' Grit' : ' Baseline'}</span>
+              <span>${isLeader ? '👑 ' : ''}${item.short}</span>
               <span class="tally-count">${item.votes} (${pct}%)</span>
             </div>
             <div class="tally-track">
@@ -1573,10 +2294,7 @@
 
     document.getElementById('publish-gh-btn').addEventListener('click', () => {
       const text = buildBallotText();
-      if (!text) {
-        showToast('Select a theme card first!');
-        return;
-      }
+      if (!text) { showToast('Select a theme card first!'); return; }
       if (navigator.clipboard) navigator.clipboard.writeText(text);
       showToast(`Copied "${text}"! Paste in the GitHub comment box & click Comment.`);
       window.open(`${POLL_ISSUE_URL}#new_comment_field`, '_blank', 'noopener');
@@ -1584,10 +2302,7 @@
 
     document.getElementById('copy-discord-btn').addEventListener('click', () => {
       const chosen = THEMES.find(t => t.id === localPick);
-      if (!chosen) {
-        showToast('Select a theme card first!');
-        return;
-      }
+      if (!chosen) { showToast('Select a theme card first!'); return; }
       const name = document.getElementById('voter-name').value.trim();
       const note = document.getElementById('voter-note').value.trim();
       const discordMsg = `🗳️ **Bloodmoon Homestead Theme Vote**${name ? ` (${name})` : ''}: **${chosen.name}**${note ? ` — "${note}"` : ''}\nVote here: https://eng1879.github.io/bloodmoon-homestead/#themes`;
@@ -1626,7 +2341,6 @@
             const login = c.user ? c.user.login : 'teammate';
             const avatar = c.user ? c.user.avatar_url : '';
             const rest = (voteMatch[2] || '').replace(/^[\s—–-]+/, '').trim();
-            // Latest comment per GitHub user counts once
             userVoteByLogin.set(login, { id, login, avatar, note: rest, url: c.html_url });
           }
         });
@@ -1637,13 +2351,11 @@
         });
 
         remoteVotes = counts;
-        remoteComments = ballotNotes;
-
         const totalRemote = Object.values(counts).reduce((a, b) => a + b, 0);
         statusEl.textContent = `Live GitHub Tally synced · ${totalRemote} shared team vote${totalRemote === 1 ? '' : 's'}${localPick ? ' (+ your local preview pick)' : ''}`;
 
         if (ballotNotes.length === 0) {
-          feedEl.innerHTML = `<div class="feed-item" style="color:var(--muted);">No written ballots yet — be the first to click <strong>👍 GitHub Vote</strong> or post a <code>VOTE: uraya</code> comment on Issue #1!</div>`;
+          feedEl.innerHTML = `<div class="feed-item" style="color:var(--muted);">No written ballots yet — click <strong>👍 GitHub Vote</strong> or post a <code>VOTE: slavic</code> comment on Issue #1!</div>`;
         } else {
           feedEl.innerHTML = ballotNotes.map(b => {
             const t = THEMES.find(x => x.id === b.id);
@@ -1669,6 +2381,76 @@
 
     document.getElementById('refresh-votes-btn').addEventListener('click', fetchLiveVotes);
 
+    /* ---- INTERACTIVE MOCK UI STUDIO ---- */
+    let hudNightMode = true;
+
+    function renderHudTabs() {
+      const wrap = document.getElementById('ui-theme-tabs');
+      wrap.innerHTML = THEMES.map(t => `
+        <button class="ui-tab${t.id === activeHudTheme ? ' active' : ''}" data-hud-tab="${t.id}" type="button">${t.short}</button>
+      `).join('');
+      wrap.querySelectorAll('[data-hud-tab]').forEach(btn => {
+        btn.addEventListener('click', () => setHudTheme(btn.dataset.hudTab));
+      });
+    }
+
+    function setHudTheme(id) {
+      const t = THEMES.find(x => x.id === id) || THEMES[0];
+      activeHudTheme = t.id;
+      const stage = document.getElementById('hud-stage');
+      stage.className = `hud-stage ${t.hud.cssClass} ${hudNightMode ? 'night-tint' : 'day-tint'}`;
+      document.getElementById('hud-bg').src = t.heroImg;
+      document.getElementById('hud-boss-name').textContent = t.hud.bossName;
+      document.getElementById('hud-boss-sub').textContent = t.hud.bossSub;
+      document.getElementById('hud-alert').textContent = t.hud.alert;
+      document.getElementById('hud-obj-title').textContent = t.hud.objTitle;
+      document.getElementById('hud-obj-line1').textContent = t.hud.obj1;
+      document.getElementById('hud-obj-line2').textContent = t.hud.obj2;
+      document.getElementById('hud-extra-label').textContent = t.hud.extraLabel;
+      document.getElementById('hud-extra-val').textContent = t.hud.extraVal;
+      document.getElementById('slot1-icon').textContent = t.hud.slot1Icon;
+      document.getElementById('slot1-lbl').textContent = t.hud.slot1Lbl;
+      document.getElementById('slot3-icon').textContent = t.hud.slot3Icon;
+      document.getElementById('slot3-lbl').textContent = t.hud.slot3Lbl;
+      document.getElementById('hud-voice').innerHTML = `<span style="color:#63e6be;">●</span> ${escapeHtml(t.hud.voice)}`;
+      document.getElementById('ui-style-note').innerHTML = t.hud.note;
+      renderHudTabs();
+    }
+
+    document.getElementById('toggle-boss').addEventListener('click', function () {
+      this.classList.toggle('on');
+      document.getElementById('hud-boss').classList.toggle('hidden', !this.classList.contains('on'));
+    });
+
+    document.getElementById('toggle-wheel').addEventListener('click', function () {
+      this.classList.toggle('on');
+      document.getElementById('hud-wheel').classList.toggle('hidden', !this.classList.contains('on'));
+    });
+
+    document.getElementById('toggle-alert').addEventListener('click', function () {
+      this.classList.toggle('on');
+      document.getElementById('hud-alert').classList.toggle('hidden', !this.classList.contains('on'));
+    });
+
+    document.getElementById('toggle-night').addEventListener('click', function () {
+      hudNightMode = !hudNightMode;
+      this.classList.toggle('on', hudNightMode);
+      this.textContent = hudNightMode ? 'Bloodmoon Night' : 'Day Market';
+      document.getElementById('hud-orb').textContent = hudNightMode ? '☾' : '☀';
+      document.getElementById('hud-phase-title').textContent = hudNightMode ? 'NIGHT 3 · BLOODMOON' : 'DAY 3 · TOWN MARKET';
+      document.getElementById('hud-phase-sub').textContent = hudNightMode ? '01:42 UNTIL DAWN' : '03:18 UNTIL DUSK BELL';
+      setHudTheme(activeHudTheme);
+    });
+
+    document.querySelectorAll('.wheel-slice').forEach(slice => {
+      slice.addEventListener('click', () => {
+        document.querySelectorAll('.wheel-slice').forEach(s => s.classList.remove('active-order'));
+        slice.classList.add('active-order');
+        document.getElementById('hud-obj-line2').textContent = `• Family Order: ${slice.dataset.order}`;
+        showToast(`Family assigned: ${slice.dataset.order}`);
+      });
+    });
+
     // Core board lightbox + swatches
     document.querySelectorAll('.board-card img').forEach(img => {
       img.addEventListener('click', () => openLightbox(img.src));
@@ -1682,7 +2464,7 @@
       });
     });
 
-    // Lightweight zero-dependency Markdown renderer for team docs
+    // Lightweight zero-dependency Markdown renderer
     function escapeHtml(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -1739,11 +2521,7 @@
           continue;
         }
 
-        if (/^---+$/.test(line.trim())) {
-          out.push('<hr />');
-          i++;
-          continue;
-        }
+        if (/^---+$/.test(line.trim())) { out.push('<hr />'); i++; continue; }
 
         if (line.startsWith('>')) {
           let bq = [];
@@ -1776,11 +2554,7 @@
           continue;
         }
 
-        if (line.trim() === '') {
-          i++;
-          continue;
-        }
-
+        if (line.trim() === '') { i++; continue; }
         out.push(`<p>${inlineFmt(line)}</p>`);
         i++;
       }
@@ -1815,6 +2589,7 @@
     });
 
     renderThemes();
+    setHudTheme('uraya');
     fetchLiveVotes();
     loadDoc('docs/GDD.md');
   </script>
