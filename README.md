@@ -9,7 +9,7 @@
 
 ## Shareable Team Pack
 
-* **[Live Hosted Pitch & Moodboard](https://eng1879.github.io/bloodmoon-homestead/)** (`index.html`) — Visual concept boards, Day/Dusk/Night/Bloodmoon color scripts, 4-boss progression cards, 2 GB disk budget, and live-rendered Markdown docs with one-click GitHub edit buttons.
+* **[Live Hosted Pitch, 5 Theme Variations & Team Vote](https://eng1879.github.io/bloodmoon-homestead/)** (`index.html`) — Compare 5 art directions (**Uraya Cavern**, **Slavic Folklore**, **Classic Movie Transylvania**, **Witcher Grit**, and **Valheim Baseline**), cast live votes synced with **[Issue #1](https://github.com/Eng1879/bloodmoon-homestead/issues/1)**, inspect palettes & 2 GB budget, and read/edit live docs.
 * **[Game Design Document (GDD)](docs/GDD.md)** — Core loop, 30-min pacing, controls, socketed homesteads, family economy, all 4 Apex Bosses, Werewolf kit, tactile deduction, and 1–8p AI scaling.
 * **[Art & Technical Direction (2 GB Budget)](docs/ART_AND_TECH_DIRECTION.md)** — Visual style, lighting script, shared trim-sheet strategy, AI-mesh decimation rules, and strict 1.03 GB target budget.
 * **[4-Week Production Roadmap](docs/PRODUCTION_ROADMAP.md)** — Role split, weekly playtest gates, and smart Week-3 scope-cut fallbacks.
