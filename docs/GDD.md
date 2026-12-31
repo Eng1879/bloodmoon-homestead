@@ -1,6 +1,6 @@
 # Bloodmoon Homestead — MDA-Revised Game Design Document (GDD)
 
-> **Elevator Pitch:** *Bloodmoon Homestead* is **Valheim** meets **Dead by Daylight** and **The Forest** inside a 30-minute *WC3 Werewolf Transylvania* thriller: **chop and drag logs 1-by-1 to fortify a homestead, marry and arm a family squad, hunt 3 cursed apex bosses to forge silver—and unmask the friend who becomes the monster after dark.**  
+> **Elevator Pitch:** *Bloodmoon Homestead* is **Valheim** meets **Dead by Daylight** and **The Forest** inside a 30-minute *WC3 Werewolf Transylvania* thriller: **chop and drag logs 1-by-1 to fortify a homestead, marry and arm a family squad, risk optional cursed boss hunts for game-changing relic loot—and unmask the friend who becomes the monster after dark.**  
 > **Scope:** 30-Day Game Jam (Small Team + AI Pipeline) · **Hard Build Cap: < 2.0 GB** · **1–8 Players (AI Homesteader & AI Werewolf fallback included)**
 
 ---
@@ -20,7 +20,8 @@ Following **Hunicke, LeBlanc & Zubek (2004)** (*[MDA: A Formal Approach to Game 
 
 | Cut / Simplified Element | Why MDA Cut It | What Replaced It (Sharper Dynamic) |
 |---|---|---|
-| **Cut: 4th Mandatory Boss Gate (*Ironjaw Warden*)** | In a 30-minute match, 4 mandatory bosses leave zero time for *The Forest* log-hauling, family rearing, and deduction. | **3 Tight Core Bosses** (*Briar Stag → Bog Matriarch → Bloodmoon Patriarch*) + **Ironjaw Quarry** as a high-risk Silver/Iron Handcart mining zone *(Warden kept strictly as Week-4 Stretch)*. |
+| **Cut: Mandatory Linear Boss Progression Gates** | Forcing every match down a rigid Boss 1 → 2 → 3 checklist kills sandbox agency and stalls players who prefer quarry mining & trade. | **Optional High-Reward Loot Bosses:** Standard Iron & Silver can be mined and forged directly from Deep Quarry; optional bosses drop massive **Relic Loot power-spikes** (2× Antler Pickaxes, Witchfire Lanterns, Wolfsbane Oil & Tracking Totems) and give the Werewolf instant **Apex Siphons**. |
+| **Cut: 4th Boss (*Ironjaw Warden*)** | Four bosses inside a 30-min match leaves zero room for *The Forest* log-hauling, family rearing, and deduction. | **3 Distinct Optional Bosses** (*Briar Stag, Bog Matriarch, Bloodmoon Patriarch*) + **Deep Quarry** as a pure Silver Handcart mining zone *(Warden kept strictly as Week-4 Stretch)*. |
 | **Cut: Infected Wolf Thralls on Death** | Stacking 3 death systems (Totems + Refugees + Thralls) breaks balance and muddies rules. | **One Clean 2-Stage Loop:** 1st/2nd downs go to a **45s Blood Totem** for ally rescues; 3rd down respawns at dawn as a **Stripped Refugee** seeking shelter with neighbors. |
 | **Cut: Decoy Hearth & Poison Tavern Stew** | Fiddly, low-visibility gimmicks that create confusion instead of readable drama. | **3 High-Drama Sabotage Tools:** (1) Blow up Forge/Altar Skill Checks, (2) Poison Kennel Watchdogs (visible body at dawn), (3) Fire Fake Red Distress Flares. |
 | **Cut: Hard Specialization Lockouts** | If the sole "Wall Builder" quits or dies, the whole match soft-locks. | **Soft Proficiency Bonuses:** Everyone can chop, build, and smelt basics; your Homestead Trade gives **2× yield + 1 signature tier-3 craft** (Feasts / True Silver / Traps & Flares). |
@@ -36,7 +37,13 @@ Following **Hunicke, LeBlanc & Zubek (2004)** (*[MDA: A Formal Approach to Game 
 | **Dusk Bell** | `0:45` | Cathedral bells echo across the valley. Drop unfinished hauls or sprint your log cart home; whistle (`C`) family indoors; light torches; bar gates. |
 | **Night Hunt** | `2:30` | Pitch-black fog (12–18m lantern cones). 24m Terror Heartbeat chases through built barricades & vaults; 45s Blood Totem rescues; greedy night-only herb/reliquary raids. |
 
-**Target Match Length:** **4–5 cycles (~28–35 minutes)** — Day 1 (Timber + Marriage + Briar Stag) → Day 2 (Stone/Iron + Armed Apprentice + Bog Matriarch) → Day 3 (Quarry Silver Handcarts + Family Gear-Up) → Night 3–4 (Bloodmoon Patriarch + True Silver Showdown).
+**Target Match Length:** **4–5 cycles (~28–35 minutes)** — true sandbox progression with **4 viable ways to power up** (bosses are 100% optional!):
+
+### Four Sandbox Paths to Power Up (No Forced Rail)
+1. **Build & Fortify (Basebuilder):** Drag logs 1-by-1 into Tier 1–3 stone/silver walls, 3-log drop barricades, vault loops & crossbow towers.
+2. **Raise an Army (Commander):** Marry Day 1, grow kids into armed apprentices, recruit/arm refugees or town guards at your **Armory Rack**, and command them with `G` / `C`.
+3. **Work Your Job & Make Gold (Economy / Gear Crafter):** Earn gold steadily from farming/brewing, lumber/masonry, or quarry mining—craft Iron/Silver weapons & armor directly or buy watchdogs, flares, traps & silver gear in Town Square.
+4. **Optional Boss Hunts (High-Risk Relic Gambler):** Never mandatory—risk an expedition against the Briar Stag, Bog Matriarch, or Bloodmoon Patriarch for explosive **relic loot** (2× Antler Pickaxes, Witchfire Lanterns, Wolfsbane Oil, Tracking Totems & silver hoards).
 
 ---
 
@@ -72,14 +79,16 @@ Instead of clicking a build menu to teleport walls into existence, building uses
 * **Dodge Roll / Vault (`Space`):** Invulnerability frames costing stamina; pressing `Space` near a homestead window or dropped barricade executes a clean **DbD vault**.
 * **Ranged Crossbow (`Q` / `RMB`):** Over-the-shoulder aim with projectile arc; fires Iron, Silver, or **Red Distress Flare** bolts.
 
-### The 3 Core Apex Bosses (Dual-Incentive Progression Gates)
+### The 3 Optional Apex Bosses (High-Risk Relic Loot & Power Spikes)
+**Bosses are 100% optional—never hard progression locks.** Settlers can mine Iron & Silver veins directly in the Deep Quarry and forge standard Silver blades without ever summoning a boss. Hunting a boss is a **high-risk, high-reward gamble** for game-changing relic loot, massive resource hauls, and huge tempo advantage—while giving the Werewolf a tempting 2-second **Apex Blood Siphon** for instant night mutations (otherwise the Werewolf evolves more slowly via night kills).
+
 All 3 share one clean **Boss State Machine** (*3-Hit Telegraph Rule*: audio wind-up → gold parry flash OR crimson dodge decal → Phase-2 enrage at 50% HP; HP dynamically scales for 1–8 players so fights last **2–3 punchy minutes**):
 
-| Tier | Boss & Lair | Summon Ritual | Signature Fight | Settler Unlock | Werewolf 2s Corpse Siphon |
+| Tier | Optional Boss & Lair | Summon Ritual | Signature Fight | Settler Relic Loot (Optional Power Spike) | Werewolf 2s Corpse Siphon |
 |---|---|---|---|---|---|
-| **Tier 1** | **The Briar Stag** *(Whispering Briars — West)* | Wheat + 3 Wolf Pelts at Forest Altar | Parryable antler charges, erupting root snares, 2–3 wolf adds at 50% HP. | **Antler Pickaxe & Mason Runes** → Quarry Iron Mining & Tier 2 Stone Walls. | **Apex Blood I:** Unlocks **Fence Leap & Wall-Climb**. |
-| **Tier 2** | **The Bog Matriarch** *(Black Marsh — South)* | Torch 3 cursed wicker effigies in the bog | Acid bile pools, creeping bog fog, raises shambling Drowned Corpses. | **Witchfire Lantern** (pierces night fog, reveals tracks, 1.5s Werewolf blind) + Crossbow Towers. | **Apex Blood II:** Unlocks **Blood Scent Heartbeats** through fog. |
-| **Tier 3** | **The Bloodmoon Patriarch** *(Ruined Cathedral — East)* | Ring Cathedral Bell at Dusk/Midnight with Quarry Silver Ingots | Colossal progenitor werewolf, multi-hit claw flurries, leap shockwaves, stamina-draining Blood-Howl. | **Wolfsbane Essence** → **True Silver Blades** (permanently lethal to player Werewolf!) + Tracking Totem. | **Apex Blood III:** Unlocks **Full Alpha Evolution** endgame showdown. |
+| **Tier 1** | **The Briar Stag** *(Whispering Briars — West)* | Wheat + 3 Wolf Pelts at Forest Altar | Parryable antler charges, erupting root snares, 2–3 wolf adds at 50% HP. | **Antler Pickaxes (2× Quarry Mining Speed)** + Reinforced Masonry Runes + pelts & heartwood cache. | **Apex Blood I:** Instant **Fence Leap & Wall-Climb**. |
+| **Tier 2** | **The Bog Matriarch** *(Black Marsh — South)* | Torch 3 cursed wicker effigies in the bog | Acid bile pools, creeping bog fog, raises shambling Drowned Corpses. | **Witchfire Lanterns** (pierces fog, reveals washed tracks, 1.5s Werewolf blind) + Crossbow Tower kits. | **Apex Blood II:** Instant **Blood Scent Heartbeats** through fog. |
+| **Tier 3** | **The Bloodmoon Patriarch** *(Ruined Cathedral — East)* | Ring Cathedral Bell at Dusk/Midnight with Quarry Silver | Colossal progenitor werewolf, multi-hit claw flurries, leap shockwaves, stamina-draining Blood-Howl. | **Wolfsbane Relic Oil** (staggers Werewolf on every hit), **Tracking Totem** compass ping & refined Silver Ingot hoard. | **Apex Blood III:** Instant **Full Alpha Bloodmoon** surge. |
 
 *(Optional Week-4 Stretch: **The Ironjaw Warden** inside North Quarry if Weeks 1–3 finish ahead of schedule.)*
 

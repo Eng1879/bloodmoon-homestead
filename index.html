@@ -81,10 +81,10 @@ if (['themes','mock-ui','storyboards','risk-reward','mda','gameplay-vote','color
   <p class="lead">Following Robin Hunicke, Marc LeBlanc &amp; Robert Zubek’s <a href="https://users.cs.northwestern.edu/~hunicke/MDA.pdf" target="_blank" rel="noopener">MDA framework</a>, we worked backwards from five target Aesthetics—<b>Tension, Fellowship, Challenge, Fantasy, Discovery</b>—and deleted mechanics that muddied the loop or broke pacing.</p>
   <div class="mda-grid">
     <article class="cut-card">
-      <span class="cut-tag">Cut · Boss bloat</span>
-      <h3>4th mandatory boss gate (Ironjaw Warden)</h3>
-      <p><b>Why it hurt Aesthetics:</b> Four mandatory bosses in 31 minutes leaves no time to drag logs, gear up family or read clues.</p>
-      <p><b>Kept instead:</b> Three sharp bosses (Stag → Matriarch → Patriarch). The Deep Quarry becomes a pure high-risk <b>Silver Handcart</b> zone.</p>
+      <span class="cut-tag">Revised · Sandbox agency</span>
+      <h3>Mandatory linear boss gates (plus 4th boss bloat)</h3>
+      <p><b>Why it hurt Aesthetics:</b> Locking iron and silver behind a forced 4-boss checklist kills player choice and leaves no time to drag logs or deduce.</p>
+      <p><b>Kept instead:</b> <b>3 optional loot bosses</b> (Stag, Matriarch, Patriarch). You can always mine quarry iron &amp; silver safely—or risk a boss hunt for game-changing relic loot.</p>
     </article>
     <article class="cut-card">
       <span class="cut-tag">Cut · Overlapping death rules</span>
@@ -121,10 +121,10 @@ if (['themes','mock-ui','storyboards','risk-reward','mda','gameplay-vote','color
     <div class="day"><b>Day</b><span>4:30</span></div><div class="dusk"><b>Dusk</b><span>0:45</span></div><div class="night"><b>Night</b><span>2:30</span></div>
   </div>
   <ol class="days">
-    <li><b>Day 1, timber</b>Claim a plot, raise a wall and marry a villager.</li>
-    <li><b>Day 2, iron</b>Kill the Briar Stag. Your child starts doing chores.</li>
-    <li><b>Day 3, silver</b>Your child is old enough to fight. Forge silver and test your neighbours.</li>
-    <li><b>Day 4, Bloodmoon</b>Accuse someone. Then fight whatever they turn into.</li>
+    <li><b>Day 1, timber</b>Claim a plot, drag 6 logs into your wall and marry a villager.</li>
+    <li><b>Day 2, iron &amp; risk</b>Mine quarry iron safely—or gamble on an optional boss for relic loot. Your child starts doing chores.</li>
+    <li><b>Day 3, silver</b>Your child gears up to fight. Forge silver, run handcarts and test your neighbours.</li>
+    <li><b>Day 4, Bloodmoon</b>Accuse someone at the stake. Then fight whatever they turn into.</li>
   </ol>
   <div class="sides">
     <div>
@@ -134,8 +134,8 @@ if (['themes','mock-ui','storyboards','risk-reward','mda','gameplay-vote','color
     </div>
     <div class="wolf">
       <h3>The werewolf wins if</h3>
-      <p>Every settler is dead, or it drinks enough boss blood to become the Alpha and shatters the town bell.</p>
-      <p>It needs those bosses summoned too, so it has to help, and it has to be near the body.</p>
+      <p>Every settler is dead, or it feeds enough from night hunts and optional boss siphons to reach Alpha and shatter the town bell.</p>
+      <p>Optional boss hunts are huge power spikes for both sides—so tempting settlers to summon one is always a gamble.</p>
     </div>
   </div>
 </section>
@@ -160,15 +160,21 @@ if (['themes','mock-ui','storyboards','risk-reward','mda','gameplay-vote','color
 </section>
 
 <section class="band" id="economy">
-  <h2>Soft trade proficiencies (no hard lockouts)</h2>
-  <p class="lead">Everyone can chop logs, build walls and smelt basic iron. Choosing one trade on day one gives <b>2× output</b> and one signature Tier-3 craft—driving market trade without ever soft-locking the village.</p>
+  <h2>Four ways to power up — bosses are never mandatory</h2>
+  <p class="lead">True <i>WC3 Transylvania</i> sandbox freedom: win by fortifying your base, raising an armed family army, making gold from your job to craft or buy gear—or gambling on optional bosses for relic loot.</p>
+  <ol class="days" style="margin-top:0">
+    <li><b>1 · Fortify your base</b>Drag logs 1-by-1 into stone/silver walls, 3-log drop barricades and crossbow watchtowers.</li>
+    <li><b>2 · Raise an army</b>Marry, raise kids into armed troops, gear them at your Armory Rack, and march them with one key.</li>
+    <li><b>3 · Work jobs &amp; gear up</b>Earn gold from brewing, timber, masonry or quarry ore—craft Iron &amp; Silver gear or buy dogs, traps &amp; blades at market.</li>
+    <li><b>4 · Optional boss loot</b>Never required: gamble on a boss hunt only when you want explosive relic drops like Witchfire Lanterns or 2× Pickaxes.</li>
+  </ol>
   <div class="tabs" id="trades" role="group" aria-label="Production chain"></div>
   <div id="supply" aria-live="polite"></div>
 </section>
 
 <section class="band dark" id="bosses">
-  <h2>Three core bosses, and both sides want them dead</h2>
-  <p class="lead">Trimmed via MDA from four to three so every day has room for 1-by-1 log hauling, family gearing and deduction. Settlers unlock the next tier; the werewolf gets two seconds alone with the corpse.</p>
+  <h2>Three optional bosses — high-risk relic loot</h2>
+  <p class="lead">Never mandatory gates: you can mine quarry iron and silver without fighting a single boss. Hunt them when you want game-changing relic loot—knowing the werewolf gets two seconds with the corpse if nobody watches.</p>
   <div class="bosses three" id="bosslist"></div>
 </section>
 

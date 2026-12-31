@@ -44,11 +44,11 @@ const SETTLER = [
       { b: 'Three sheaves of wheat', s: 'You go into tomorrow’s fight hungry.', do: () => { S.hp -= 20; return wed('Supper was thin. You start tomorrow at 80 health.'); } },
       { b: 'Your wolf pelt', s: 'The Stag’s altar wants pelts, so the Stag will be stronger.', do: () => { S.extra = 1; return wed('The Stag will take one more parry.'); } } ] },
 
-  { rail: 'Hunt', img: 'stag', x: 62, phase: 'Day 2', p: 40, goal: 'Parry its charge', slot: 1, boss: 'The Briar Stag',
-    title: 'Fight the Briar Stag', does: 'Bosses use clear wind-ups. Parry when the needle crosses the gold.',
-    why: 'You need its antlers to mine iron, so nobody can win by hiding at home.',
+  { rail: 'Hunt', img: 'stag', x: 62, phase: 'Day 2', p: 40, goal: 'Parry its charge (Optional Boss)', slot: 1, boss: 'The Briar Stag',
+    title: 'Risk an optional boss: the Briar Stag', does: 'Bosses are optional—you can mine quarry iron slowly without them, or parry the Stag for 2× Antler Pickaxes and a loot cache.',
+    why: 'Optional relic bosses create real risk-reward choices instead of a forced PvE checklist.',
     ring: { key: 'RMB', label: 'Parry', hits: () => 3 + S.extra, tip: 'Press when the needle is on gold. Space works too.', miss: () => hurt(12) },
-    done: m => good(m ? `The Stag falls. It caught you ${m === 1 ? 'once' : m + ' times'} on the way.` : 'Three clean parries. The Stag never touched you.'.replace('Three', S.extra ? 'Four' : 'Three')) },
+    done: m => good(m ? `The Stag falls—2× Antler Pickaxes & heartwood loot! It caught you ${m === 1 ? 'once' : m + ' times'}.` : `${S.extra ? 'Four' : 'Three'} clean parries. You claim 2× Antler Pickaxes without a scratch.`) },
 
   { rail: 'Watch', img: 'siphon', x: 40, phase: 'Day 2', p: 50, goal: 'The Stag is dead', title: 'Someone stays by the body',
     does: 'Loot, or watch who lingers. The werewolf needs two seconds with the corpse.',
@@ -140,7 +140,7 @@ const WOLF = [
       { b: 'Wreck the batch', s: 'No silver today, and everyone wonders why.', do: () => { sus(32); S.weak = true; S.log.push('Ruined a whole batch of silver'); return bad('The anvil cracks. There’ll be little silver at the end, but Dragan won’t forget who was swinging.'); } } ] },
 
   { rail: 'Feed', img: 'siphon', x: 50, phase: 'Day 2', p: 50, goal: 'Drink from the Stag', slot: 3, title: 'Two seconds with the body',
-    does: 'Hold to drink. Let go when he turns to look.', why: 'You only grow stronger from bosses, so you have to risk being seen.',
+    does: 'Hold to drink. Let go when he turns to look.', why: 'You can evolve slowly through night kills—or risk being seen on an optional boss corpse for an instant mutation spike.',
     hold: { key: 'X', label: 'Hold to drink', secs: 2, gaze: true, tip: 'Drinking while he watches raises suspicion.' },
     done: () => { S.alpha = 1; S.log.push('Drank the Stag’s blood'); return good('The blood takes hold. You can leap any fence in the valley now.'); } },
 
@@ -436,12 +436,12 @@ function drawMap(sel) {
   $('#zone').innerHTML = `<h3>${z.n}</h3><p class="risk">${z.r}</p><h4>Why you go</h4><p>${z.d}</p><h4>${sel ? 'Why you go at night' : 'The catch'}</h4><p>${z.g}</p>`;
 }
 
-/* ---------- bosses (MDA-trimmed to 3 core bosses) ---------- */
+/* ---------- bosses (3 optional high-reward loot bosses) ---------- */
 $('#bosslist').innerHTML = [
-  ['stag', 'The Briar Stag (Tier 1)', 'Parryable antler charges, root snares, and wolf pack adds at 50% HP.', 'Antler pickaxe → Quarry Iron & Stone walls', 'Apex Blood I: Leap & wall-climb fences'],
-  ['hag', 'The Bog Matriarch (Tier 2)', 'Acid bile pools, creeping bog fog, and shambling drowned dead.', 'Witchfire lantern (1.5s blind + tracks) & towers', 'Apex Blood II: Hear heartbeats through fog'],
-  ['patriarch', 'The Bloodmoon Patriarch (Tier 3)', 'Colossal alpha flurries, leap shockwaves, and stamina-draining Blood-Howl.', 'Wolfsbane → True Silver lethal blades', 'Apex Blood III: Full Alpha Bloodmoon form']
-].map(b => `<article><img src="assets/play/boss-${b[0]}.jpg" alt="${b[1]}"><h3>${b[1]}</h3><p>${b[2]}</p><p><b>Settlers get:</b> ${b[3]}</p><p class="w"><b>Werewolf gets:</b> ${b[4]}</p></article>`).join('');
+  ['stag', 'The Briar Stag (Optional · Woods)', 'Parryable antler charges, root snares, and wolf pack adds at 50% HP.', '2× Antler Pickaxes, Masonry Runes & heartwood/pelt hoard', 'Instant Apex Siphon I: Leap & wall-climb fences'],
+  ['hag', 'The Bog Matriarch (Optional · Marsh)', 'Acid bile pools, creeping bog fog, and shambling drowned dead.', 'Witchfire Lanterns (1.5s blind + track vision) & tower kits', 'Instant Apex Siphon II: Hear heartbeats through fog'],
+  ['patriarch', 'The Bloodmoon Patriarch (Optional · Cathedral)', 'Colossal alpha flurries, leap shockwaves, and stamina-draining Blood-Howl.', 'Wolfsbane Relic Oil, Tracking Totem & refined Silver hoard', 'Instant Apex Siphon III: Full Alpha Bloodmoon surge']
+].map(b => `<article><img src="assets/play/boss-${b[0]}.jpg" alt="${b[1]}"><h3>${b[1]}</h3><p>${b[2]}</p><p><b>Optional loot:</b> ${b[3]}</p><p class="w"><b>Werewolf siphon:</b> ${b[4]}</p></article>`).join('');
 
 /* ---------- 6 fleshed-out core systems (MDA-backed) ---------- */
 const SYSTEMS = [
@@ -455,23 +455,23 @@ const SYSTEMS = [
       ['Family Haulers', 'Tap G on felled logs and your Spouse & Kid shoulder 1 log each behind you.']
     ],
     'Hands-full log hauling & creaking carts', 'Vulnerability outside walls + organic family hauling', 'Tension + Fantasy + Fellowship'],
-  ['2 · Family Troops & Commands',
-    'Marry day 1, arm your kin by day 3, command with one key.',
+  ['2 · Jobs, Gear & Raising an Army',
+    'Power up via gold jobs, forged gear, fortified walls or armed family troops.',
     [
-      ['Courtship (Day 1)', 'Complete one Town Square favor (20g, 3 wheat or 1 wolf pelt) → Spouse moves in (+50% craft speed) and unlocks the Family Armory Rack.'],
-      ['Kids → Troops (Day 2–3)', 'Day 2 Child handles crops/logs and hides at dusk; Day 3 Apprentice equips forged weapons & armor.'],
-      ['Armory Rack', 'Drop spare Iron/Silver halberds, crossbows & mail onto Spouse/Apprentice so they survive Werewolf swipes and escort your ore cart.'],
+      ['Jobs & Gold Economy', 'Make steady gold from your trade (Brewery, Timber & Masonry, or Mine & Forge)—buy Watchdogs, flares, traps, or Iron/Silver weapons straight from Town Market without ever fighting a boss.'],
+      ['Courtship (Day 1)', 'Complete one Town Square favor (20g, 3 wheat or 1 wolf pelt) → Spouse moves in (+50% craft/income speed) and unlocks the Family Armory Rack.'],
+      ['Kids → Armed Army (Day 2–3)', 'Grow kids into armed apprentices, recruit refugees/guards with gold, and equip them with forged Iron/Silver halberds, crossbows & mail at your Armory Rack.'],
       ['3-Input Squad UX', 'Tap G (Smart Context Ping: Gate / Tower / Logs / Boss) · Hold G (Mount & Blade ground banner) · C (Whistle follow / Dusk shelter). Zero RTS menus.']
     ],
-    'Armory gear slots + 1-button context ping & whistle', 'Homestead economy doubles as your boss/cart escort squad', 'Fantasy + Fellowship'],
-  ['3 · Action Combat & 3 Bosses',
-    'Valheim-weighty parries, 3-hit telegraphs, dual-faction loot.',
+    'Gold-earning jobs + Armory troop gear + 1-button squad ping', 'Multiple viable power-up paths (fortress, army, merchant, boss hunter)', 'Expression + Fantasy + Fellowship'],
+  ['3 · Combat & Optional Loot Bosses',
+    'Never mandatory gates—risk a boss hunt for relic power spikes.',
     [
       ['Weighty Controls', 'Light/heavy stamina swings (50ms hitstop), 0.25s timed parry → 1.5s stagger (2× damage), i-frame dodge roll/vault, arched crossbow bolts.'],
-      ['3 Core Bosses (2–3 min)', 'Briar Stag (Iron/Stone) → Bog Matriarch (Witchfire/Towers) → Bloodmoon Patriarch (True Silver). HP scales smoothly for 1–8 players.'],
-      ['Post-Boss Siphon', 'The Werewolf needs a 2-second channel on a slain boss corpse to evolve—turning boss loot grabs into high-paranoia mind-games.']
+      ['Optional Relic Bosses', 'Standard Iron & Silver can be mined and forged directly from Deep Quarry. Hunting Briar Stag, Bog Matriarch or Patriarch is an optional gamble for 2× Antler Pickaxes, Witchfire Lanterns, Wolfsbane Oil & Tracking Totems!'],
+      ['Post-Boss Siphon Gamble', 'The Werewolf can evolve slowly via night kills—or risk a 2-second siphon on a slain boss corpse for an instant power spike.']
     ],
-    '3-hit telegraphed bosses + 2s corpse siphon channel', 'Both sides push summons forward, then watch each other loot', 'Challenge + Tension'],
+    'Optional 3-hit relic bosses + 2s corpse siphon gamble', 'Sandbox strategy: safe quarry grind vs. explosive boss loot rush', 'Challenge + Agency + Tension'],
   ['4 · Night Chase & Totem Saves',
     'Dead by Daylight readability turns your farm into a chase arena.',
     [
