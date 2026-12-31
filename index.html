@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloodmoon Homestead</title>
-<meta name="description" content="Build a farm, raise a family, and find out which neighbour is the werewolf. A playable mockup of one match.">
+<meta name="description" content="Four settlers. Two hidden werewolves. Build by day and survive the night.">
 <meta property="og:title" content="Bloodmoon Homestead">
-<meta property="og:description" content="Build a farm, raise a family, and find out which neighbour is the werewolf. Play the mockup.">
+<meta property="og:description" content="Four settlers. Two hidden werewolves. Build by day and survive the night.">
 <meta property="og:image" content="https://eng1879.github.io/bloodmoon-homestead/assets/ink/valley.jpg">
 <link rel="icon" href="assets/icon.svg">
 <script>
@@ -17,13 +17,14 @@ if (['themes','mock-ui','storyboards','risk-reward','mda','gameplay-vote','color
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:wght@700;800&family=Ruslan+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="skirmish.css">
 </head>
 <body>
 
 <header class="top">
   <a class="brand" href="#play">Bloodmoon Homestead</a>
   <nav aria-label="Sections">
-    <a href="#camera">Camera</a><a href="#systems">Core systems</a><a href="#mda">MDA cuts</a><a href="#match">The match</a><a href="#hud">Field guide</a><a href="#valley">Map &amp; economy</a><a href="#bosses">Bosses</a><a href="#plan">30-day plan</a>
+    <a href="#systems">Survival</a><a href="#hunting">PvP</a><a href="#valley">Map</a><a href="#economy">Buildings</a><a href="#moodboard">Art</a><a href="team.html#storyboards">Scenes</a>
   </nav>
 </header>
 
@@ -42,9 +43,85 @@ if (['themes','mock-ui','storyboards','risk-reward','mda','gameplay-vote','color
 </section>
 <div class="stitch" role="presentation"></div>
 
+<section class="band" id="match">
+  <h2>By day, everyone builds. At dusk, two of you turn.</h2>
+  <p class="lead">Six players share one valley: four settlers and two hidden wolves. Fortify your plot, raise a household, trade for silver, and watch who slips away before dark.</p>
+  <p>Settlers win by uncovering and cutting down both wolves with silver. Wolves win when no settler survives the night.</p>
+</section>
+
+<section class="band dark" id="systems">
+  <h2>Core systems</h2>
+  <div id="survival-reel">
+    <div class="tabs" id="reel-chapters" role="group" aria-label="Survival scenes"></div>
+    <div class="reel-layout">
+      <div>
+        <figure>
+          <img id="reel-art" src="assets/loop/0.jpg" width="820" height="458" alt="A glowing gate blueprint marks the gap in a timber wall">
+          <figcaption><small id="reel-count"></small><strong id="reel-title"></strong></figcaption>
+        </figure>
+        <div class="reel-controls">
+          <button id="reel-prev" aria-label="Previous frame">←</button>
+          <button id="reel-play">Play</button>
+          <button id="reel-next" aria-label="Next frame">→</button>
+          <input type="range" min="0" max="15" value="0" id="reel-scrub" aria-label="Select a frame">
+          <a href="assets/loop/homestead.gif" download>Save GIF</a>
+        </div>
+      </div>
+      <div class="reel-copy"><h3 id="reel-heading"></h3><p id="reel-text"></p>
+        <button id="try-work">Try building ↓</button>
+      </div>
+    </div>
+  </div>
+  <section id="hunting" aria-labelledby="hunt-title">
+    <h3 id="hunt-title">Four settlers. Two hidden wolves.</h3>
+    <div id="field"></div>
+    <div id="hunt-card" aria-live="polite"></div>
+    <details><summary>Controls &amp; siege rules</summary>
+      <p>You control blue; five simulated players fill the remaining slots. Click a rival to pursue, or move with WASD. Press Q for your role skill, Space to dash, and R to repair or ram the gate.</p>
+      <p>Hold the gate for 30 seconds, or break through as a wolf. Collect logs at either cache to repair the gate; wolves can burn the logs instead. Smoke marks a burned cache, and coloured dots show who was nearby.</p>
+      <p>Three players crowding the gate for three seconds raise ram damage from 30 to 45. Interrupt a ram with two strikes, a shove, or a lantern flash.</p>
+    </details>
+  </section>
+  <h3>Day planner</h3>
+  <section id="workday" aria-label="Survival systems proposal">
+    <div class="day-head"><strong>Day two · Prototype</strong><output id="stores"></output><button data-do="reset">Reset day</button></div>
+    <div id="work-tabs" class="tabs" role="group" aria-label="Daytime activities"></div>
+    <div id="workbench"></div>
+    <div class="day-foot"><p role="status" id="day-news"></p><button data-do="bell">Ring dusk bell</button></div>
+  </section>
+</section>
+
+<section class="band dark" id="hud">
+  <h2>In-game HUD</h2>
+  <p class="lead">Health, active skills, and household status stay tucked along the bottom edge. Boss bars and warnings appear only when danger arrives.</p>
+  <div class="tabs" id="hudtabs" role="group" aria-label="HUD moment"></div>
+  <div class="hud-preview">
+    <div class="stage demo" id="demo"><img class="bg" id="demobg" src="assets/ink/camera-slavic.jpg" alt=""><div class="shade"></div><div class="beat"></div><div id="demohud"></div></div>
+  </div>
+</section>
+
+<section class="band" id="valley">
+  <h2>Choose a plot</h2>
+  <p class="lead">Eight clearings ring the market. Select a number to compare routes and pay, a paw to scout an optional hunt, or the coin and axe to find work.</p>
+  <div class="valley"></div>
+</section>
+
+<section class="band" id="economy">
+  <h2>Trades and buildings</h2>
+  <p class="lead">Grow stronger without ever touching a boss: fortify your walls, raise and arm a household, or earn gold at your trade to forge silver and hire guards.</p>
+  <div class="tabs" id="trades" role="group" aria-label="Production chain"></div>
+  <div id="supply" aria-live="polite"></div>
+</section>
+
+<section class="band dark" id="bosses">
+  <h2>Optional hunts</h2>
+  <p class="lead">Never mandatory. Mine quarry iron and silver safely, or risk a hunt for rare tools, knowing a wolf only needs two quiet seconds with the body.</p>
+  <div class="bosses three" id="bosslist"></div>
+</section>
+
 <section class="band dark" id="camera">
-  <h2>Through the valley</h2>
-  <p class="lead">Compare five art directions from the same raised third-person camera. The character stays in the lower centre so you can see the path and the buildings ahead.</p>
+  <h2>Game camera</h2>
+  <p class="lead">Compare five art directions from the same raised third-person camera.</p>
   <div class="tabs" id="views" role="group" aria-label="Game camera theme"></div>
   <div class="stage vista">
     <img class="bg" id="vista" src="assets/ink/camera-slavic.jpg" alt="Snowy homestead lane">
@@ -55,7 +132,7 @@ if (['themes','mock-ui','storyboards','risk-reward','mda','gameplay-vote','color
 
 <section class="band" id="moodboard">
   <h2>Moodboard</h2>
-  <p class="lead">Explore the valley from daylight to Bloodmoon. Select a board to inspect the artwork.</p>
+  <p class="lead">Select a board to inspect day-to-night lighting, plot upgrades, creatures, and combat framing.</p>
   <div class="boards">
     <a href="assets/moodboard/01-day-night-atmosphere.jpg">Day and night</a>
     <a href="assets/moodboard/02-homestead-and-materials.jpg">Homestead upgrades</a>
@@ -69,132 +146,15 @@ if (['themes','mock-ui','storyboards','risk-reward','mda','gameplay-vote','color
   <a href="team.html#themes">Compare all five art directions and vote →</a>
 </section>
 
-<section class="band dark" id="systems">
-  <h2>Six core systems, fleshed out</h2>
-  <p class="lead">Every system is tuned to create tension, fellowship and readable decisions inside one 31-minute match—starting with physical, log-by-log building inspired by <i>The Forest</i>.</p>
-  <div class="tabs" id="systabs" role="group" aria-label="Core game system"></div>
-  <div id="sysdetail" class="sysdetail" aria-live="polite"></div>
-</section>
-
-<section class="band" id="mda">
-  <h2>MDA revision: what we cut, and why</h2>
-  <p class="lead">Following Robin Hunicke, Marc LeBlanc &amp; Robert Zubek’s <a href="https://users.cs.northwestern.edu/~hunicke/MDA.pdf" target="_blank" rel="noopener">MDA framework</a>, we worked backwards from five target Aesthetics—<b>Tension, Fellowship, Challenge, Fantasy, Discovery</b>—and deleted mechanics that muddied the loop or broke pacing.</p>
-  <div class="mda-grid">
-    <article class="cut-card">
-      <span class="cut-tag">Revised · Sandbox agency</span>
-      <h3>Mandatory linear boss gates (plus 4th boss bloat)</h3>
-      <p><b>Why it hurt Aesthetics:</b> Locking iron and silver behind a forced 4-boss checklist kills player choice and leaves no time to drag logs or deduce.</p>
-      <p><b>Kept instead:</b> <b>3 optional loot bosses</b> (Stag, Matriarch, Patriarch). You can always mine quarry iron &amp; silver safely—or risk a boss hunt for game-changing relic loot.</p>
-    </article>
-    <article class="cut-card">
-      <span class="cut-tag">Cut · Overlapping death rules</span>
-      <h3>Infected Pack Thralls</h3>
-      <p><b>Why it hurt Aesthetics:</b> Mixing Blood Totems, Refugees and Wolf Thralls splits player intuition and wrecks late-game balance.</p>
-      <p><b>Kept instead:</b> One clean negative-feedback loop: downs 1–2 hang on a <b>45s Blood Totem</b> for ally rescues; final death returns at dawn as a stripped <b>Refugee</b>.</p>
-    </article>
-    <article class="cut-card">
-      <span class="cut-tag">Cut · Low-visibility gimmicks</span>
-      <h3>Decoy Hearth &amp; Poison Tavern Stew</h3>
-      <p><b>Why it hurt Aesthetics:</b> Passive debuffs and fake chimney tricks add code without creating visible drama at the table.</p>
-      <p><b>Kept instead:</b> Three loud, readable traitor plays: <b>Forge Skill-Check Bomb</b>, <b>Poison Watchdog</b> (body found at dawn) and <b>Fake Red Flare</b>.</p>
-    </article>
-    <article class="cut-card">
-      <span class="cut-tag">Revised · Soft-lock risk</span>
-      <h3>Hard trade lockouts</h3>
-      <p><b>Why it hurt Aesthetics:</b> If the only player who can build walls or smelt silver dies, the match stalls.</p>
-      <p><b>Kept instead:</b> Everyone can chop logs, build walls and smelt basics. Your chosen trade grants <b>2× speed</b> and one signature Tier-3 craft.</p>
-    </article>
-    <article class="cut-card">
-      <span class="cut-tag">Cut · Pacing &amp; UI clutter</span>
-      <h3>60-minute marathon mode &amp; corner HUD boxes</h3>
-      <p><b>Why it hurt Aesthetics:</b> Hour-long matches drag early deaths, and permanent quest logs kill pitch-black horror.</p>
-      <p><b>Kept instead:</b> Tight ~31-minute arc, <i>V Rising</i> minimal HUD (hide anything not needed right now), and 1-button troop context pings.</p>
-    </article>
-  </div>
-  <p style="margin-top:22px"><a href="team.html#gameplay-vote">Vote on remaining gameplay forks on the team board →</a></p>
-</section>
-
-<section class="band" id="match">
-  <h2>One match is four days and four nights</h2>
-  <p class="lead">Each cycle lasts 7 minutes 45 seconds, so a full game takes about 31 minutes. Everyone does the same jobs by day. After dark, one of them stops pretending.</p>
-  <div class="cycle" role="img" aria-label="One cycle: day 4 minutes 30, dusk 45 seconds, night 2 minutes 30">
-    <div class="day"><b>Day</b><span>4:30</span></div><div class="dusk"><b>Dusk</b><span>0:45</span></div><div class="night"><b>Night</b><span>2:30</span></div>
-  </div>
-  <ol class="days">
-    <li><b>Day 1, timber</b>Claim a plot, drag 6 logs into your wall and marry a villager.</li>
-    <li><b>Day 2, iron &amp; risk</b>Mine quarry iron safely—or gamble on an optional boss for relic loot. Your child starts doing chores.</li>
-    <li><b>Day 3, silver</b>Your child gears up to fight. Forge silver, run handcarts and test your neighbours.</li>
-    <li><b>Day 4, Bloodmoon</b>Accuse someone at the stake. Then fight whatever they turn into.</li>
-  </ol>
-  <div class="sides">
-    <div>
-      <h3>Settlers win if</h3>
-      <p>They kill the werewolf with True Silver, or chain the right neighbour to the stake in the town square.</p>
-      <p>They learn who it is from evidence in the world: tracks in snow, dogs, silver that burns, and who was missing at dusk.</p>
-    </div>
-    <div class="wolf">
-      <h3>The werewolf wins if</h3>
-      <p>Every settler is dead, or it feeds enough from night hunts and optional boss siphons to reach Alpha and shatter the town bell.</p>
-      <p>Optional boss hunts are huge power spikes for both sides—so tempting settlers to summon one is always a gamble.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band dark" id="hud">
-  <h2>Reading the signs</h2>
-  <p class="lead">Study the same valley through different eyes. Choose a moment to inspect the in-game display.</p>
-  <div class="tabs" id="hudtabs" role="group" aria-label="HUD moment"></div>
-  <div class="hudwrap">
-    <div class="stage demo" id="demo"><img class="bg" id="demobg" src="assets/ink/camera-slavic.jpg" alt=""><div class="shade"></div><div class="beat"></div><div id="demohud"></div></div>
-    <dl id="hudnotes"></dl>
-  </div>
-</section>
-
-<section class="band" id="valley">
-  <h2>The valley and its trade routes</h2>
-  <p class="lead">Eight homesteads ring the market. Choose a landmark to see what you can bring home and what changes after dark.</p>
-  <div class="valley">
-    <div><div class="map" id="map"></div><div id="landmarks" role="group" aria-label="Valley landmarks"></div></div>
-    <div class="zone" id="zone" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="band" id="economy">
-  <h2>Four ways to power up — bosses are never mandatory</h2>
-  <p class="lead">True <i>WC3 Transylvania</i> sandbox freedom: win by fortifying your base, raising an armed family army, making gold from your job to craft or buy gear—or gambling on optional bosses for relic loot.</p>
-  <ol class="days" style="margin-top:0">
-    <li><b>1 · Fortify your base</b>Drag logs 1-by-1 into stone/silver walls, 3-log drop barricades and crossbow watchtowers.</li>
-    <li><b>2 · Raise an army</b>Marry, raise kids into armed troops, gear them at your Armory Rack, and march them with one key.</li>
-    <li><b>3 · Work jobs &amp; gear up</b>Earn gold from brewing, timber, masonry or quarry ore—craft Iron &amp; Silver gear or buy dogs, traps &amp; blades at market.</li>
-    <li><b>4 · Optional boss loot</b>Never required: gamble on a boss hunt only when you want explosive relic drops like Witchfire Lanterns or 2× Pickaxes.</li>
-  </ol>
-  <div class="tabs" id="trades" role="group" aria-label="Production chain"></div>
-  <div id="supply" aria-live="polite"></div>
-</section>
-
-<section class="band dark" id="bosses">
-  <h2>Three optional bosses — high-risk relic loot</h2>
-  <p class="lead">Never mandatory gates: you can mine quarry iron and silver without fighting a single boss. Hunt them when you want game-changing relic loot—knowing the werewolf gets two seconds with the corpse if nobody watches.</p>
-  <div class="bosses three" id="bosslist"></div>
-</section>
-
-<section class="band" id="plan">
-  <h2>Built to fit 30 days and 2 GB</h2>
-  <p class="lead">Felled logs use lightweight client-predicted physics snapping into fixed plot blueprints, all people share one skeleton, all three bosses share one brain, and light and fog do the work that large textures would.</p>
-  <ol class="days">
-    <li><b>Week 1, the hunt</b>Movement, 1-by-1 log hauling &amp; ghost blueprints, combat, multiplayer, day/night, and one werewolf in a grey test valley.</li>
-    <li><b>Week 2, the lie</b>Family-to-troops Armory, 1-button troop ping, wall tiers, tracks, dogs, silver handshake and skill checks.</li>
-    <li><b>Week 3, the bosses</b>Three fights on one shared state machine, plus AI neighbours so one person can play a full match.</li>
-    <li><b>Week 4, the polish</b>Impact, fog, sound, balance, optional Quarry Warden stretch. Build freeze on day 28.</li>
-  </ol>
-  <p>If week 3 runs late, optional voice chat is swapped for spatial emotes first, then the separate child model merges into apprentice.</p>
-</section>
 </main>
 
 <footer class="band dark foot">
-  <p>This is a design mockup. The painted scenes stand in for real-time gameplay, and nothing here is final.</p>
-  <p><a href="team.html">Team board: art votes, mechanics votes and references</a><a href="https://github.com/Eng1879/bloodmoon-homestead/blob/main/docs/GDD.md">Full design document</a></p>
+  <p><a href="team.html">Team board &amp; votes</a><a href="https://github.com/Eng1879/bloodmoon-homestead/blob/main/docs/GDD.md">Full design document</a></p>
 </footer>
+<script src="combat.js"></script>
 <script src="game.js"></script>
+<script src="workday.js"></script>
+<script src="skirmish.js"></script>
+<script src="survival.js"></script>
 </body>
 </html>
