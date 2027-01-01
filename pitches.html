@@ -428,7 +428,7 @@
       <div class="eyebrow">Exploratory Gameflow Deck · Among Us × Overcooked × Werewolf</div>
       <h1>Game Design <span>Pitches</span></h1>
       <p class="lead">
-        From <strong>“Bring Out Your Dead”</strong> plague-carriage chaos to <strong>WC3 Metastasis</strong> 3-way survival paranoia—compare <strong>six distinct gameflow pitches</strong> and mix-and-match social drivers below before locking in any system.
+        From <strong>“Bring Out Your Dead”</strong> plague-carriage chaos to <strong>“Oath &amp; Heresy”</strong> (Crusaders vs. hidden Demon Worshippers)—compare <strong>six distinct gameflow pitches</strong> and mix-and-match social drivers below before locking in any system.
       </p>
       <div class="status-note">● Open Exploration · Nothing Locked In · Gameflow &amp; GDD Kept Separate</div>
     </div>
@@ -440,7 +440,7 @@
     <section id="explorer">
       <div class="sec-head">
         <h2>01. Six Gameflow Pitches</h2>
-        <p>Start with <strong>Bring Out Your Dead</strong> or <strong>Plague Metastasis</strong>, or compare all six loops side-by-side.</p>
+        <p>Start with <strong>Bring Out Your Dead</strong> or <strong>Oath &amp; Heresy (Crusaders vs. Demons)</strong>, or compare all six loops side-by-side.</p>
       </div>
 
       <div class="pitch-tabs" id="pitch-tabs"></div>
@@ -495,11 +495,11 @@
               <td><strong>Fastest</strong> (1 cart + road)</td>
             </tr>
             <tr style="background:rgba(124,226,209,0.08);">
-              <td><strong>E · Plague Metastasis</strong></td>
-              <td>3-Way Roles + Blood Labs + Carriage Outposts</td>
-              <td>Apothecary Blood Scans, gear-trust dilemmas, blackouts &amp; Wildcard Inquisitor turns</td>
-              <td>High *(Dark Dread)*</td>
-              <td><strong>Outpost &amp; Gear Craft</strong></td>
+              <td><strong>E · Oath &amp; Heresy (Crusaders vs. Demons)</strong></td>
+              <td>Crusaders vs. Demon Worshippers vs. Wildcard Inquisitor</td>
+              <td>Consecrated Blood Chalice trials, gear-trust dilemmas, brazier blackouts &amp; Demonic Metamorphosis</td>
+              <td>High (Dark Dread)</td>
+              <td><strong>Fortress &amp; Relic Craft</strong></td>
               <td><strong>Fast</strong> (Shared sector)</td>
             </tr>
             <tr>
@@ -578,32 +578,32 @@
       },
       {
         id: 'metastasis',
-        code: 'Pitch E · WC3 Metastasis Adaptation',
-        name: 'Plague Metastasis',
-        tagline: '3-way hidden roles, Apothecary blood labs & dark survival craft.',
-        refs: ['WC3 Metastasis', 'The Thing', 'Barotrauma', 'Dark Survival Craft (5× Steam)'],
-        hook: 'Reimagine WC3 Metastasis as a mechanic-heavy, dark medieval plague sandbox: Humans vs. Evolving Werewolves vs. a Wildcard Plague Doctor/Inquisitor (the loyal-or-rogue Android!). Scavenge and craft gear across connected outposts, escort suspects to the Abbey Blood Lab, survive torch blackouts, and escape or purge the valley.',
+        code: 'Pitch E · Crusaders vs. Demon Worshippers',
+        name: 'Oath & Heresy',
+        tagline: 'WC3 Metastasis reimagined: Crusaders, hidden Demon Worshippers & a Wildcard Inquisitor.',
+        refs: ['WC3 Metastasis', 'Darkest Dungeon', 'The Thing', 'Dark Survival Craft (5× Steam)'],
+        hook: 'Crusaders hold a plague-cursed frontier sector, forging consecrated steel and escorting a shared War Carriage across foggy outposts—while hidden Demon Worshippers in Crusader plate douse sanctum braziers, carve blood sigils, and metamorphose into horned Arch-Fiends beneath the paranoid eye of a wildcard Penitent Inquisitor.',
         meters: [
-          ['Steam Hit Fit', 98, '#7ce2d1'],
-          ['Social Paranoia', 96, '#d94148'],
+          ['Steam Hit Fit', 99, '#7ce2d1'],
+          ['Social Paranoia', 97, '#d94148'],
           ['Systems Depth', 95, '#f2b463'],
-          ['PvP & Evolution', 92, '#8da2c0'],
-          ['30-Day Speed', 84, '#7ce2d1']
+          ['PvP & Demon Form', 94, '#8da2c0'],
+          ['30-Day Speed', 85, '#7ce2d1']
         ],
         steps: [
-          { cls: '', time: '2:30 · Craft & Arm', title: 'Gear-Trust Scavenging', text: 'Split across Hub, Abbey, Quarry & Hamlet via shared carriage to craft armor, forge silver weapons, and decide who you dare trust with a loaded crossbow.' },
-          { cls: 'social', time: '1:30 · Blood Lab', title: 'Apothecary Blood/DNA Scans', text: 'Escort suspects to the physical Abbey Lab terminal to test blood samples—while wolves cut brazier grids or lock gates to ambush pairs.' },
-          { cls: 'night', time: 'Night 2–3 · Mutate', title: 'Evolution & Wildcard Turn', text: 'Hidden wolves evolve into boss-tier monsters, while the 3rd-role Plague Doctor/Inquisitor chooses to stay loyal or go rogue in heavy Juggernaut armor!' },
-          { cls: 'social', time: 'Endgame · Escape', title: 'Purge or Armored Breakout', text: 'Hunt down every threat with crafted True Silver, OR fuel and fortify the Armored Carriage to smash out through the Plague Gate alive.' }
+          { cls: '', time: '2:30 · Forge & Arm', title: 'Crusader Gear-Trust Dilemma', text: 'Split across Keep, Plague Abbey, Quarry & Cathedral via War Carriage to smelt blessed steel and plate—deciding which “brother” you trust with the only Blessed Greatsword.' },
+          { cls: 'social', time: '1:30 · Holy Trial', title: 'Consecrated Blood Chalice', text: 'Escort suspects into the lockable Abbey to test blood in the boiling Holy Chalice (demon blood hisses black!)—while Worshippers douse braziers or jam portcullises.' },
+          { cls: 'night', time: 'Night 2–3 · Heresy', title: 'Demonic Metamorphosis', text: 'Hidden Worshippers siphon dark shrines or optional bosses to erupt into horned Arch-Fiends—while the Wildcard Penitent Inquisitor chooses loyalty or total purge in Juggernaut armor!' },
+          { cls: 'social', time: 'Endgame · Crusade', title: 'Purge or Reliquary Breakout', text: 'Cut down every Arch-Fiend with consecrated steel and silver, OR ignite the Sanctum Beacon and punch the Armored War Carriage through the cursed gate alive.' }
         ],
         socialDrivers: [
-          '<strong>3-Way Wildcard Paranoia:</strong> Like Metastasis’s loyal-or-rogue Android, the Plague Doctor/Inquisitor keeps everyone guessing even after one wolf is exposed.',
-          '<strong>Trust-With-Gear Dilemma:</strong> Handing your forged silver weapon or plague mask to the wrong teammate can wipe the crew.',
-          '<strong>Physical Lab Escorts:</strong> Clearing your name requires walking into a dark, lockable Abbey Lab with another player.'
+          '<strong>3-Way Heresy Paranoia:</strong> Like Metastasis’s loyal-or-rogue Android, the Penitent Inquisitor can purify the Abbey—or declare everyone tainted and go rogue in iron-caged Juggernaut plate.',
+          '<strong>Armory Trust Dilemma:</strong> Forging blessed weapons is a shared team effort; handing top gear to a disguised Demon Worshipper can wipe the garrison.',
+          '<strong>Lockable Abbey Blood Ordeals:</strong> Clearing your oath forces two armed knights into a dim, lockable chapel beside the boiling Blood Chalice.'
         ],
         tradeoffs: [
-          '<strong>Peak Steam Metric Alignment:</strong> Hits Survival Craft (5×), Sandbox (27.4%), Co-op (2.7×) & Horror (16.1%) as an endless “situation generator.”',
-          '<strong>Tradeoff:</strong> Darker and more methodical than pure Overcooked slapstick—pairs amazingly with Snowy Slavic or Witcher stylized dark realism.'
+          '<strong>10/10 Steam Capsule & Metric Fit:</strong> Crusaders + Demon Metamorphosis + Dark Survival Craft nails Survival (5×), Sandbox (27.4%), Co-op (2.7×) & Souls-like combat.',
+          '<strong>Tradeoff:</strong> Grittier, darker tone than slapstick Overcooked—pairs effortlessly with Snowy Slavic, Witcher Grit, or Classic Transylvania.'
         ]
       },
       {
@@ -738,8 +738,8 @@
       { id: 'buddy', src: 'Among Us × R.E.P.O.', name: '2-Player Heavy Carries & Cranks', desc: 'Fat Plague Barons, silver chests, and gate cranks require two people carrying opposite ends—forcing awkward buddy trips into fog.', on: true },
       { id: 'meeting', src: 'Among Us', name: '45s Crematorium / Bell Reunions', desc: 'Forced huddle between stops to compare who skipped the lime, who hit the pothole, or whose palm steamed on a silver coin.', on: true },
       { id: 'clumsy', src: 'Incompetence Cover', name: 'Incompetence as Traitor Cover', desc: 'Dropped plague boilers, early departure horns, and runaway carts happen to honest players too—giving hidden wolves hilarious excuses.', on: true },
-      { id: 'wildcard', src: 'WC3 Metastasis', name: '3rd Wildcard Role (Loyal/Rogue Inquisitor)', desc: 'Like Metastasis’s Android: starts with lab/purify tools and can stay loyal, get corrupted, or go rogue as an armored Juggernaut late-game.', on: true },
-      { id: 'bloodlab', src: 'WC3 Metastasis', name: 'Apothecary Blood / DNA Lab Terminal', desc: 'A physical scanning room in the Abbey—forcing players to travel together into a lockable room to test blood or corpses.', on: true },
+      { id: 'wildcard', src: 'Oath & Heresy', name: 'Wildcard Penitent Inquisitor (3rd Role)', desc: 'Like Metastasis’s Android: wields the Relic Censer to purify heresy—or gets corrupted / declares the whole garrison tainted and goes rogue in Juggernaut plate.', on: true },
+      { id: 'bloodlab', src: 'Oath & Heresy', name: 'Consecrated Blood Chalice Ordeal', desc: 'A boiling holy-water altar inside the lockable Plague Abbey—demon blood hisses pitch-black, forcing nerve-wracking 2-knight chapel escorts.', on: true },
       { id: 'crow', src: 'Party Rule', name: 'Ghost Crow / "Not Dead Yet!"', desc: 'Eliminated players fly as a loud Ghost Crow (or possess a kicking "Not Dead Yet!" villager) so nobody ever sits out muted.', on: false }
     ];
 

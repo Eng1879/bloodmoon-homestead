@@ -87,18 +87,18 @@ Classic survival/basebuilding games (*Valheim*, *Rust*) naturally push players *
 
 ---
 
-### Pitch E — "Plague Metastasis" *(WC3 Metastasis × Dark Survival Craft × 3-Way Roles)*
-* **Core Fantasy:** *WC3 Metastasis* (shuttle/outpost horror, DNA scans, evolving monsters, and the wildcard Android) reimagined as a **mechanic-heavy, dark medieval plague survival sandbox**—built specifically to hit Steam's top commercial multipliers (`Survival Craft 5×`, `Sandbox 27.4%`, `Co-op 2.7×`, `Horror 16.1%`).
-* **The 3-Way Asymmetric Twist (Why Paranoia Never Dies):**
-  1. **Settlers / Crew:** Craft iron/silver gear, fortify outposts or the carriage, run **Apothecary Blood/Silver Scans** at abbey labs, and hunt or escape.
-  2. **Hidden Mutants / Werewolves:** Start equal to humans, cut lantern/brazier grids, ambush isolated scavengers, and **evolve** into boss-tier monsters (or spread infection through unlimed bitten corpses).
-  3. **Wildcard 3rd Role — The Plague Doctor / Inquisitor *(Metastasis's Android)*:** Starts loyal or neutral with special lab/purify tools—can stay loyal, get corrupted/bribed, or **go rogue late-game** and forge into an armored Inquisitor Juggernaut! Even after catching one wolf, nobody is 100% safe.
-* **Gameflow (Multi-Stop Outpost Sector · ~25–30 Min):**
-  1. **Gear & Craft Rush (2:30):** Split up across the Hub, Abbey Lab, Quarry, and Hamlet via the shared carriage/roads to craft armor, forge silver weapons, and lock down gates—creating the classic *Metastasis* **trust-with-gear dilemma** (*"Do I hand my only silver crossbow to Bob?"*).
-  2. **Apothecary Lab Scans & Sabotage (1:30):** Players must escort each other to the physical **Apothecary Blood Terminal** to clear their names—while wolves cut brazier power, lock doors, or ambush pairs in the dark.
-  3. **Late-Game Evolution Shift (Night 3+):** Hidden wolves shed disguise into full Apex monsters, and the wildcard Inquisitor chooses loyalty or betrayal.
-  4. **Endgame Extraction or Extermination:** Slay all threats with crafted True Silver, OR fuel/repair the **Armored Escape Carriage** and break out through the Plague Gate!
-* **Steam Metric Fit:** **★★★★★** — Combines *Metastasis*'s legendary "situation generator" replayability with deep **Survival Craft + Stylized Dark Realism** (*Snowy Slavic / Witcher Grit*) to avoid the oversaturated party-minigame trap.
+### Pitch E — "Oath & Heresy" *(Crusaders vs. Demon Worshippers · WC3 Metastasis Survival Sandbox)*
+* **Core Fantasy:** *WC3 Metastasis* × *Darkest Dungeon* × *Valheim*. A beleaguered band of **Crusaders** holds a plague-cursed frontier sector, crafting consecrated steel, fortifying chapels, and hauling relics across foggy outposts—while hidden **Demon Worshippers** (disguised in full Crusader plate!) extinguish holy braziers, carve blood sigils, and **metamorphose into horned Arch-Fiends**, all under the paranoid shadow of a wildcard **Penitent Inquisitor**!
+* **The 3-Way Asymmetric Factions (Pure *Metastasis* DNA):**
+  1. **The Crusaders *(Humans / Garrison)*:** Forge blessed steel & silver plate, fortify sanctum portcullises, escort the shared **War Carriage** between outposts (*Keep · Plague Abbey · Quarry · Ruined Cathedral*), test suspects at the **Holy Blood Chalice**, and purge every demon or ignite the **Sanctum Escape Beacon**.
+  2. **The Demon Worshippers *(Metastasis's Mutant / Alien)*:** Start indistinguishable in Crusader armor. Secretly **douse sanctum braziers** (pitch-black demonic fog!), jam portcullises, desecrate shrines, and feed on stragglers or optional boss corpses (2s **Dark Pact Siphon**) to **Metamorphose** into winged, horned **Arch-Fiends** capable of shattering Crusader shields head-on!
+  3. **Wildcard 3rd Role — The Penitent Inquisitor *(Metastasis's Loyal-or-Rogue Android)*:** Wields the **Relic Censer & Blood Chalice** (purifies heresy and runs blood trials). Starts loyal to the Order—*but* can be corrupted by Forbidden Relics or declare the entire garrison *"Tainted Beyond Salvation"* late-game, sealing into an **Iron-Caged Penitent Juggernaut** that hunts *both* Crusaders and Demons!
+* **Gameflow (Multi-Outpost Frontier Sector · ~25–30 Min):**
+  1. **Armory & Reliquary Rush (2:30):** Split across Keep, Abbey, Quarry & Hamlet via the shared War Carriage to smelt iron/silver, craft Crusader plate & blessed halberds, and face the classic *Metastasis* **trust-with-gear dilemma** (*"Do I hand our only Blessed Greatsword to Brother Marcus?"*).
+  2. **Sanctum Blood-Chalice Ordeals & Sabotage (1:30):** Escort suspects into the lockable **Plague Abbey** to dip a gauntlet in the boiling **Consecrated Chalice** (demon blood boils black and hisses!)—while heretics douse braziers, jam gates, or ambush pairs in the dark.
+  3. **Demonic Metamorphosis & Inquisitor Verdict (Night 2–3):** Worshippers shed their plate into towering **Arch-Fiends** (Winged Leap, Hellfire Cleave), and the Penitent Inquisitor chooses loyalty or total purge.
+  4. **Purge or Armored Reliquary Breakout (Endgame):** Slay the revealed Demons with consecrated steel/silver, OR ignite the Sanctum Beacon and punch the **Armored War Carriage** through the cursed gate alive!
+* **Steam Metric & Art Fit:** **★★★★★** — Tarnished Crusader plate, tattered crimson tabards, boiling holy water, glowing blood sigils, and horned demon silhouettes in snow/ash fog hit `Survival Craft (5×)`, `Sandbox (27.4%)`, `Co-op (2.7×)`, `Souls-like`, and `Horror (16.1%)` with a 10/10 Steam Capsule hook.
 
 ---
 
@@ -107,7 +107,7 @@ Classic survival/basebuilding games (*Valheim*, *Rust*) naturally push players *
 | Pitch | Party Chaos | Social Talk | Core Loop | Steam Metric Fit *(Survival/Sandbox)* | 30-Day Jam Speed |
 |---|---|---|---|---|---|
 | **★ Bring Out Your Dead** | ★★★★★ | ★★★★★ | **Plague Carriage + Corpse Assembly Line** | ★★★★☆ *(★★★★★ as Mobile-Base Survival)* | **Fastest** *(1 carriage + 3–4 stops)* |
-| **E · Plague Metastasis** | ★★★★☆ | ★★★★★ | **3-Way Roles + Blood Labs + Carriage Outposts** | **★★★★★** *(Peak Situation Generator)* | **Fast** *(Shared sector + carriage)* |
+| **E · Oath & Heresy *(Crusaders vs. Demons)*** | ★★★★☆ | ★★★★★ | **3-Way Crusader/Demon/Inquisitor + Blood Chalice + Outposts** | **★★★★★** *(Peak Dark Survival Sandbox)* | **Fast** *(Shared sector + carriage)* |
 | **A · Overcooked Village** | ★★★★★ | ★★★★★ | Shared Crumbling Fortress | ★★★☆☆ *(Party-leaning)* | **Fast** *(1 shared town)* |
 | **B · Neighbors From Hell** | ★★★☆☆ | ★★★★☆ | Personal Plots + Shared Town | **★★★★★** *(Full Survival Sandbox)* | Medium *(8 plots + town)* |
 | **C · Bloodmoon Express** | ★★★★★ | ★★★★★ | Shared War Wagon (4 Stops) | ★★★★☆ | **Fast** *(4 compact stops)* |
