@@ -1,0 +1,77 @@
+# Bloodmoon Homestead — Party Chaos & Social-Interaction Gameflow Pitches
+
+> **Status:** Exploratory Pitches — **No System Locked In Yet**  
+> **Companion Visual Page:** `pitches.html` (Live: https://eng1879.github.io/bloodmoon-homestead/pitches.html)  
+> **Note:** Kept strictly separate from `docs/GDD.md` so the team can compare *Among Us × Overcooked* social-chaos directions freely before locking in Week 1 architecture.
+
+---
+
+## 1. Why *Among Us* & *Overcooked* Drive Nonstop Social Interaction
+
+Classic survival/basebuilding games (*Valheim*, *Rust*) naturally push players **apart** into quiet, solo optimization loops. *Among Us* and *Overcooked* do the exact opposite—they engineer **physical & temporal friction** that forces players to talk, shout, pass items, and distrust each other every 30 seconds:
+
+1. **Assembly-Line Interdependence (*Overcooked*):** Nobody can finish high-value tasks cleanly alone. Choppable logs, hot ingots, stew pots, and gate repairs require **handing or throwing items across shared stations**—creating instant bottlenecks, collisions, and frantic yelling.
+2. **2-Person Buddy Mechanics (*Among Us* + *R.E.P.O.*):** Heavy silver chests, crank bridges, boss altars, and giant logs require **two players physically working together**—forcing *"Who's coming with me to the Quarry?"* conversations every minute.
+3. **Shared Crisis Order Tickets (*Overcooked*):** Visible 60-second village deadlines (*"Patch North Gate: 0/4 Planks · Brew 2 Warmth Soups · Forge 2 Silver Bolts"*) stop players from wandering silently and give wolves clear, dramatic targets to subtly derail.
+4. **Forced Reunions & Alibi Collisions (*Among Us*):** A Dusk Bell, Dawn Ledger, or Tavern Feast pulls everyone into **one shared room** for 45 seconds so players must defend where they were while the memory is fresh.
+5. **Incompetence as Cover:** When clumsy physics mishaps happen to honest players too (dropping a tree on a friend, burning soup, locking a gate early, spilling a cart), hidden wolves can hide behind *"OMG MY BAD!"* instead of silent perfection.
+6. **Voice-Activated Panic (*Lethal Company*):** Loud proximity chat at night attracts wild wolves or pings the hidden wolves—creating hilarious whispered panic in bushes.
+7. **Zero Silent Downtime:** Eliminated players stay playful (e.g., **Ghost Crow** that can caw or briefly snuff a lantern, or active proximity chat from a Blood Totem).
+
+---
+
+## 2. Four Exploratory Gameflow Pitches (Mix & Match Friendly)
+
+### Pitch A — "Overcooked Village" *(One Shared Crumbling Fortress + 2 Hidden Saboteurs)*
+* **Core Fantasy:** *Overcooked* meets *Among Us* in a gothic winter village. Instead of 6 separate solo bases, all 6 players defend **ONE shared town compound** with shared walls, one forge, one kitchen, and one mill across 4 escalating Bloodmoon nights.
+* **Gameflow (3–4 Cycles · ~20–25 Min):**
+  1. **Order Rush (2:30 Day):** 3 ticking Village Order Tickets appear (*Patch Gate 0/4 Logs · Cook 3 Warmth Stews · Forge 2 Silver Spears*). Players literally toss logs, wheat, and hot iron to each other across counters and muddy roads while 2 hidden wolves "accidentally" burn stew, drop logs in the river, or cut a bridge rope.
+  2. **2-Man Expedition (1:30 Late Day):** High-value Silver Ore & Boss Relics sit just outside the walls—requiring **2-person heavy carries** to drag back before Dusk.
+  3. **Dusk Bell Scramble (0:30):** Bells toll; frantic final throws to slam the last gate planks shut before darkness hits.
+  4. **Blackout Siege (1:30 Night):** Wolves transform; torches flicker; settlers defend breaches, drag downed friends from Blood Totems, and scream over proximity voice.
+  5. **Dawn Bell Council (0:45):** Survivors gather around the square campfire to review what was sabotaged and vote/chain a suspect to the Silver Stake—or risk keeping them alive for extra hands!
+* **Social Score:** **10/10** — Maximum collisions, yelling, and instant *Overcooked* chaos. **Easiest 30-day jam map** (1 shared town instead of 8 homestead plots).
+
+---
+
+### Pitch B — "Neighbors From Hell" *(Personal Homesteads + Forced Town Bottlenecks)*
+* **Core Fantasy:** *WC3 Werewolf Transylvania* meets *Among Us*—players keep personal plots and family troops, *but* every key refining station lives in a cramped, shared Town Square.
+* **Gameflow (4 Cycles · ~28 Min):**
+  1. **Morning Ledger & Queue (1:00):** Dawn opens with overnight crimes posted in the square; players line up at the **Shared Sawmill, Shared Smelter, and Tavern** to process raw wood/ore.
+  2. **Buddy Runs & Plot Building (3:00):** Carry 2-man heavy carts from Quarry/Woods with a neighbor (or your geared Spouse), slot logs into your gate, and trade excess goods hand-to-hand (Silver Handshake steam test!).
+  3. **Dusk Bell & Night Hunt (2:30):** Bar your personal gates; listen for the 24m heartbeat; decide whether a neighbor's red distress flare is a real rescue or wolf bait.
+  4. **Town Square Chain-Trial (0:45):** Drag suspected neighbors to the Silver Stake—wrong calls strengthen the wolves.
+* **Social Score:** **8/10** — Preserves personal base pride and family armies while killing solo turtling via shared refining stations & 2-man hauls.
+
+---
+
+### Pitch C — "Bloodmoon Express" *(Shared Mobile War Wagon Through 4 Cursed Stops)*
+* **Core Fantasy:** *Lethal Company* × *Overcooked* × *Among Us* on wheels. Six settlers escort one **shared, upgradable Horse-Drawn War Wagon** across 4 cursed Transylvanian stops (*Whispering Woods → Black Marsh → Deep Quarry → Ruined Cathedral*) before Bloodmoon Midnight.
+* **Gameflow (4 Stops · ~20–25 Min):**
+  1. **Wagon Stop & Breakdown (2:30):** The wagon halts at a blocked bridge or shrine. 3 chaotic tasks spawn (*Chop 6 Logs to mend bridge · Crank Iron Gate together · Load 2 Silver Crates*). Players split into buddy pairs into the fog.
+  2. **Sabotage & Ambush Window:** Hidden wolves sneak off to loosen a wagon wheel, poison a draft horse, burn a log pile, or ambush a solo scavenger.
+  3. **All-Aboard Horn (0:30):** Someone blows the wagon horn—frantic sprint to toss loot aboard and climb on before the wolves howl!
+  4. **Rolling Night Siege (1:15):** Wolves chase the moving wagon through pitch-black fog; settlers shoot crossbows from the roof, toss repair planks onto broken axles, and fire flares!
+  5. **Campfire Vote (0:45):** Between stops, the team huddles around the lantern fire to argue over who sabotaged the axle—and optionally kick a suspect off the wagon!
+* **Social Score:** **9.5/10** — Zero split-map isolation, constant physical proximity, nonstop *Overcooked* panic on wheels.
+
+---
+
+### Pitch D — "Feast of the Bloodmoon" *(Competitive Homesteads + Mandatory Dusk Feast & Auction)*
+* **Core Fantasy:** *Project Winter* × *Valheim* × *Classic Transylvania*—high-stakes homesteading & optional boss hunts anchored by a loud, mandatory **60-Second Tavern Feast & Silver Auction** every single day.
+* **Gameflow (4 Cycles · ~30 Min):**
+  1. **Day Hustle & Optional Bosses (3:30):** Earn gold from jobs, haul logs, raise family troops, or gamble on an optional boss for relic loot.
+  2. **Mandatory Dusk Feast & Auction (1:00):** The tavern bell locks all players inside for 60 seconds! Players must eat at the long table (refusing looks guilty) while **live-bidding gold** on scarce Silver Ingots, Watchdogs, Boss Relics, and Gate Locks—catching hands steaming during Silver hand-offs!
+  3. **Night Chase & Rescues (2:30):** Sprint home from the tavern into pitch-black fog for DbD barricade chases, red flares, and Blood Totem rescues.
+* **Social Score:** **8.5/10** — Keeps deeper *Valheim* economy & PvP intact while guaranteeing one unforgettable, noisy, *Among Us*-style social climax every single cycle.
+
+---
+
+## 3. Side-by-Side Comparison (Nothing Locked In)
+
+| Pitch | Party Chaos | Social Talk | Base Building | Tactical PvP | 30-Day Jam Speed |
+|---|---|---|---|---|---|
+| **A · Overcooked Village** | ★★★★★ | ★★★★★ | ★★★★☆ *(Shared Fort)* | ★★★☆☆ | **Fastest** *(1 shared town)* |
+| **B · Neighbors From Hell** | ★★★☆☆ | ★★★★☆ | ★★★★★ *(Personal Plots)* | ★★★★★ | **Medium** *(8 plots + town)* |
+| **C · Bloodmoon Express** | ★★★★★ | ★★★★★ | ★★★☆☆ *(Wagon Upgrades)* | ★★★★☆ | **Fast** *(4 compact stops)* |
+| **D · Feast & Auction** | ★★★★☆ | ★★★★☆ | ★★★★★ *(Personal Plots)* | ★★★★★ | **Medium** *(Plots + Tavern)* |

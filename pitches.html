@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloodmoon Homestead — Party Chaos &amp; Social Gameflow Pitches</title>
+  <link rel="icon" href="assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1517;
+      --surface: #162022;
+      --surface-2: #1d2a2d;
+      --border: #334648;
+      --text: #f1eadb;
+      --muted: #a6b4b3;
+      --ember: #f2b463;
+      --crimson: #d94148;
+      --ice: #7ce2d1;
+      --vellum: #fff2d6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 85% 0%, rgba(217, 65, 72, 0.20), transparent 44%),
+                  radial-gradient(circle at 12% 14%, rgba(242, 180, 99, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: "Alegreya Sans", system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+      padding-bottom: 72px;
+    }
+
+    h1, h2, h3 { font-family: "Alegreya", Georgia, serif; font-weight: 800; line-height: 1.12; }
+    a { color: var(--ember); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 21, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "Alegreya", Georgia, serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--vellum);
+      text-decoration: none;
+    }
+
+    .nav { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 700; }
+    .nav a:hover { color: var(--ember); }
+
+    .chip-link {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(242, 180, 99, 0.45);
+      background: rgba(242, 180, 99, 0.12);
+      color: var(--vellum) !important;
+      font-size: 0.84rem !important;
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 46px 0 34px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 8px;
+    }
+
+    header.hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      color: var(--vellum);
+      margin-bottom: 12px;
+    }
+
+    header.hero h1 span { color: var(--crimson); }
+
+    .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 78ch;
+      margin-bottom: 18px;
+    }
+
+    .status-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124, 226, 209, 0.10);
+      border: 1px solid rgba(124, 226, 209, 0.35);
+      color: #c7fff4;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    section { padding-top: 46px; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+
+    .sec-head h2 { font-size: 1.65rem; color: var(--vellum); }
+    .sec-head p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Pitch Selector Tabs */
+    .pitch-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 820px) { .pitch-tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .pitch-tabs { grid-template-columns: 1fr; } }
+
+    .p-tab {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s;
+      font: inherit;
+    }
+
+    .p-tab:hover { border-color: var(--ember); transform: translateY(-2px); }
+
+    .p-tab.active {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border-color: var(--ember);
+      box-shadow: 0 0 0 1px rgba(242, 180, 99, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .p-tab small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 4px;
+    }
+
+    .p-tab strong {
+      display: block;
+      font-family: "Alegreya", Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--vellum);
+      margin-bottom: 3px;
+    }
+
+    .p-tab span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Pitch Spotlight Panel */
+    .spotlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .spot-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding: 24px 26px;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 840px) { .spot-top { grid-template-columns: 1fr; } }
+
+    .spot-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ice);
+      margin-bottom: 6px;
+    }
+
+    .spot-top h3 { font-size: 1.9rem; color: var(--vellum); margin-bottom: 10px; }
+    .spot-hook { font-size: 1.05rem; color: var(--text); margin-bottom: 14px; }
+    .spot-refs { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .ref-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 21, 23, 0.7);
+      border: 1px solid var(--border);
+      color: var(--ember);
+    }
+
+    /* Spectrum Gauges */
+    .meters {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(11, 16, 18, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .meter-row { display: grid; grid-template-columns: 122px 1fr 34px; align-items: center; gap: 10px; font-size: 0.84rem; font-weight: 700; }
+    .meter-track { height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Gameflow Timeline */
+    .spot-body { padding: 24px 26px; }
+    .flow-title { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember); margin-bottom: 12px; }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .flow-step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--ember);
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .flow-step.night { border-top-color: var(--crimson); }
+    .flow-step.social { border-top-color: var(--ice); }
+
+    .step-time {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ember);
+    }
+
+    .flow-step.night .step-time { color: #ff8f95; }
+    .flow-step.social .step-time { color: var(--ice); }
+
+    .flow-step strong { font-family: "Alegreya", Georgia, serif; font-size: 1.05rem; color: var(--vellum); }
+    .flow-step p { font-size: 0.86rem; color: var(--muted); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+    .info-box {
+      background: rgba(11, 16, 18, 0.52);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .info-box h4 { font-family: "Alegreya", Georgia, serif; font-size: 1.08rem; color: var(--vellum); margin-bottom: 8px; }
+    .info-box ul { padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+    .info-box li { margin-bottom: 5px; }
+    .info-box strong { color: var(--text); }
+
+    /* Social Interaction Toolkit (Mix & Match) */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .tool-card {
+      text-align: left;
+      font: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .tool-card:hover { border-color: var(--ember); }
+
+    .tool-card.on {
+      background: rgba(124, 226, 209, 0.08);
+      border-color: var(--ice);
+      box-shadow: 0 0 0 1px rgba(124, 226, 209, 0.25);
+    }
+
+    .tool-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tool-src { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); }
+    .tool-check { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .tool-card.on .tool-check { color: var(--ice); }
+    .tool-card h3 { font-size: 1.08rem; color: var(--vellum); }
+    .tool-card p { font-size: 0.87rem; color: var(--muted); }
+
+    .recipe-bar {
+      margin-top: 18px;
+      background: var(--surface-2);
+      border: 1px solid rgba(242, 180, 99, 0.45);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-copy {
+      background: var(--ember);
+      color: #1a1209;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: var(--vellum); }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--ember); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    td { color: var(--muted); }
+    td strong { color: var(--vellum); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--ice);
+      color: var(--vellum);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Bloodmoon Homestead</a>
+      <div class="nav">
+        <a href="#explorer">4 Pitches</a>
+        <a href="#social-kit">Social Toolkit</a>
+        <a href="#compare">Compare All</a>
+        <a href="index.html">Playable Mockup</a>
+        <a href="team.html">Team Votes</a>
+        <a class="chip-link" href="https://github.com/Eng1879/bloodmoon-homestead/blob/main/docs/GAMEFLOW_PITCHES.md" target="_blank" rel="noopener">GAMEFLOW_PITCHES.md ↗</a>
+        <a class="chip-link" href="https://github.com/Eng1879/bloodmoon-homestead/blob/main/docs/GDD.md" target="_blank" rel="noopener">Separate GDD.md ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Exploratory Gameflow Deck · Among Us × Overcooked × Werewolf</div>
+      <h1>Game Design <span>Pitches</span></h1>
+      <p class="lead">
+        How do we trade quiet solo basebuilding for nonstop shouting, teamwork, and hilarious betrayal? Compare <strong>four distinct gameflow pitches</strong> and mix-and-match social drivers below before locking in any system.
+      </p>
+      <div class="status-note">● Open Exploration · Nothing Locked In · Gameflow &amp; GDD Kept Separate</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 1. INTERACTIVE 4-PITCH EXPLORER -->
+    <section id="explorer">
+      <div class="sec-head">
+        <h2>01. Four Gameflow Pitches</h2>
+        <p>Select a pitch to inspect its minute-by-minute loop, social-interaction engine, and 30-day jam tradeoffs.</p>
+      </div>
+
+      <div class="pitch-tabs" id="pitch-tabs"></div>
+
+      <div class="spotlight" id="spotlight"></div>
+    </section>
+
+    <!-- 2. MIX & MATCH SOCIAL INTERACTION TOOLKIT -->
+    <section id="social-kit">
+      <div class="sec-head">
+        <h2>02. How to Drive Social Interactions (Mix &amp; Match)</h2>
+        <p>Toggle the <em>Among Us</em> &amp; <em>Overcooked</em> social mechanics you like to assemble a custom pitch recipe for Discord—nothing is locked in.</p>
+      </div>
+
+      <div class="toolkit-grid" id="toolkit-grid"></div>
+
+      <div class="recipe-bar">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--ember);">Your Custom Mix</div>
+          <div id="mix-summary" style="color:var(--vellum);font-weight:700;margin-top:2px;"></div>
+        </div>
+        <button class="btn-copy" id="copy-mix" type="button">Copy Pitch Mix for Team</button>
+      </div>
+    </section>
+
+    <!-- 3. SIDE-BY-SIDE MATRIX -->
+    <section id="compare">
+      <div class="sec-head">
+        <h2>03. Side-by-Side Pitch Comparison</h2>
+        <p>Same world and themes—four very different balances of chaos, building, and social deduction.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pitch</th>
+              <th>Core Structure</th>
+              <th>Main Social Driver</th>
+              <th>Party Chaos</th>
+              <th>Base Building</th>
+              <th>30-Day Speed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A · Overcooked Village</strong></td>
+              <td>One shared crumbling town fortress</td>
+              <td>Ticking village order tickets + item tossing + 2-man runs</td>
+              <td><strong>Very High</strong></td>
+              <td>Shared Fortress</td>
+              <td><strong>Fastest</strong> (1 town)</td>
+            </tr>
+            <tr>
+              <td><strong>B · Neighbors From Hell</strong></td>
+              <td>Personal plots + shared town bottlenecks</td>
+              <td>Shared mill/smelter queues + 2-man carts + silver trades</td>
+              <td>Medium-High</td>
+              <td><strong>Personal Plots</strong></td>
+              <td>Medium (plots + town)</td>
+            </tr>
+            <tr>
+              <td><strong>C · Bloodmoon Express</strong></td>
+              <td>Shared mobile War Wagon (4 stops)</td>
+              <td>Wagon breakdown panic + horn countdown + campfire votes</td>
+              <td><strong>Very High</strong></td>
+              <td>Wagon Upgrades</td>
+              <td><strong>Fast</strong> (4 small stops)</td>
+            </tr>
+            <tr>
+              <td><strong>D · Feast &amp; Auction</strong></td>
+              <td>Personal plots + mandatory Dusk Tavern</td>
+              <td>Live gold bidding war + table accusations + silver burns</td>
+              <td>High</td>
+              <td><strong>Personal Plots</strong></td>
+              <td>Medium (plots + tavern)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const PITCHES = [
+      {
+        id: 'overcooked',
+        code: 'Pitch A · Maximum Chaos',
+        name: 'Overcooked Village',
+        tagline: 'One shared crumbling fortress. Two hidden saboteurs.',
+        refs: ['Overcooked', 'Among Us', 'Valheim Lite'],
+        hook: 'Replace 6 isolated solo farms with ONE shared village compound. Every settler scrambles to fill ticking town order tickets—throwing logs, wheat, and hot iron across counters—while two hidden wolves quietly sabotage the assembly line and strike at dusk.',
+        meters: [
+          ['Party Chaos', 95, '#d94148'],
+          ['Social Talking', 98, '#7ce2d1'],
+          ['Base Building', 75, '#f2b463'],
+          ['PvP Depth', 65, '#8da2c0'],
+          ['30-Day Speed', 95, '#7ce2d1']
+        ],
+        steps: [
+          { cls: '', time: '2:30 · Day Rush', title: 'Village Order Tickets', text: 'Three ticking orders appear (Patch Gate 0/4 Logs · Cook 3 Soups · Forge 2 Silver Bolts). Players pass and toss supplies down the chain.' },
+          { cls: 'social', time: '1:30 · Buddy Runs', title: '2-Player Quarry & Woods', text: 'Heavy Silver Crates and giant logs require two people carrying opposite ends—forcing awkward buddy pairings outside the walls.' },
+          { cls: '', time: '0:30 · Dusk Bell', title: 'Frantic Gate Closure', text: 'Thirty seconds to chuck the final logs into the gate blueprint before the lanterns dim.' },
+          { cls: 'night', time: '1:30 · Blackout Siege', title: 'Wolves Turn & Strike', text: 'Wall torches blow out. Wolves ram weak spots or ambush anyone left outside while settlers fire flares and pull friends off totems.' },
+          { cls: 'social', time: '0:45 · Dawn Campfire', title: 'Town Bell Accusation', text: 'Everyone gathers in the square to argue over burned soup, missing logs, and bloody boots—chain a suspect or risk keeping their labour.' }
+        ],
+        socialDrivers: [
+          '<strong>Zero solo downtime:</strong> Every player stands within shouting distance of a shared bottleneck.',
+          '<strong>Incompetence as cover:</strong> Honest players drop logs and burn stew too, so wolves blend in by acting clumsy.',
+          '<strong>Painful votes:</strong> Exiling an innocent loses a pair of hands you desperately need for Night 3 orders.'
+        ],
+        tradeoffs: [
+          '<strong>Best for 30-day jam:</strong> Only one shared village map to build and light—tiny asset footprint.',
+          '<strong>Tradeoff:</strong> Less personal "my own private castle" ownership than Pitch B or D.'
+        ]
+      },
+      {
+        id: 'neighbors',
+        code: 'Pitch B · Balanced Hybrid',
+        name: 'Neighbors From Hell',
+        tagline: 'Personal homesteads forced through cramped shared stations.',
+        refs: ['WC3 Transylvania', 'Among Us', 'Valheim'],
+        hook: 'Keep personal homestead plots, spouses, and armed apprentices—but place the ONLY Sawmill, Smelter, and Tavern in the cramped town centre. Nobody can progress alone at home; every log cart and silver ingot forces loud face-to-face collisions.',
+        meters: [
+          ['Party Chaos', 74, '#d94148'],
+          ['Social Talking', 84, '#7ce2d1'],
+          ['Base Building', 95, '#f2b463'],
+          ['PvP Depth', 90, '#8da2c0'],
+          ['30-Day Speed', 68, '#7ce2d1']
+        ],
+        steps: [
+          { cls: 'social', time: '1:00 · Dawn Queue', title: 'Town Board & Bottlenecks', text: 'Read overnight events on the square board while queueing at the single Sawmill and Smelter—bumping carts and trading face-to-face.' },
+          { cls: '', time: '2:30 · Build & Haul', title: 'Personal Plot + 2-Man Carts', text: 'Slot logs into your own walls, arm your spouse and apprentice, or convince a neighbour to help haul a 2-man Silver cart from the Quarry.' },
+          { cls: '', time: '0:45 · Dusk Bell', title: 'Race Home & Bar Gates', text: 'Whistle your household inside and lock up—anyone still on the road is immediately suspicious.' },
+          { cls: 'night', time: '2:00 · Night Hunt', title: 'Barricade Chases & Flares', text: '24m heartbeat chases through your own built barricades; decide whether a neighbour’s red distress flare is genuine or wolf bait.' },
+          { cls: 'social', time: '0:45 · Silver Stake', title: 'Hands-On Trials', text: 'Down a suspect with non-silver gear and drag them to the Town Silver Stake in front of the village.' }
+        ],
+        socialDrivers: [
+          '<strong>Shared bottlenecks kill turtling:</strong> You cannot smelt silver or saw planks without walking into town.',
+          '<strong>Silver Handshake trades:</strong> Paying a neighbour in silver forces close eye-contact to catch hand steam.',
+          '<strong>Neighbour rescue dilemmas:</strong> Opening your own gate at night to save a screaming neighbour is pure drama.'
+        ],
+        tradeoffs: [
+          '<strong>Best for WC3 Transylvania fans:</strong> Preserves private homesteads, marriage, and household armies.',
+          '<strong>Tradeoff:</strong> Slightly quieter during mid-day wood chopping unless bottlenecks stay tight.'
+        ]
+      },
+      {
+        id: 'express',
+        code: 'Pitch C · Road-Trip Panic',
+        name: 'Bloodmoon Express',
+        tagline: 'One shared War Wagon rolling through 4 cursed stops.',
+        refs: ['Lethal Company', 'Overcooked', 'Among Us'],
+        hook: 'Turn the homestead into a rolling, upgradable Horse-Drawn War Wagon! All 6 players travel together across four foggy stops (Woods → Marsh → Quarry → Cathedral), jumping off to haul fuel, mend axles, and crack relics before the departure horn blows.',
+        meters: [
+          ['Party Chaos', 98, '#d94148'],
+          ['Social Talking', 95, '#7ce2d1'],
+          ['Base Building', 62, '#f2b463'],
+          ['PvP Depth', 75, '#8da2c0'],
+          ['30-Day Speed', 86, '#7ce2d1']
+        ],
+        steps: [
+          { cls: '', time: '2:15 · Stop & Fix', title: 'Wagon Breakdown Panic', text: 'Bridge is out or axle snaps! Players pair off to chop 6 bridge logs, crank a gate together, and toss Silver crates onto the wagon bed.' },
+          { cls: 'social', time: '0:30 · All Aboard', title: 'The Departure Horn', text: 'Anyone can pull the wagon horn early—causing hilarious screaming as teammates sprint out of the fog throwing loot onboard.' },
+          { cls: 'night', time: '1:30 · Rolling Siege', title: 'Night Chase on Wheels', text: 'Wolves leap onto the moving wagon! Settlers shoot crossbows from the roof, nail planks over broken wheels, and shove beasts off.' },
+          { cls: 'social', time: '0:45 · Campfire Vote', title: 'Kick Off the Wagon', text: 'Between stops, huddle around the lantern fire to argue over who loosened the wheel—vote to banish a suspect into the snow.' }
+        ],
+        socialDrivers: [
+          '<strong>Impossible to wander off:</strong> The moving wagon physically glues all 6 players together all match.',
+          '<strong>Instant viral clips:</strong> Accidentally driving off without your friend—or a wolf pulling the horn early—is pure comedy.',
+          '<strong>Tight pacing:</strong> Guaranteed 20-minute climax arriving at the Ruined Cathedral.'
+        ],
+        tradeoffs: [
+          '<strong>Best for streamers & party groups:</strong> Nonstop yelling from minute one.',
+          '<strong>Tradeoff:</strong> Replaces stationary village plots & family farming with wagon fortification.'
+        ]
+      },
+      {
+        id: 'feast',
+        code: 'Pitch D · Scheming & Bidding',
+        name: 'Feast of the Bloodmoon',
+        tagline: 'Homesteads & optional bosses anchored by a mandatory Dusk Feast.',
+        refs: ['Project Winter', 'Valheim', 'Among Us'],
+        hook: 'Keep full homestead building, family troops, and optional relic bosses—and guarantee explosive social interaction by locking the entire village inside the Tavern for a mandatory 60-second Dusk Feast & Live Silver Auction every single day.',
+        meters: [
+          ['Party Chaos', 82, '#d94148'],
+          ['Social Talking', 90, '#7ce2d1'],
+          ['Base Building', 90, '#f2b463'],
+          ['PvP Depth', 88, '#8da2c0'],
+          ['30-Day Speed', 72, '#7ce2d1']
+        ],
+        steps: [
+          { cls: '', time: '3:00 · Day Hustle', title: 'Jobs, Logs & Optional Bosses', text: 'Earn gold from brewing, mining, or timber; fortify walls; or gamble on an optional boss hunt for relic drops.' },
+          { cls: 'social', time: '1:00 · Tavern Lock-In', title: 'Mandatory Feast & Live Auction', text: 'Tavern doors latch! Everyone eats together while live-bidding gold on scarce Silver Ingots, Watchdogs, and Boss Relics—watching hands steam on Silver wins.' },
+          { cls: '', time: '0:30 · Drunk Sprint', title: 'Race Home After Feast', text: 'Tavern doors burst open at Dusk! Sprint home (or stumble on +35% Moonshine brew) before wolves turn.' },
+          { cls: 'night', time: '2:00 · Night Siege', title: 'Chases, Totems & Rescues', text: 'Defend your compound with geared family troops or raid Blood Totems with Witchfire Lantern blinds.' }
+        ],
+        socialDrivers: [
+          '<strong>Guaranteed table drama:</strong> Live gold bidding wars create instant rivalries, alliances, and loud accusations.',
+          '<strong>Public Silver Hand-Offs:</strong> Winning the Silver Auction in front of everyone doubles as a live blood test.',
+          '<strong>Keeps full depth:</strong> Doesn’t sacrifice homestead pride or Valheim-style combat.'
+        ],
+        tradeoffs: [
+          '<strong>Best all-rounder:</strong> Blends serious survival economy with guaranteed party-game yelling every 4 minutes.',
+          '<strong>Tradeoff:</strong> Needs both homestead plots and an interactive tavern auction room.'
+        ]
+      }
+    ];
+
+    const SOCIAL_TOOLS = [
+      { id: 'orders', src: 'Overcooked', name: 'Shared Village Order Tickets', desc: 'Ticking 60s town deadlines (Gate Planks · Warmth Soup · Silver Bolts) force constant callouts instead of quiet solo farming.', on: true },
+      { id: 'toss', src: 'Overcooked', name: 'Throw & Pass Items Physically', desc: 'Toss logs, raw ore, and lanterns across fences and roads—friendly knockback if you bean a teammate in the head.', on: true },
+      { id: 'buddy', src: 'Among Us × R.E.P.O.', name: '2-Player Heavy Carries & Cranks', desc: 'Silver chests, quarry carts, and gate cranks require two people—forcing "come with me" buddy trips into the fog.', on: true },
+      { id: 'meeting', src: 'Among Us', name: '45s Bell / Feast Reunions', desc: 'Mandatory Dawn Campfire or Dusk Tavern huddle slams everyone into one room to compare alibis while clues are fresh.', on: true },
+      { id: 'clumsy', src: 'Valheim × Overcooked', name: 'Incompetence as Cover', desc: 'Falling trees, friendly-fire bear traps, and slamming gates early happen to honest players too—giving wolves hilarious excuses.', on: true },
+      { id: 'mic', src: 'Lethal Company', name: 'Mic-Noise Night Danger', desc: 'Screaming in proximity chat draws wild wolves and pulses the traitors’ compass—forcing frantic bush whispering.', on: false },
+      { id: 'crow', src: 'Party Rule', name: 'Ghost Crow After Death', desc: 'Eliminated players fly as a tiny crow that can CAW loudly or peck a lantern out for 1 second—zero muted spectator boredom.', on: true },
+      { id: 'moonshine', src: 'Party Chaos', name: 'Drunken Moonshine & Throw-Bells', desc: 'Market comedy items: Moonshine gives +35% melee with wobbly sprint; Throw-Bells fake footsteps behind nervous friends.', on: false }
+    ];
+
+    let activePitch = 'overcooked';
+
+    function renderPitchTabs() {
+      const wrap = document.getElementById('pitch-tabs');
+      wrap.innerHTML = PITCHES.map(p => `
+        <button class="p-tab${p.id === activePitch ? ' active' : ''}" data-pid="${p.id}" type="button">
+          <small>${p.code}</small>
+          <strong>${p.name}</strong>
+          <span>${p.tagline}</span>
+        </button>
+      `).join('');
+      wrap.querySelectorAll('[data-pid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePitch = btn.dataset.pid;
+          renderPitchTabs();
+          renderSpotlight();
+          updateMix();
+        });
+      });
+    }
+
+    function renderSpotlight() {
+      const p = PITCHES.find(x => x.id === activePitch) || PITCHES[0];
+      document.getElementById('spotlight').innerHTML = `
+        <div class="spot-top">
+          <div>
+            <div class="spot-kicker">${p.code}</div>
+            <h3>${p.name}</h3>
+            <p class="spot-hook">${p.hook}</p>
+            <div class="spot-refs">${p.refs.map(r => `<span class="ref-pill">${r}</span>`).join('')}</div>
+          </div>
+          <div class="meters">
+            ${p.meters.map(([lbl, val, col]) => `
+              <div class="meter-row">
+                <span>${lbl}</span>
+                <div class="meter-track"><div class="meter-fill" style="width:${val}%;background:${col};"></div></div>
+                <span style="color:var(--vellum);text-align:right;">${val}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="spot-body">
+          <div class="flow-title">Minute-by-Minute Gameflow</div>
+          <div class="flow-steps">
+            ${p.steps.map((s, idx) => `
+              <div class="flow-step ${s.cls}">
+                <span class="step-time">${idx + 1} · ${s.time}</span>
+                <strong>${s.title}</strong>
+                <p>${s.text}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="two-col">
+            <div class="info-box">
+              <h4>How It Drives Social Interactions</h4>
+              <ul>${p.socialDrivers.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+            <div class="info-box">
+              <h4>30-Day Jam Fit &amp; Tradeoffs</h4>
+              <ul>${p.tradeoffs.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderToolkit() {
+      const grid = document.getElementById('toolkit-grid');
+      grid.innerHTML = SOCIAL_TOOLS.map(t => `
+        <button class="tool-card${t.on ? ' on' : ''}" data-tid="${t.id}" type="button">
+          <div class="tool-head">
+            <span class="tool-src">${t.src}</span>
+            <span class="tool-check">${t.on ? '✓ Included' : '+ Add'}</span>
+          </div>
+          <h3>${t.name}</h3>
+          <p>${t.desc}</p>
+        </button>
+      `).join('');
+      grid.querySelectorAll('[data-tid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = SOCIAL_TOOLS.find(x => x.id === btn.dataset.tid);
+          if (item) item.on = !item.on;
+          renderToolkit();
+          updateMix();
+        });
+      });
+    }
+
+    function updateMix() {
+      const p = PITCHES.find(x => x.id === activePitch);
+      const activeTools = SOCIAL_TOOLS.filter(t => t.on).map(t => t.name);
+      document.getElementById('mix-summary').textContent =
+        `${p.name} + ${activeTools.length ? activeTools.join(' · ') : 'No extra social drivers selected'}`;
+    }
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('copy-mix').addEventListener('click', () => {
+      const p = PITCHES.find(x => x.id === activePitch);
+      const tools = SOCIAL_TOOLS.filter(t => t.on).map(t => `- ${t.name}`).join('\n');
+      const txt = `**Bloodmoon Homestead — Pitch Mix (Not Locked In)**\nBase Gameflow: **${p.name}** (${p.tagline})\nSocial Drivers:\n${tools || '- None'}\nExplore pitches: https://eng1879.github.io/bloodmoon-homestead/pitches.html`;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      showToast('Copied custom pitch mix for Discord!');
+    });
+
+    renderPitchTabs();
+    renderSpotlight();
+    renderToolkit();
+    updateMix();
+  </script>
+</body>
+</html>
