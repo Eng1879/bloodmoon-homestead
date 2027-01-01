@@ -20,7 +20,27 @@ Classic survival/basebuilding games (*Valheim*, *Rust*) naturally push players *
 
 ---
 
-## 2. Four Exploratory Gameflow Pitches (Mix & Match Friendly)
+## 2. Five Exploratory Gameflow Pitches (Mix & Match Friendly)
+
+### ★ Featured Pitch — "Bring Out Your Dead" *(Plague Carriage Collector × Overcooked × Road Werewolves)*
+* **Core Fantasy:** *Monty Python* meets *Overcooked*, *Lethal Company*, and *Werewolf Road Fury*. You and 3–5 friends run a rickety **Plague Corpse Carriage**, ringing a brass bell through cursed villages to collect, sort, lime, and haul ragdoll dead bodies before Dusk—while fighting off leaping **Werewolves, Plague Hounds, and Cursed Risers** on the road!
+* **The *Overcooked* Assembly Line (Why Everyone Is Screaming):**
+  1. **Ring the Bell (`[B]`):** Walk down plague lanes ringing the brass bell—villagers hurl ragdoll corpses out of 2nd-story windows (catch them cleanly or Plague Boilers pop a toxic cloud!).
+  2. **2-Man Heavy Bodies & "Not Dead Yet!":** Heavy Plague Barons require **2 players carrying head & feet** down narrow stairs (*"PIVOT! STOP TURNING!"*). Some bodies suddenly kick you and bolt (*"I'm not dead yet!"*)—check with a Silver Coin or net them!
+  3. **Sort & Process Before Loading (*Overcooked* Rule):**
+     * **Ordinary Plague Corpse:** Toss straight onto the carriage bed.
+     * **Bitten / Cursed Corpse:** MUST be dusted with **Holy Lime** or torched at a street brazier first—forget one, and it **reanimates in the back of the cart mid-drive** and bites the driver!
+     * **Rich Noble:** Strip gold rings & silver lockets before dumping to fund carriage upgrades.
+  4. **Physics-Loaded Carriage:** Ragdoll corpses have real weight—stack too high on one side and the wagon tilts on turns; hit a pothole and Grandpa tumbles into the werewolf-infested fog!
+* **Gameflow (3 Stops → Crematorium Quota · ~15–20 Min Run):**
+  1. **Stop & Bell Rush (2:00):** Carriage halts at a Plague Hamlet, Abbey, or Tavern. Ticking *Overcooked* quota (*"Collect 6 Bodies · Lime Bitten Corpses · Don't Drop Boilers"*).
+  2. **Horn & Load Scramble (0:30):** Dusk wolves howl in the treeline—chuck the last bodies onto the wagon, strap the tarp, and leap aboard before the driver whips the horses!
+  3. **Rolling Road Siege (1:30):** One player **steers panicked horses** down muddy hairpin roads while teammates ride in back—firing the **Silver Flak-Blunderbuss**, swinging shovels at leaping **Werewolves & Bog Hags**, nailing planks onto a cracking wheel, and whacking any corpse someone forgot to lime!
+  4. **Crematorium Dump & Upgrade Shop (0:45):** Dump your corpse pile into the furnace to hit the **Lord's Plague Quota**, spend gold on **Spiked Wheels, Roof Crossbow, Holy Lime Sprayer, 2-Man Stretcher, Moonshine**, and vote out any suspected **Hidden Wolf Saboteur** *(optional Among Us mode!)* before the next road!
+* **Optional *Among Us* Traitor Layer (Toggleable):** Play as pure **Co-op Party Chaos** (4–6p *Lethal Company* energy) **OR** enable **1 Hidden Werewolf Crewmate** who subtly skips liming bitten bodies, steers into potholes to spill the quota, pulls the departure horn early, or transforms during a fog stop!
+* **Social Score:** **10/10** — Instant 5-second pitch hook, built-in physical slapstick, constant frantic *Overcooked* role swaps, and awesome 30-day jam scope (1 carriage + 3–4 compact plague stops + road combat!).
+
+---
 
 ### Pitch A — "Overcooked Village" *(One Shared Crumbling Fortress + 2 Hidden Saboteurs)*
 * **Core Fantasy:** *Overcooked* meets *Among Us* in a gothic winter village. Instead of 6 separate solo bases, all 6 players defend **ONE shared town compound** with shared walls, one forge, one kitchen, and one mill across 4 escalating Bloodmoon nights.
@@ -69,9 +89,10 @@ Classic survival/basebuilding games (*Valheim*, *Rust*) naturally push players *
 
 ## 3. Side-by-Side Comparison (Nothing Locked In)
 
-| Pitch | Party Chaos | Social Talk | Base Building | Tactical PvP | 30-Day Jam Speed |
+| Pitch | Party Chaos | Social Talk | Core Loop | Tactical PvP / Road Fights | 30-Day Jam Speed |
 |---|---|---|---|---|---|
-| **A · Overcooked Village** | ★★★★★ | ★★★★★ | ★★★★☆ *(Shared Fort)* | ★★★☆☆ | **Fastest** *(1 shared town)* |
-| **B · Neighbors From Hell** | ★★★☆☆ | ★★★★☆ | ★★★★★ *(Personal Plots)* | ★★★★★ | **Medium** *(8 plots + town)* |
-| **C · Bloodmoon Express** | ★★★★★ | ★★★★★ | ★★★☆☆ *(Wagon Upgrades)* | ★★★★☆ | **Fast** *(4 compact stops)* |
-| **D · Feast & Auction** | ★★★★☆ | ★★★★☆ | ★★★★★ *(Personal Plots)* | ★★★★★ | **Medium** *(Plots + Tavern)* |
+| **★ Bring Out Your Dead** | ★★★★★ | ★★★★★ | **Plague Carriage + Corpse Assembly Line** | ★★★★☆ *(Rolling Road Sieges + Optional Wolf)* | **Fastest** *(1 carriage + 3–4 stops)* |
+| **A · Overcooked Village** | ★★★★★ | ★★★★★ | Shared Crumbling Fortress | ★★★☆☆ | **Fast** *(1 shared town)* |
+| **B · Neighbors From Hell** | ★★★☆☆ | ★★★★☆ | Personal Plots + Shared Town | ★★★★★ | Medium *(8 plots + town)* |
+| **C · Bloodmoon Express** | ★★★★★ | ★★★★★ | Shared War Wagon (4 Stops) | ★★★★☆ | **Fast** *(4 compact stops)* |
+| **D · Feast & Auction** | ★★★★☆ | ★★★★☆ | Personal Plots + Dusk Auction | ★★★★★ | Medium *(Plots + Tavern)* |

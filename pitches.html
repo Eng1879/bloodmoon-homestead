@@ -143,13 +143,10 @@
     /* Pitch Selector Tabs */
     .pitch-tabs {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 12px;
       margin-bottom: 22px;
     }
-
-    @media (max-width: 820px) { .pitch-tabs { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { .pitch-tabs { grid-template-columns: 1fr; } }
 
     .p-tab {
       text-align: left;
@@ -415,7 +412,7 @@
     <div class="wrap">
       <a class="brand" href="index.html">Bloodmoon Homestead</a>
       <div class="nav">
-        <a href="#explorer">4 Pitches</a>
+        <a href="#explorer">5 Pitches</a>
         <a href="#social-kit">Social Toolkit</a>
         <a href="#compare">Compare All</a>
         <a href="index.html">Playable Mockup</a>
@@ -431,7 +428,7 @@
       <div class="eyebrow">Exploratory Gameflow Deck · Among Us × Overcooked × Werewolf</div>
       <h1>Game Design <span>Pitches</span></h1>
       <p class="lead">
-        How do we trade quiet solo basebuilding for nonstop shouting, teamwork, and hilarious betrayal? Compare <strong>four distinct gameflow pitches</strong> and mix-and-match social drivers below before locking in any system.
+        From <strong>“Bring Out Your Dead”</strong> plague-carriage chaos to <em>Overcooked × Among Us</em> village defense—compare <strong>five distinct gameflow pitches</strong> and mix-and-match social drivers below before locking in any system.
       </p>
       <div class="status-note">● Open Exploration · Nothing Locked In · Gameflow &amp; GDD Kept Separate</div>
     </div>
@@ -442,8 +439,8 @@
     <!-- 1. INTERACTIVE 4-PITCH EXPLORER -->
     <section id="explorer">
       <div class="sec-head">
-        <h2>01. Four Gameflow Pitches</h2>
-        <p>Select a pitch to inspect its minute-by-minute loop, social-interaction engine, and 30-day jam tradeoffs.</p>
+        <h2>01. Five Gameflow Pitches</h2>
+        <p>Start with the featured <strong>Bring Out Your Dead</strong> plague-carriage pitch, or compare all five loops side-by-side.</p>
       </div>
 
       <div class="pitch-tabs" id="pitch-tabs"></div>
@@ -489,6 +486,14 @@
             </tr>
           </thead>
           <tbody>
+            <tr style="background:rgba(242,180,99,0.08);">
+              <td><strong>★ Bring Out Your Dead</strong></td>
+              <td>Plague Corpse Carriage + 3–4 haunted stops</td>
+              <td>Window corpse-catching, 2-man heavy bodies, liming cursed corpses &amp; road werewolf fights</td>
+              <td><strong>Maximum</strong></td>
+              <td>Carriage Upgrades</td>
+              <td><strong>Fastest</strong> (1 cart + road)</td>
+            </tr>
             <tr>
               <td><strong>A · Overcooked Village</strong></td>
               <td>One shared crumbling town fortress</td>
@@ -532,6 +537,37 @@
 
   <script>
     const PITCHES = [
+      {
+        id: 'plaguecart',
+        code: '★ Featured · Plague Road Chaos',
+        name: 'Bring Out Your Dead',
+        tagline: 'Plague corpse carriage × Overcooked sorting × road werewolves.',
+        refs: ['Overcooked', 'Lethal Company', 'R.E.P.O.', 'Optional Among Us Traitor'],
+        hook: 'Ring a brass bell through cursed plague villages (“BRING OUT YOUR DEAD!”), catch ragdoll corpses thrown from windows, dust bitten bodies in Holy Lime before they reanimate in the cart, and fight off leaping werewolves, bog hags, and cultists while tearing down muddy roads to the Great Crematorium!',
+        meters: [
+          ['Party Chaos', 100, '#d94148'],
+          ['Social Talking', 98, '#7ce2d1'],
+          ['Cart Upgrades', 80, '#f2b463'],
+          ['Road Combat', 88, '#8da2c0'],
+          ['30-Day Speed', 94, '#7ce2d1']
+        ],
+        steps: [
+          { cls: '', time: '2:00 · Bell Rush', title: 'Ring Bell & Catch Corpses', text: 'Ring the brass bell down foggy lanes. Catch bodies tossed from windows, 2-man carry fat Plague Barons down stairs, and bonk “Not Dead Yet!” runners.' },
+          { cls: 'social', time: 'Overcooked Sort', title: 'Lime, Strip & Stack Physics', text: 'Ordinary plague → toss on cart. Bitten corpse → dust with Holy Lime first or it wakes up mid-drive! Rich noble → strip gold rings for cart upgrades.' },
+          { cls: '', time: '0:30 · Dusk Horn', title: 'Strap Tarp & Whip Horses', text: 'Werewolves howl in the treeline! Chuck the final ragdolls onboard, latch the tailgate, and leap on before the driver pulls out.' },
+          { cls: 'night', time: '1:30 · Road Fury', title: 'Drive & Fight Werewolves', text: 'One player steers panicked horses past potholes while teammates fire the Silver Blunderbuss, nail cracking wheels, and shovel leaping wolves off the roof!' },
+          { cls: 'social', time: '0:45 · Crematorium', title: 'Quota, Upgrades & Accuse', text: 'Dump bodies into the furnace to hit the Plague Quota, buy Spiked Wheels, Lime Sprayers & Crossbows—and vote out any suspected Wolf Saboteur!' }
+        ],
+        socialDrivers: [
+          '<strong>Instant viral Overcooked chaos:</strong> Catching flying corpses, 2-man carrying nobles, and forgetting to lime a bitten body so it bites the driver mid-road.',
+          '<strong>Constant role swapping:</strong> Driver, Bell-Ringer, Limer, Wheel-Fixer, and Roof Gunner swap on the fly as everything goes wrong.',
+          '<strong>Works Co-op OR Traitor:</strong> Pure 4–6p party survival by default—or toggle 1 Hidden Wolf who skips liming bodies, hits potholes to spill Grandpa, and pulls the horn early!'
+        ],
+        tradeoffs: [
+          '<strong>Killer 5-second stream hook:</strong> Unmistakable dark-comedy premise judges and viewers remember immediately.',
+          '<strong>Super clean 30-day scope:</strong> One shared carriage rig + 3–4 compact plague stops + modular road loop fits easily under 2 GB!'
+        ]
+      },
       {
         id: 'overcooked',
         code: 'Pitch A · Maximum Chaos',
@@ -657,17 +693,17 @@
     ];
 
     const SOCIAL_TOOLS = [
-      { id: 'orders', src: 'Overcooked', name: 'Shared Village Order Tickets', desc: 'Ticking 60s town deadlines (Gate Planks · Warmth Soup · Silver Bolts) force constant callouts instead of quiet solo farming.', on: true },
-      { id: 'toss', src: 'Overcooked', name: 'Throw & Pass Items Physically', desc: 'Toss logs, raw ore, and lanterns across fences and roads—friendly knockback if you bean a teammate in the head.', on: true },
-      { id: 'buddy', src: 'Among Us × R.E.P.O.', name: '2-Player Heavy Carries & Cranks', desc: 'Silver chests, quarry carts, and gate cranks require two people—forcing "come with me" buddy trips into the fog.', on: true },
-      { id: 'meeting', src: 'Among Us', name: '45s Bell / Feast Reunions', desc: 'Mandatory Dawn Campfire or Dusk Tavern huddle slams everyone into one room to compare alibis while clues are fresh.', on: true },
-      { id: 'clumsy', src: 'Valheim × Overcooked', name: 'Incompetence as Cover', desc: 'Falling trees, friendly-fire bear traps, and slamming gates early happen to honest players too—giving wolves hilarious excuses.', on: true },
-      { id: 'mic', src: 'Lethal Company', name: 'Mic-Noise Night Danger', desc: 'Screaming in proximity chat draws wild wolves and pulses the traitors’ compass—forcing frantic bush whispering.', on: false },
-      { id: 'crow', src: 'Party Rule', name: 'Ghost Crow After Death', desc: 'Eliminated players fly as a tiny crow that can CAW loudly or peck a lantern out for 1 second—zero muted spectator boredom.', on: true },
-      { id: 'moonshine', src: 'Party Chaos', name: 'Drunken Moonshine & Throw-Bells', desc: 'Market comedy items: Moonshine gives +35% melee with wobbly sprint; Throw-Bells fake footsteps behind nervous friends.', on: false }
+      { id: 'corpseline', src: 'Bring Out Your Dead', name: 'Corpse Sort & Holy Lime Rule', desc: 'Catch window-tossed ragdolls, strip nobles, and dust bitten bodies with Holy Lime—miss one and it stands up in the cart mid-drive!', on: true },
+      { id: 'roadroles', src: 'Overcooked on Wheels', name: 'Driver + Wheel-Fixer + Roof Gunner', desc: 'One player steers panicked horses through potholes while friends fire silver buckshot, nail snapping axles, and keep Grandpa from rolling off.', on: true },
+      { id: 'orders', src: 'Overcooked', name: 'Shared Quota / Order Tickets', desc: 'Ticking 60s deadlines (6 Limed Bodies · Patch Wheel · Silver Bolts) force constant yelling instead of quiet solo wandering.', on: true },
+      { id: 'toss', src: 'Overcooked × R.E.P.O.', name: 'Throw & Pass Bodies / Supplies', desc: 'Toss ragdoll bodies, logs, and lanterns across fences and onto moving carts—with hilarious physics knockback if you miss.', on: true },
+      { id: 'buddy', src: 'Among Us × R.E.P.O.', name: '2-Player Heavy Carries & Cranks', desc: 'Fat Plague Barons, silver chests, and gate cranks require two people carrying opposite ends—forcing awkward buddy trips into fog.', on: true },
+      { id: 'meeting', src: 'Among Us', name: '45s Crematorium / Bell Reunions', desc: 'Forced huddle between stops to compare who skipped the lime, who hit the pothole, or whose palm steamed on a silver coin.', on: true },
+      { id: 'clumsy', src: 'Incompetence Cover', name: 'Incompetence as Traitor Cover', desc: 'Dropped plague boilers, early departure horns, and runaway carts happen to honest players too—giving hidden wolves hilarious excuses.', on: true },
+      { id: 'crow', src: 'Party Rule', name: 'Ghost Crow / "Not Dead Yet!"', desc: 'Eliminated players fly as a loud Ghost Crow (or possess a kicking "Not Dead Yet!" villager) so nobody ever sits out muted.', on: false }
     ];
 
-    let activePitch = 'overcooked';
+    let activePitch = 'plaguecart';
 
     function renderPitchTabs() {
       const wrap = document.getElementById('pitch-tabs');
