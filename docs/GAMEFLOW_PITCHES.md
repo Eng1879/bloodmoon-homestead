@@ -20,7 +20,7 @@ Classic survival/basebuilding games (*Valheim*, *Rust*) naturally push players *
 
 ---
 
-## 2. Five Exploratory Gameflow Pitches (Mix & Match Friendly)
+## 2. Six Exploratory Gameflow Pitches (Mix & Match Friendly)
 
 ### ★ Featured Pitch — "Bring Out Your Dead" *(Plague Carriage Collector × Overcooked × Road Werewolves)*
 * **Core Fantasy:** *Monty Python* meets *Overcooked*, *Lethal Company*, and *Werewolf Road Fury*. You and 3–5 friends run a rickety **Plague Corpse Carriage**, ringing a brass bell through cursed villages to collect, sort, lime, and haul ragdoll dead bodies before Dusk—while fighting off leaping **Werewolves, Plague Hounds, and Cursed Risers** on the road!
@@ -87,12 +87,28 @@ Classic survival/basebuilding games (*Valheim*, *Rust*) naturally push players *
 
 ---
 
+### Pitch E — "Plague Metastasis" *(WC3 Metastasis × Dark Survival Craft × 3-Way Roles)*
+* **Core Fantasy:** *WC3 Metastasis* (shuttle/outpost horror, DNA scans, evolving monsters, and the wildcard Android) reimagined as a **mechanic-heavy, dark medieval plague survival sandbox**—built specifically to hit Steam's top commercial multipliers (`Survival Craft 5×`, `Sandbox 27.4%`, `Co-op 2.7×`, `Horror 16.1%`).
+* **The 3-Way Asymmetric Twist (Why Paranoia Never Dies):**
+  1. **Settlers / Crew:** Craft iron/silver gear, fortify outposts or the carriage, run **Apothecary Blood/Silver Scans** at abbey labs, and hunt or escape.
+  2. **Hidden Mutants / Werewolves:** Start equal to humans, cut lantern/brazier grids, ambush isolated scavengers, and **evolve** into boss-tier monsters (or spread infection through unlimed bitten corpses).
+  3. **Wildcard 3rd Role — The Plague Doctor / Inquisitor *(Metastasis's Android)*:** Starts loyal or neutral with special lab/purify tools—can stay loyal, get corrupted/bribed, or **go rogue late-game** and forge into an armored Inquisitor Juggernaut! Even after catching one wolf, nobody is 100% safe.
+* **Gameflow (Multi-Stop Outpost Sector · ~25–30 Min):**
+  1. **Gear & Craft Rush (2:30):** Split up across the Hub, Abbey Lab, Quarry, and Hamlet via the shared carriage/roads to craft armor, forge silver weapons, and lock down gates—creating the classic *Metastasis* **trust-with-gear dilemma** (*"Do I hand my only silver crossbow to Bob?"*).
+  2. **Apothecary Lab Scans & Sabotage (1:30):** Players must escort each other to the physical **Apothecary Blood Terminal** to clear their names—while wolves cut brazier power, lock doors, or ambush pairs in the dark.
+  3. **Late-Game Evolution Shift (Night 3+):** Hidden wolves shed disguise into full Apex monsters, and the wildcard Inquisitor chooses loyalty or betrayal.
+  4. **Endgame Extraction or Extermination:** Slay all threats with crafted True Silver, OR fuel/repair the **Armored Escape Carriage** and break out through the Plague Gate!
+* **Steam Metric Fit:** **★★★★★** — Combines *Metastasis*'s legendary "situation generator" replayability with deep **Survival Craft + Stylized Dark Realism** (*Snowy Slavic / Witcher Grit*) to avoid the oversaturated party-minigame trap.
+
+---
+
 ## 3. Side-by-Side Comparison (Nothing Locked In)
 
-| Pitch | Party Chaos | Social Talk | Core Loop | Tactical PvP / Road Fights | 30-Day Jam Speed |
+| Pitch | Party Chaos | Social Talk | Core Loop | Steam Metric Fit *(Survival/Sandbox)* | 30-Day Jam Speed |
 |---|---|---|---|---|---|
-| **★ Bring Out Your Dead** | ★★★★★ | ★★★★★ | **Plague Carriage + Corpse Assembly Line** | ★★★★☆ *(Rolling Road Sieges + Optional Wolf)* | **Fastest** *(1 carriage + 3–4 stops)* |
-| **A · Overcooked Village** | ★★★★★ | ★★★★★ | Shared Crumbling Fortress | ★★★☆☆ | **Fast** *(1 shared town)* |
-| **B · Neighbors From Hell** | ★★★☆☆ | ★★★★☆ | Personal Plots + Shared Town | ★★★★★ | Medium *(8 plots + town)* |
+| **★ Bring Out Your Dead** | ★★★★★ | ★★★★★ | **Plague Carriage + Corpse Assembly Line** | ★★★★☆ *(★★★★★ as Mobile-Base Survival)* | **Fastest** *(1 carriage + 3–4 stops)* |
+| **E · Plague Metastasis** | ★★★★☆ | ★★★★★ | **3-Way Roles + Blood Labs + Carriage Outposts** | **★★★★★** *(Peak Situation Generator)* | **Fast** *(Shared sector + carriage)* |
+| **A · Overcooked Village** | ★★★★★ | ★★★★★ | Shared Crumbling Fortress | ★★★☆☆ *(Party-leaning)* | **Fast** *(1 shared town)* |
+| **B · Neighbors From Hell** | ★★★☆☆ | ★★★★☆ | Personal Plots + Shared Town | **★★★★★** *(Full Survival Sandbox)* | Medium *(8 plots + town)* |
 | **C · Bloodmoon Express** | ★★★★★ | ★★★★★ | Shared War Wagon (4 Stops) | ★★★★☆ | **Fast** *(4 compact stops)* |
-| **D · Feast & Auction** | ★★★★☆ | ★★★★☆ | Personal Plots + Dusk Auction | ★★★★★ | Medium *(Plots + Tavern)* |
+| **D · Feast & Auction** | ★★★★☆ | ★★★★☆ | Personal Plots + Dusk Auction | **★★★★★** *(Sandbox + Social Climax)* | Medium *(Plots + Tavern)* |

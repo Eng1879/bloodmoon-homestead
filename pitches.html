@@ -412,7 +412,7 @@
     <div class="wrap">
       <a class="brand" href="index.html">Bloodmoon Homestead</a>
       <div class="nav">
-        <a href="#explorer">5 Pitches</a>
+        <a href="#explorer">6 Pitches</a>
         <a href="#social-kit">Social Toolkit</a>
         <a href="#compare">Compare All</a>
         <a href="index.html">Playable Mockup</a>
@@ -428,7 +428,7 @@
       <div class="eyebrow">Exploratory Gameflow Deck · Among Us × Overcooked × Werewolf</div>
       <h1>Game Design <span>Pitches</span></h1>
       <p class="lead">
-        From <strong>“Bring Out Your Dead”</strong> plague-carriage chaos to <em>Overcooked × Among Us</em> village defense—compare <strong>five distinct gameflow pitches</strong> and mix-and-match social drivers below before locking in any system.
+        From <strong>“Bring Out Your Dead”</strong> plague-carriage chaos to <strong>WC3 Metastasis</strong> 3-way survival paranoia—compare <strong>six distinct gameflow pitches</strong> and mix-and-match social drivers below before locking in any system.
       </p>
       <div class="status-note">● Open Exploration · Nothing Locked In · Gameflow &amp; GDD Kept Separate</div>
     </div>
@@ -439,8 +439,8 @@
     <!-- 1. INTERACTIVE 4-PITCH EXPLORER -->
     <section id="explorer">
       <div class="sec-head">
-        <h2>01. Five Gameflow Pitches</h2>
-        <p>Start with the featured <strong>Bring Out Your Dead</strong> plague-carriage pitch, or compare all five loops side-by-side.</p>
+        <h2>01. Six Gameflow Pitches</h2>
+        <p>Start with <strong>Bring Out Your Dead</strong> or <strong>Plague Metastasis</strong>, or compare all six loops side-by-side.</p>
       </div>
 
       <div class="pitch-tabs" id="pitch-tabs"></div>
@@ -493,6 +493,14 @@
               <td><strong>Maximum</strong></td>
               <td>Carriage Upgrades</td>
               <td><strong>Fastest</strong> (1 cart + road)</td>
+            </tr>
+            <tr style="background:rgba(124,226,209,0.08);">
+              <td><strong>E · Plague Metastasis</strong></td>
+              <td>3-Way Roles + Blood Labs + Carriage Outposts</td>
+              <td>Apothecary Blood Scans, gear-trust dilemmas, blackouts &amp; Wildcard Inquisitor turns</td>
+              <td>High *(Dark Dread)*</td>
+              <td><strong>Outpost &amp; Gear Craft</strong></td>
+              <td><strong>Fast</strong> (Shared sector)</td>
             </tr>
             <tr>
               <td><strong>A · Overcooked Village</strong></td>
@@ -566,6 +574,36 @@
         tradeoffs: [
           '<strong>Killer 5-second stream hook:</strong> Unmistakable dark-comedy premise judges and viewers remember immediately.',
           '<strong>Super clean 30-day scope:</strong> One shared carriage rig + 3–4 compact plague stops + modular road loop fits easily under 2 GB!'
+        ]
+      },
+      {
+        id: 'metastasis',
+        code: 'Pitch E · WC3 Metastasis Adaptation',
+        name: 'Plague Metastasis',
+        tagline: '3-way hidden roles, Apothecary blood labs & dark survival craft.',
+        refs: ['WC3 Metastasis', 'The Thing', 'Barotrauma', 'Dark Survival Craft (5× Steam)'],
+        hook: 'Reimagine WC3 Metastasis as a mechanic-heavy, dark medieval plague sandbox: Humans vs. Evolving Werewolves vs. a Wildcard Plague Doctor/Inquisitor (the loyal-or-rogue Android!). Scavenge and craft gear across connected outposts, escort suspects to the Abbey Blood Lab, survive torch blackouts, and escape or purge the valley.',
+        meters: [
+          ['Steam Hit Fit', 98, '#7ce2d1'],
+          ['Social Paranoia', 96, '#d94148'],
+          ['Systems Depth', 95, '#f2b463'],
+          ['PvP & Evolution', 92, '#8da2c0'],
+          ['30-Day Speed', 84, '#7ce2d1']
+        ],
+        steps: [
+          { cls: '', time: '2:30 · Craft & Arm', title: 'Gear-Trust Scavenging', text: 'Split across Hub, Abbey, Quarry & Hamlet via shared carriage to craft armor, forge silver weapons, and decide who you dare trust with a loaded crossbow.' },
+          { cls: 'social', time: '1:30 · Blood Lab', title: 'Apothecary Blood/DNA Scans', text: 'Escort suspects to the physical Abbey Lab terminal to test blood samples—while wolves cut brazier grids or lock gates to ambush pairs.' },
+          { cls: 'night', time: 'Night 2–3 · Mutate', title: 'Evolution & Wildcard Turn', text: 'Hidden wolves evolve into boss-tier monsters, while the 3rd-role Plague Doctor/Inquisitor chooses to stay loyal or go rogue in heavy Juggernaut armor!' },
+          { cls: 'social', time: 'Endgame · Escape', title: 'Purge or Armored Breakout', text: 'Hunt down every threat with crafted True Silver, OR fuel and fortify the Armored Carriage to smash out through the Plague Gate alive.' }
+        ],
+        socialDrivers: [
+          '<strong>3-Way Wildcard Paranoia:</strong> Like Metastasis’s loyal-or-rogue Android, the Plague Doctor/Inquisitor keeps everyone guessing even after one wolf is exposed.',
+          '<strong>Trust-With-Gear Dilemma:</strong> Handing your forged silver weapon or plague mask to the wrong teammate can wipe the crew.',
+          '<strong>Physical Lab Escorts:</strong> Clearing your name requires walking into a dark, lockable Abbey Lab with another player.'
+        ],
+        tradeoffs: [
+          '<strong>Peak Steam Metric Alignment:</strong> Hits Survival Craft (5×), Sandbox (27.4%), Co-op (2.7×) & Horror (16.1%) as an endless “situation generator.”',
+          '<strong>Tradeoff:</strong> Darker and more methodical than pure Overcooked slapstick—pairs amazingly with Snowy Slavic or Witcher stylized dark realism.'
         ]
       },
       {
@@ -700,6 +738,8 @@
       { id: 'buddy', src: 'Among Us × R.E.P.O.', name: '2-Player Heavy Carries & Cranks', desc: 'Fat Plague Barons, silver chests, and gate cranks require two people carrying opposite ends—forcing awkward buddy trips into fog.', on: true },
       { id: 'meeting', src: 'Among Us', name: '45s Crematorium / Bell Reunions', desc: 'Forced huddle between stops to compare who skipped the lime, who hit the pothole, or whose palm steamed on a silver coin.', on: true },
       { id: 'clumsy', src: 'Incompetence Cover', name: 'Incompetence as Traitor Cover', desc: 'Dropped plague boilers, early departure horns, and runaway carts happen to honest players too—giving hidden wolves hilarious excuses.', on: true },
+      { id: 'wildcard', src: 'WC3 Metastasis', name: '3rd Wildcard Role (Loyal/Rogue Inquisitor)', desc: 'Like Metastasis’s Android: starts with lab/purify tools and can stay loyal, get corrupted, or go rogue as an armored Juggernaut late-game.', on: true },
+      { id: 'bloodlab', src: 'WC3 Metastasis', name: 'Apothecary Blood / DNA Lab Terminal', desc: 'A physical scanning room in the Abbey—forcing players to travel together into a lockable room to test blood or corpses.', on: true },
       { id: 'crow', src: 'Party Rule', name: 'Ghost Crow / "Not Dead Yet!"', desc: 'Eliminated players fly as a loud Ghost Crow (or possess a kicking "Not Dead Yet!" villager) so nobody ever sits out muted.', on: false }
     ];
 
